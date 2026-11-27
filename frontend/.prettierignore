@@ -1,0 +1,7 @@
+node_modules
+dist
+test-results
+playwright-report
+public/assets/lingnan.geojson
+# Canonical formatting is produced by the Python content editor.
+public/content/catalog.json

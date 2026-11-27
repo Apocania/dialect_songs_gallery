@@ -1,0 +1,178 @@
+<style>
+#song-study-concept { --paper:light-dark(#f7f4ee,#202522); --ink:light-dark(#28372f,#e7ede7); --quiet:light-dark(#59675f,#b2bfb6); --rule:light-dark(#d8ded5,#48564d); --wash:light-dark(#e6ede5,#33473a); --tone:light-dark(#9b572b,#e8ae78); --melody:light-dark(#35658b,#8bbce1); --font:15px; color:var(--ink); background:var(--paper); font:var(--font)/1.65 system-ui,sans-serif; padding:28px; border-radius:8px; }
+#song-study-concept * { box-sizing:border-box; }
+#song-study-concept .mast { display:flex; flex-wrap:wrap; gap:8px 26px; align-items:center; padding-right:86px; border-bottom:1px solid var(--rule); padding-bottom:14px; }
+#song-study-concept .brand { font-family:serif; font-size:22px; letter-spacing:.14em; }
+#song-study-concept .muted { color:var(--quiet); font-size:13px; }
+#song-study-concept .hero { padding:23px 0 18px; }
+#song-study-concept h2 { font-family:serif; font-size:30px; line-height:1.4; font-weight:500; margin:5px 0 9px; }
+#song-study-concept h3 { font-size:16px; font-weight:500; margin:0 0 12px; }
+#song-study-concept p { margin:0; }
+#song-study-concept .workspace { display:grid; grid-template-columns:minmax(0,1fr) 210px; gap:25px; }
+#song-study-concept .workspace.below { grid-template-columns:minmax(0,1fr); }
+#song-study-concept .main { min-width:0; }
+#song-study-concept .words { display:flex; gap:8px; flex-wrap:wrap; padding:4px 0 18px; }
+#song-study-concept button { font:inherit; color:var(--ink); background:var(--paper); border:1px solid var(--rule); border-radius:5px; padding:6px 12px; }
+#song-study-concept button[aria-pressed="true"] { background:var(--ink); color:var(--paper); border-color:var(--ink); }
+#song-study-concept .words button { font-family:serif; font-size:24px; min-width:44px; min-height:44px; }
+#song-study-concept .options { display:flex; flex-wrap:wrap; gap:10px 20px; padding:12px 0; border-top:1px solid var(--rule); }
+#song-study-concept label { display:flex; align-items:center; gap:8px; flex-wrap:wrap; font-size:13px; }
+#song-study-concept select { font:inherit; color:var(--ink); background:var(--paper); border:1px solid var(--rule); border-radius:4px; padding:7px; max-width:100%; }
+#song-study-concept .legend { display:flex; gap:18px; flex-wrap:wrap; font-size:12px; }
+#song-study-concept .legend span { display:flex; align-items:center; gap:6px; }
+#song-study-concept .swatch { display:inline-block; width:22px; border-top:2px solid var(--melody); }
+#song-study-concept .swatch.tone { border-color:var(--tone); border-top-style:dashed; }
+#song-study-concept .chart { width:100%; display:block; height:300px; overflow:visible; }
+#song-study-concept .chart text { fill:var(--quiet); font:12px system-ui,sans-serif; }
+#song-study-concept .chart .grid { stroke:var(--rule); stroke-width:1; }
+#song-study-concept .chart .tone { fill:none; stroke:var(--tone); stroke-width:2; stroke-dasharray:5 4; }
+#song-study-concept .chart .melody { fill:none; stroke:var(--melody); stroke-width:2.5; }
+#song-study-concept .chart .cursor { stroke:var(--ink); stroke-width:1.3; }
+#song-study-concept .chart .selected { fill:var(--wash); }
+#song-study-concept .note { color:var(--quiet); font-size:12px; min-height:40px; }
+#song-study-concept .detail { border-left:1px solid var(--rule); padding-left:20px; }
+#song-study-concept .below .detail { border-left:0; border-top:1px solid var(--rule); padding:16px 0 0; }
+#song-study-concept .character { font-family:serif; font-size:42px; line-height:1.3; margin:10px 0; }
+#song-study-concept dl { margin:0; }
+#song-study-concept dt { color:var(--quiet); font-size:12px; margin-top:13px; }
+#song-study-concept dd { margin:2px 0 0; font-size:14px; overflow-wrap:anywhere; }
+#song-study-concept details { margin-top:20px; font-size:13px; }
+#song-study-concept summary { padding:6px 0; }
+#song-study-concept .transport { margin-top:18px; border-top:1px solid var(--rule); padding-top:14px; }
+#song-study-concept .transport-label { display:flex; justify-content:space-between; gap:8px; flex-wrap:wrap; font-size:13px; }
+#song-study-concept input[type="range"] { width:100%; accent-color:var(--ink); margin:12px 0 0; }
+#song-study-concept .numbers { font-variant-numeric:tabular-nums; }
+@media(max-width:650px) { #song-study-concept { padding:16px; } #song-study-concept .workspace { grid-template-columns:minmax(0,1fr); gap:16px; } #song-study-concept .detail { border-left:0; border-top:1px solid var(--rule); padding:16px 0 0; } #song-study-concept h2 { font-size:25px; } }
+@media(pointer:coarse) { #song-study-concept button, #song-study-concept select { min-height:44px; } }
+</style>
+<div id="song-study-concept" aria-label="单曲页与双轨图交互草图">
+  <div class="mast"><span class="brand">乡音之间</span><span class="muted">单曲探索 · 界面草图</span></div>
+  <div class="hero"><p class="muted">模拟歌词与音高 · 不对应真实方言 · 无音频</p><h2>听见词句里的起伏</h2><p>月落江边舟归</p></div>
+  <div class="workspace">
+    <section class="main" aria-label="歌词与双轨图">
+      <div class="words" role="group" aria-label="选择一个字"></div>
+      <div class="options">
+        <label>图形<select id="song-view"><option value="split">分轨 · 保留原尺度</option><option value="overlay">叠合 · 比较归一化形态</option></select></label>
+        <label>横轴<select id="song-axis"><option value="word">字位等分</option><option value="time">真实时长</option></select></label>
+      </div>
+      <div class="legend"><span><i class="swatch tone" aria-hidden="true"></i>自然朗读 · 模拟</span><span><i class="swatch" aria-hidden="true"></i>主旋律 · 模拟</span></div>
+      <svg class="chart" role="img" aria-label="模拟朗读与演唱音高；选择文字或拖动游标可查看对应片段"></svg>
+      <p class="note"></p>
+    </section>
+    <aside class="detail" aria-label="选中字的解释">
+      <h3>当前字的线索</h3><div class="character" aria-live="polite"></div>
+      <dl><dt>片段时间</dt><dd class="interval numbers"></dd><dt>朗读音高模拟</dt><dd class="tone-detail"></dd><dt>旋律模拟</dt><dd class="melody-detail"></dd><dt>数据状态</dt><dd class="certainty"></dd></dl>
+      <details><summary>文化解释与来源</summary><p>尚未提供真实曲目资料，本草图不填写文化释义与采录来源。</p></details>
+    </aside>
+  </div>
+  <div class="transport"><div class="transport-label"><label for="song-position">模拟播放位置</label><output class="clock numbers" for="song-position"></output></div><input id="song-position" type="range" min="0" max="9" step="0.01" value="0.4" aria-label="模拟播放位置，单位秒"></div>
+</div>
+<script>
+(() => {
+  const root = document.getElementById('song-study-concept');
+  const data = [
+    {text:'月',start:0,end:0.8,tone:[220,165],notes:[69,67]},
+    {text:'落',start:0.8,end:2.3,tone:[165,220],notes:[65,67,69]},
+    {text:'江',start:2.3,end:3,tone:[165,165],notes:[67,67]},
+    {text:'边',start:3,end:5,tone:[145,125],notes:[67,65,64]},
+    {text:'舟',start:5,end:6.2,tone:[145,190],notes:[64,67]},
+    {text:'归',start:6.2,end:9,tone:[220,165],notes:[69,67,65],uncertain:true}
+  ];
+  const state = {view:'split',axis:'word',time:0.4};
+  const appearance = {fontSize:15,detailPosition:'侧栏'};
+  const svg = root.querySelector('.chart');
+  const view = root.querySelector('#song-view');
+  const axis = root.querySelector('#song-axis');
+  const slider = root.querySelector('#song-position');
+  const wordbox = root.querySelector('.words');
+  const names = {64:'E4',65:'F4',67:'G4',69:'A4'};
+  const buttons = data.map((d,i) => {
+    const b = document.createElement('button');
+    b.type='button'; b.className='cursor-interaction'; b.textContent=d.text;
+    b.setAttribute('aria-label','查看“'+d.text+'”字，模拟起点 '+d.start+' 秒');
+    b.addEventListener('click',() => {state.time=d.start; render(); persist();});
+    wordbox.appendChild(b); return b;
+  });
+  function restore(saved) {
+    const v = saved && saved.privateContent;
+    if (!v) return;
+    if (['split','overlay'].includes(v.view)) state.view=v.view;
+    if (['word','time'].includes(v.axis)) state.axis=v.axis;
+    if (Number.isFinite(v.time)) state.time=Math.max(0,Math.min(9,v.time));
+  }
+  function persist() {
+    if (window.openai && window.openai.setWidgetState) {
+      window.openai.setWidgetState({modelContent:{双轨图模式:state.view,横轴:state.axis},privateContent:{...state}}).catch(()=>{});
+    }
+  }
+  function draw(selected) {
+    const width=Math.max(180,svg.clientWidth || 700), height=300, left=38,right=12;
+    const plot=width-left-right;
+    svg.setAttribute('viewBox','0 0 '+width+' '+height);
+    const edge=(d,i,end=false) => left+plot*(state.axis==='word'?(i+(end?1:0))/data.length:(end?d.end:d.start)/9);
+    const ypos=(v,track) => state.view==='overlay'?248-v*204:(track==='tone'?118-v*70:244-v*70);
+    const tx=(x,y,t,anchor='start') => '<text x="'+x+'" y="'+y+'" text-anchor="'+anchor+'">'+t+'</text>';
+    const line=(x1,y1,x2,y2,klass) => '<line x1="'+x1+'" y1="'+y1+'" x2="'+x2+'" y2="'+y2+'" class="'+klass+'" />';
+    let out='<title>模拟片段的朗读与主旋律音高</title><desc>所有曲线均为界面示意，不来自真实录音，色带不是匹配评分。归字模拟待复核状态。</desc>';
+    const active=data[selected], sx=edge(active,selected),ex=edge(active,selected,true);
+    out+='<rect class="selected" x="'+sx+'" y="34" width="'+(ex-sx)+'" height="222" />';
+    if(state.view==='split') {
+      out+=tx(left,22,'朗读模拟 · Hz（对数轴）')+tx(left,148,'主旋律模拟 · 音名');
+      [125,165,220].forEach(v=>{const y=ypos(Math.log2(v/125)/Math.log2(220/125),'tone');out+=line(left,y,width-right,y,'grid')+tx(left-9,y+4,v,'end');});
+      [[64,'E4'],[67,'G4'],[69,'A4']].forEach(([v,n])=>{const y=ypos((v-64)/5,'melody');out+=line(left,y,width-right,y,'grid')+tx(left-9,y+4,n,'end');});
+    } else {
+      out+=tx(left,22,'各自归一化 · 无单位');
+      [0,0.5,1].forEach(v=>{const y=ypos(v);out+=line(left,y,width-right,y,'grid')+tx(left-9,y+4,v,'end');});
+    }
+    data.forEach((d,i)=>{
+      const a=edge(d,i),b=edge(d,i,true),inset=Math.min(5,(b-a)*0.08);
+      const xs=(j,n)=>a+inset+(b-a-2*inset)*j/(n-1);
+      const points=(values,kind)=>values.map((v,j)=>[xs(j,values.length),ypos(kind==='tone'?Math.log2(v/125)/Math.log2(220/125):(v-64)/5,kind)]);
+      const tp=points(d.tone,'tone'),mp=points(d.notes,'melody');
+      const path=pts=>pts.map((p,j)=>(j?'L':'M')+p[0]+','+p[1]).join(' ');
+      if(state.view==='overlay' && !d.uncertain) {
+        out+='<path d="'+path(tp)+' '+mp.slice().reverse().map(p=>'L'+p[0]+','+p[1]).join(' ')+' Z" fill="var(--melody)" opacity="0.09" pointer-events="none" />';
+      }
+      out+='<g opacity="'+(d.uncertain?'0.5':'1')+'"><path class="tone" d="'+path(tp)+'" /><path class="melody" d="'+path(mp)+'"'+(d.uncertain?' stroke-dasharray="2 4"':'')+' /></g>';
+      out+=tx((a+b)/2,277,d.text+(d.uncertain?'*':''),'middle');
+      if(state.axis==='time' && (width>420 || i%2===0)) out+=tx(a,295,d.start.toFixed(1)+'s','middle');
+    });
+    const f=(state.time-active.start)/(active.end-active.start);
+    const cursor=state.axis==='time'?left+plot*state.time/9:sx+(ex-sx)*Math.max(0,Math.min(1,f));
+    out+=line(cursor,34,cursor,256,'cursor');
+    svg.innerHTML=out;
+  }
+  function render() {
+    const selected=state.time>=9?data.length-1:data.findIndex(d=>state.time>=d.start && state.time<d.end);
+    const i=Math.max(0,selected),d=data[i];
+    view.value=state.view;axis.value=state.axis;slider.value=String(state.time);
+    root.querySelector('.clock').textContent=state.time.toFixed(2)+' / 9.00 秒';
+    buttons.forEach((b,j)=>b.setAttribute('aria-pressed',String(j===i)));
+    root.querySelector('.character').textContent=d.text;
+    root.querySelector('.interval').textContent=d.start.toFixed(2)+'–'+d.end.toFixed(2)+' 秒';
+    root.querySelector('.tone-detail').textContent=d.tone.join(' → ')+' Hz（模拟）';
+    root.querySelector('.melody-detail').textContent=d.notes.map(n=>names[n]).join(' → ');
+    root.querySelector('.certainty').textContent=d.uncertain?'不确定标注示例 · 降饱和、断线提示':'常规显示示例 · 尚非真实采录';
+    root.querySelector('.note').textContent=state.view==='split'?'* 归：模拟待复核。真实项目将按对应音节对齐两份独立录音。':'两轨按各自模拟音域换算为 0–1，保留相对音高形态。色带不代表匹配评分。';
+    draw(i);
+  }
+  view.addEventListener('change',()=>{state.view=view.value;render();persist();});
+  axis.addEventListener('change',()=>{state.axis=axis.value;render();persist();});
+  slider.addEventListener('input',()=>{state.time=Number(slider.value);render();});
+  slider.addEventListener('change',persist);
+  restore(window.openai && window.openai.widgetState);
+  render();
+  new ResizeObserver(()=>render()).observe(svg);
+  window.addEventListener('openai:set_globals',event=>{restore(event.detail && event.detail.globals && event.detail.globals.widgetState);render();});
+  function restyle() {
+    root.style.setProperty('--font',appearance.fontSize+'px');
+    root.querySelector('.workspace').classList.toggle('below',appearance.detailPosition==='下方');
+    render();
+  }
+  if(globalThis.Tweak) {
+    const tweak=new Tweak({container:root,onChange:restyle});
+    tweak.addSlider(appearance,'fontSize',{label:'正文字号',min:14,max:18,unit:'px'});
+    tweak.addSelect(appearance,'detailPosition',{label:'解释区位置',options:['侧栏','下方']});
+  }
+})();
+</script>

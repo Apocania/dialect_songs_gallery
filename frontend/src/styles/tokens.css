@@ -1,0 +1,42 @@
+:root {
+  color-scheme: dark;
+  --stage-bg: #070b12;
+  --stage-surface: #0e1522;
+  --stage-glass: rgba(14, 21, 34, 0.72);
+  --stage-border: rgba(255, 255, 255, 0.14);
+  --stage-text: #f7f4ec;
+  --stage-muted: #98a6bc;
+  --paper-bg: #faf5eb;
+  --paper-surface: #f2eadc;
+  --paper-ink: #16201c;
+  --paper-muted: #55635c;
+  --paper-seal: #c83e2b;
+  --accent: #00f0b5;
+  --accent-secondary: #ff8a3d;
+  --teochew-primary: #ff4d3d;
+  --teochew-secondary: #ffb020;
+  --yue-primary: #00e5a3;
+  --yue-secondary: #8b5cf6;
+  --hakka-primary: #f06a3e;
+  --hakka-secondary: #34d399;
+  --min-primary: #ff785a;
+  --zhuang-primary: #38bdf8;
+  --display-font: 'Noto Serif SC Variable', 'Songti SC', SimSun, serif;
+  --sans: 'Noto Sans SC Variable', 'Microsoft YaHei', sans-serif;
+  --mono: ui-monospace, Consolas, monospace;
+  --ease-flow: cubic-bezier(0.22, 1, 0.36, 1);
+  --gutter: clamp(20px, 6vw, 94px);
+}
+@theme inline {
+  --color-stage: var(--stage-bg);
+  --color-panel: var(--stage-surface);
+  --color-paper: var(--paper-bg);
+  --color-ink: var(--paper-ink);
+  --color-accent: var(--accent);
+  --color-secondary: var(--accent-secondary);
+  --color-muted: var(--stage-muted);
+  --color-stage-text: var(--stage-text);
+  --color-seal: var(--paper-seal);
+  --font-display: var(--display-font);
+  --font-sans: var(--sans);
+}

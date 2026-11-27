@@ -1,0 +1,545 @@
+{
+  "schemaVersion": 1,
+  "site": {
+    "copy": {
+      "homeEyebrow": "岭南方言声音档案",
+      "heroCaption": "岭南 · 山海之间",
+      "exploreButton": "启程，寻找一首歌",
+      "atlasTitle": "岭南声音星图",
+      "atlasSubtitle": "",
+      "atlasDescription": "选一种乡音，在地图上试听它的歌。",
+      "closingFirst": "有些地方，",
+      "closingSecond": "闭上眼睛也能",
+      "closingEmphasis": "听见。",
+      "footerNote": "保存声音的细节，连接地方的记忆。",
+      "navAtlas": "声音地图",
+      "navSongs": "歌曲档案",
+      "navAbout": "关于项目"
+    },
+    "name": "乡音之间",
+    "english": "MUJICA",
+    "tagline": "循着乡音，听见岭南。",
+    "intro": "山海之间，声音自有来处。\n从一首歌出发，走进一方水土与日常。",
+    "hero": {
+      "src": "/assets/river.webp",
+      "mobile": "/assets/river-mobile.webp",
+      "alt": "漓江山水，作为岭南氛围影像",
+      "position": "50% 50%",
+      "credit": "Dariusz Jemielniak · CC BY-SA 3.0 · 裁切及色彩叠加"
+    },
+    "theme": {
+      "accent": "#00f0b5",
+      "background": "#070b12",
+      "surface": "#0e1522",
+      "paper": "#faf5eb",
+      "font": "serif",
+      "motion": "full",
+      "motionScale": 1.0
+    }
+  },
+  "regions": [
+    {
+      "id": "yue",
+      "name": "粤语",
+      "label": "珠江流域",
+      "coordinates": [
+        112.7,
+        23.1
+      ],
+      "color": "#00e5a3"
+    },
+    {
+      "id": "hakka",
+      "name": "客家话",
+      "label": "粤东北",
+      "coordinates": [
+        115.5,
+        24.6
+      ],
+      "color": "#f06a3e"
+    },
+    {
+      "id": "teochew",
+      "name": "潮语",
+      "label": "潮汕地区",
+      "coordinates": [
+        116.5,
+        23.55
+      ],
+      "color": "#ff4d3d"
+    },
+    {
+      "id": "min",
+      "name": "琼雷闽语",
+      "label": "雷州半岛 · 海南",
+      "coordinates": [
+        110.15,
+        20.3
+      ],
+      "color": "#ff785a"
+    },
+    {
+      "id": "zhuang",
+      "name": "壮语",
+      "label": "广西",
+      "coordinates": [
+        108.2,
+        23.5
+      ],
+      "color": "#38bdf8"
+    }
+  ],
+  "songs": [
+    {
+      "id": "lai-qu-da-gong",
+      "title": "来去打工",
+      "romanization": "A SONG OF EVERYDAY LIFE · TEOCHEW",
+      "artist": "王以诺",
+      "dialect": "潮语",
+      "regionId": "teochew",
+      "location": "汕头 · 潮汕 · 广东",
+      "coordinates": [
+        116.6,
+        23.4
+      ],
+      "summary": "把生活的窘迫唱成一句轻快的自嘲，从汕头街巷走上大银幕，成为跨越山海的潮汕生活回响。",
+      "eyebrow": "一首关于生活的歌",
+      "hero": {
+        "src": "/assets/teochew/images/poster-red-shopfront.webp",
+        "mobile": "/assets/teochew/images/poster-red-shopfront-mobile.webp",
+        "alt": "潮语电影《给阿嬷的情书》南洋布庄橱窗海报（《来去打工》插曲联动作品）",
+        "position": "50% 35%",
+        "credit": "潮语资料 · 电影《给阿嬷的情书》宣传海报"
+      },
+      "accent": "#ff4d3d",
+      "secondaryAccent": "#ffb020",
+      "lyric": "无钱我个早餐得撒风，无钱我个口袋内空空",
+      "lyricNotes": [
+        {
+          "id": "bo-tsinn",
+          "phrase": "无钱",
+          "pronunciation": "bô-tsînn",
+          "meaning": "没钱",
+          "note": "两次以“无钱”起句，唱出了轻快的自嘲。"
+        },
+        {
+          "id": "ua-kai",
+          "phrase": "我个",
+          "pronunciation": "uá-kâi",
+          "meaning": "我的",
+          "note": "“个”表示领属关系，对应普通话的“的”。"
+        },
+        {
+          "id": "tsa-tshng",
+          "phrase": "早餐",
+          "pronunciation": "tsá-tshng",
+          "meaning": "早餐",
+          "note": "一天的生计从清晨的第一顿饭说起。"
+        },
+        {
+          "id": "tit-sat-hong",
+          "phrase": "得撒风",
+          "pronunciation": "tit-sat-hong",
+          "meaning": "只能喝风、空腹挨饿",
+          "note": "用“撒风”说吃不上饭，窘迫里带着幽默。"
+        },
+        {
+          "id": "khou-tai-lai",
+          "phrase": "口袋内",
+          "pronunciation": "khóu-tāi-lāi",
+          "meaning": "兜里、衣袋里",
+          "note": "“内”表示方位，点出了空空的口袋。"
+        }
+      ],
+      "audio": {
+        "url": "/assets/teochew/audio/wang-yinuo-lai-qu-da-gong.mp3",
+        "duration": 51.7,
+        "source": "王以诺抖音（ENOCH98）潮语原创吉他弹唱版音轨"
+      },
+      "modules": [
+        {
+          "id": "materials",
+          "title": "相关资料",
+          "subtitle": "听见原唱、现场合唱与民间翻唱。",
+          "label": "WATCH & LISTEN",
+          "enabled": true,
+          "variant": "image",
+          "image": {
+            "src": "/assets/teochew/images/poster-qiaopi-letters.webp",
+            "mobile": "/assets/teochew/images/poster-qiaopi-letters-mobile.webp",
+            "alt": "潮语电影《给阿嬷的情书》侨批书信匣海报",
+            "position": "50% 45%",
+            "credit": "潮语资料 · 电影《给阿嬷的情书》宣传海报"
+          },
+          "color": "#ffb020"
+        },
+        {
+          "id": "background",
+          "title": "创作背景",
+          "subtitle": "从汕头日常到百年侨批的银幕回响。",
+          "label": "BEHIND THE SONG",
+          "enabled": true,
+          "variant": "image",
+          "image": {
+            "src": "/assets/teochew/images/poster-cotton-postmark.webp",
+            "mobile": "/assets/teochew/images/poster-cotton-postmark-mobile.webp",
+            "alt": "潮语电影《给阿嬷的情书》南洋邮戳与木棉花海报",
+            "position": "50% 35%",
+            "credit": "潮语资料 · 电影《给阿嬷的情书》宣传海报"
+          },
+          "color": "#ff806c"
+        },
+        {
+          "id": "research",
+          "title": "音乐研究",
+          "subtitle": "听见说与唱之间的起伏。",
+          "label": "EXPLORE THE SOUND",
+          "enabled": true,
+          "variant": "graphic",
+          "image": {
+            "src": "/assets/teochew/images/poster-kapok-blue.webp",
+            "mobile": "/assets/teochew/images/poster-kapok-blue-mobile.webp",
+            "alt": "潮语电影《给阿嬷的情书》青花窗格与红木棉海报",
+            "position": "50% 40%",
+            "credit": "潮语资料 · 电影《给阿嬷的情书》宣传海报"
+          },
+          "color": "#00f0b5"
+        }
+      ],
+      "videos": [
+        {
+          "id": "wang-yinuo-local",
+          "title": "王以诺《来去打工》潮语原创吉他弹唱版",
+          "creator": "王以诺（抖音 ENOCH98）",
+          "date": "2024",
+          "kind": "local",
+          "url": "/assets/teochew/videos/wang-yinuo-original.mp4",
+          "embedId": "",
+          "description": "创作者王以诺本人吉他弹唱版本，直接演唱“无钱我个早餐得飒风”等核心乐句。本地转码为 H.264/AAC 格式，点击即可在站内播放。",
+          "poster": {
+            "src": "/assets/teochew/posters/wang-yinuo-original.webp",
+            "mobile": "/assets/teochew/posters/wang-yinuo-original-mobile.webp",
+            "alt": "王以诺吉他弹唱潮语原创《来去打工》视频封面",
+            "position": "50% 38%",
+            "credit": "潮语资料 · 王以诺抖音原唱视频抽帧"
+          }
+        },
+        {
+          "id": "gd-tv-live",
+          "title": "广东卫视 4K《来去打工》户外合唱与对谈",
+          "creator": "广东卫视 4K 超高清",
+          "date": "2025",
+          "kind": "local",
+          "url": "/assets/teochew/videos/gd-tv-live.mp4",
+          "embedId": "",
+          "description": "电视节目现场户外围坐对谈与合唱片段，呈现“晚风吹起年少的理想”等更明朗轻快的律动与街头共鸣。",
+          "poster": {
+            "src": "/assets/teochew/posters/gd-tv-live.webp",
+            "mobile": "/assets/teochew/posters/gd-tv-live-mobile.webp",
+            "alt": "广东卫视《来去打工》户外合唱节目画面",
+            "position": "50% 48%",
+            "credit": "潮语资料 · 广东卫视节目视频抽帧"
+          }
+        },
+        {
+          "id": "xu-peiyong-cover",
+          "title": "徐培涌《来去打工》键盘大喇叭合唱版",
+          "creator": "徐培涌（抖音 xu88808）",
+          "date": "2025",
+          "kind": "local",
+          "url": "/assets/teochew/videos/xu-peiyong-cover.mp4",
+          "embedId": "",
+          "description": "民间创作者在吧台以电钢琴伴奏、手持扩音喇叭演绎的趣味二创合唱片段，展现潮语旋律在青年日常社交中的传播生命力。",
+          "poster": {
+            "src": "/assets/teochew/posters/xu-peiyong-cover.webp",
+            "mobile": "/assets/teochew/posters/xu-peiyong-cover-mobile.webp",
+            "alt": "徐培涌键盘与大喇叭演绎《来去打工》视频封面",
+            "position": "50% 32%",
+            "credit": "潮语资料 · 徐培涌翻唱视频抽帧"
+          }
+        },
+        {
+          "id": "original",
+          "title": "潮语原创《来去打工》",
+          "creator": "王以诺在下（哔哩哔哩原投稿）",
+          "date": "2024-08-25",
+          "kind": "bilibili",
+          "url": "https://www.bilibili.com/video/BV1VfWBenEyT/",
+          "embedId": "BV1VfWBenEyT",
+          "description": "创作者在哔哩哔哩发布的原始视频链接，页面署名词、曲、编曲均为王以诺。",
+          "poster": {
+            "src": "/assets/teochew/posters/wang-yinuo-original.webp",
+            "mobile": "/assets/teochew/posters/wang-yinuo-original-mobile.webp",
+            "alt": "王以诺《来去打工》哔哩哔哩原始投稿预览封面",
+            "position": "50% 38%",
+            "credit": "潮语资料 · 王以诺视频抽帧"
+          }
+        },
+        {
+          "id": "release",
+          "title": "《来去打工》发行音源",
+          "creator": "王以诺 · 腾讯音乐人顶顶工作室",
+          "date": "2025-02-12",
+          "kind": "youtube",
+          "url": "https://www.youtube.com/watch?v=5tJpNfPOKl4",
+          "embedId": "5tJpNfPOKl4",
+          "description": "2025 年 2 月 12 日正式发行的单曲外部播放入口，与短视频现场弹唱版区分归档。",
+          "poster": {
+            "src": "/assets/teochew/images/poster-cotton-postmark.webp",
+            "mobile": "/assets/teochew/images/poster-cotton-postmark-mobile.webp",
+            "alt": "《来去打工》发行音源延伸海报预览",
+            "position": "50% 40%",
+            "credit": "潮语资料 · 电影《给阿嬷的情书》宣传海报"
+          }
+        }
+      ],
+      "background": [
+        {
+          "id": "song",
+          "eyebrow": "01 / 作品缘起",
+          "title": "从潮剧世家到同学聚会：把日常唱成自己的节奏。",
+          "text": "1998 年生于广东汕头的潮语音乐人王以诺，毕业于肇庆学院音乐相关专业。父母年轻时都是潮剧演员，潮剧的唱腔、念白与韵律铺满了他的整个童年，让他用潮汕话写歌显得再自然不过——早在学生时代，他就曾用同学名字创作潮语歌曲作为生日礼物。\n\n《来去打工》的创作缘起，来自毕业后的一次同学聚会。朋友们围坐在一起，聊的不再是校园里的豪情壮志，而是步入社会后打工的疲惫、生计压力，以及理想与现实的落差。那一刻他真切感受到“追梦是远方，吃饱是当下”。整首歌从词曲创作、编曲、混音到封面设计均由他一人独立完成：2024 年 8 月在哔哩哔哩发布原型视频，2025 年 2 月 12 日由腾讯音乐人顶顶工作室正式发行。",
+          "image": {
+            "src": "/assets/teochew/images/poster-red-shopfront.webp",
+            "mobile": "/assets/teochew/images/poster-red-shopfront-mobile.webp",
+            "alt": "《给阿嬷的情书》南洋布庄橱窗海报：奔忙生计与世代记忆的映照",
+            "position": "50% 35%",
+            "credit": "潮语资料 · 电影《给阿嬷的情书》宣传海报"
+          },
+          "gallery": [],
+          "sourceIds": [
+            "original",
+            "release",
+            "bg-doc"
+          ]
+        },
+        {
+          "id": "language",
+          "eyebrow": "02 / 声调与反差",
+          "title": "歌词写实、旋律轻快：在潮语“倒字”限制里开辟小河。",
+          "text": "王以诺刻意做出了“歌词写实、旋律轻快”的反差设计：把“无钱我个早餐得撒风，无钱我个口袋内空空”这样直白的生活窘迫，放进跳脱上口的律动里，不想让听众陷入自怨自艾，而是跟着调子把积压的情绪释放，笑着攒够力气再出发。\n\n潮语属于闽方言系统，声调变化细密。他在媒体采访中坦言，潮语写歌最大的难点在于跨越“倒字”——旋律走向必须贴合潮汕话的字调逻辑。他在外闯荡时发现不少年轻潮汕人渐渐不愿开口讲乡音，因此更希望证明潮汕话不是普通话的附属，而是承载细腻本土情绪的独立载体：“写歌不是简单接力传统，而是要开辟出属于自己的一条小河，最终汇入潮汕文化的大海。”",
+          "image": {
+            "src": "/assets/teochew/images/poster-kapok-blue.webp",
+            "mobile": "/assets/teochew/images/poster-kapok-blue-mobile.webp",
+            "alt": "《给阿嬷的情书》红木棉与青花窗格海报",
+            "position": "50% 35%",
+            "credit": "潮语资料 · 电影《给阿嬷的情书》宣传海报"
+          },
+          "gallery": [],
+          "sourceIds": [
+            "language",
+            "bg-doc"
+          ]
+        },
+        {
+          "id": "film-resonance",
+          "eyebrow": "03 / 银幕共振",
+          "title": "当《来去打工》走进电影《给阿嬷的情书》。",
+          "text": "2025 年，正在拍摄“潮汕三部曲”收官之作《给阿嬷的情书》（Dear You）的导演蓝鸿春向王以诺发出邀约，希望将《来去打工》用作影片插曲。\n\n起初王以诺担心当代打工青年的歌与年代戏内容无法契合，直到导演带着未完成的粗剪片专程见面，把歌曲提前贴进了潮汕先辈“下南洋”打拼的相关段落里——银幕中先辈挑担谋生、敢闯敢拼的身影，与他创作时脑海里浮现的潮汕长辈模样完全重叠。王以诺不仅爽快授权，还专门为影片改编出更明朗欢乐的合唱版本，让潮汕人守望相助的温厚情谊顺着旋律流淌。",
+          "image": {
+            "src": "/assets/teochew/images/poster-cotton-postmark.webp",
+            "mobile": "/assets/teochew/images/poster-cotton-postmark-mobile.webp",
+            "alt": "《给阿嬷的情书》南洋邮戳明信片与木棉花树海报",
+            "position": "50% 35%",
+            "credit": "潮语资料 · 电影《给阿嬷的情书》宣传海报"
+          },
+          "gallery": [],
+          "sourceIds": [
+            "bg-doc",
+            "film-doc"
+          ]
+        },
+        {
+          "id": "film-story",
+          "eyebrow": "04 / 电影与地方",
+          "title": "跨越十八年的温柔承诺，与“胶己人”的潮汕肌理。",
+          "text": "《给阿嬷的情书》90% 以上情节取材自真实侨批家族故事，全片 95% 以上对白坚持使用地道潮汕本土语言，主要角色也多由潮汕素人演员担纲。影片以八十多岁的阿嬷叶淑柔整理一箱泛黄侨批切入：她坚信下南洋的丈夫郑木生在泰国站稳了脚跟，靠一封封跨洋家书独自拉扯大三个孩子；直到孙子晓伟赴泰寻亲，才发现郑木生早在 1960 年客死异乡，而曾受其救命之恩的泰国华裔女子谢南枝，模仿他的字迹代写侨批、月月寄钱整整十八年。\n\n片中没有俗套的情感对立，而是两位从未谋面的女性在大时代里互相托举的温柔力量。工夫茶、菜脯、老厝骑楼、泰国潮州会馆里的乡缘互助，共同还原了潮汕人“胶己人”守望相助的百年精神底色。",
+          "image": {
+            "src": "/assets/teochew/images/poster-cinema-arcade.webp",
+            "mobile": "/assets/teochew/images/poster-cinema-arcade-mobile.webp",
+            "alt": "《给阿嬷的情书》潮汕骑楼老戏院与人力车肖像海报",
+            "position": "50% 25%",
+            "credit": "潮语资料 · 电影《给阿嬷的情书》宣传海报"
+          },
+          "gallery": [],
+          "sourceIds": [
+            "film-doc"
+          ]
+        },
+        {
+          "id": "qiaopi-history",
+          "eyebrow": "05 / 百年侨批",
+          "title": "“银信合一”：从过番水客到《世界记忆名录》。",
+          "text": "“批”在潮汕话、闽南语中即“信”。侨批又称“银信”“番批”，是近代海外华侨通过民间水客与批局寄回家乡的书信与汇款凭证合体——银是养家的血汗钱，信是报平安的家书。盛行于 19 世纪中叶至 20 世纪 70 年代的 150 余年间，早期由往返海内外的同乡“水客”顺带银信，后来发展出跨国“批局”与乡间徒步派送的专职“批脚”，并形成收款后写“回批”寄返海外确认妥收的民间信用闭环。\n\n2013 年，“侨批档案——海外华侨银信”正式入选联合国教科文组织《世界记忆名录》，国学大师饶宗颐赞其为“海邦剩馥”“侨史敦煌”。电影《给阿嬷的情书》中所有的侨批封套、批局戳记与手写信纸，均严格复刻汕头侨批文物馆藏原件。",
+          "image": {
+            "src": "/assets/teochew/images/poster-qiaopi-letters.webp",
+            "mobile": "/assets/teochew/images/poster-qiaopi-letters-mobile.webp",
+            "alt": "《给阿嬷的情书》侨批木匣与佳音觅报批封海报",
+            "position": "50% 50%",
+            "credit": "潮语资料 · 电影《给阿嬷的情书》宣传海报"
+          },
+          "gallery": [],
+          "sourceIds": [
+            "qiaopi-doc",
+            "film-doc"
+          ]
+        },
+        {
+          "id": "qiaopi-zhang-envelope",
+          "eyebrow": "06 / 实物考据 · 银信合璧",
+          "title": "银信合璧 · 张翼美寄回潮安的三元与家书",
+          "text": "侨批封面常有“人在银二”四字简略写法——“人在”报平安，“银二”说明随信寄回两块银元，纸短情重。这张岭南金融博物馆藏潮汕侨批封套，由新加坡（实叻）华侨张翼美寄回“潮安南桂都西洋乡”，收信人为“陈氏荆妻”，左侧墨书“外寄大银三元查收”，是潮汕先辈下南洋攒钱养家的真实历史物证。\n\n展开张翼美寄给妻子的红格内信，字里行间记录着南洋底层谋生的奔忙：“到叻寻无一事……只得在街中挑卖生果，奈何时运不辰，有物难以消售，每日自早至晚，得利几角，难以度日”，信末却仍宽慰家中“毋必远挂”，并嘱咐“兹外付大银三元以应家用”。百年前在南洋街头挑卖生果的辛苦与《来去打工》里当代青年“无钱我个早餐得撒风”的倾诉，隔着时空形成了动人的互文。",
+          "image": {
+            "src": "/assets/teochew/images/qiaopi-zhangyimei-envelope.webp",
+            "mobile": "/assets/teochew/images/qiaopi-zhangyimei-envelope-mobile.webp",
+            "alt": "岭南金融博物馆藏潮汕侨批封套：陈氏荆妻收入、外寄大银三元（张翼美托）",
+            "position": "50% 50%",
+            "credit": "潮语资料《侨批》文档 · 岭南金融博物馆藏实物参考图"
+          },
+          "gallery": [
+            {
+              "src": "/assets/teochew/images/qiaopi-zhangyimei-letter.webp",
+              "mobile": "/assets/teochew/images/qiaopi-zhangyimei-letter-mobile.webp",
+              "alt": "岭南金融博物馆藏张翼美潮汕侨批内信手写原件（含“在街中挑卖生果”字样）",
+              "position": "50% 50%",
+              "credit": "潮语资料《侨批》文档 · 岭南金融博物馆藏实物参考图"
+            }
+          ],
+          "sourceIds": [
+            "qiaopi-doc"
+          ]
+        },
+        {
+          "id": "qiaopi-zhengda",
+          "eyebrow": "07 / 实物考据 · 民间契约",
+          "title": "泉州新桥头正大信局封套：一诺千金的批局信用网。",
+          "text": "侨批不靠现代银行法条，全凭民间信义运转。即便战乱导致海路断绝，老批脚仍会步行数十里山路把银信交到侨眷手中，只因“收了人家的托付，就一定要送到”。这张闽南、潮汕地区典型的信局封套由泉州新桥头正大信局经办，封面手写“外付龙银拾元”，并印有“信差倘敢强取工资拒绝勿给，如有刁难请告本局”字样，清晰展现了当年民间批局的规范与信用约束。",
+          "image": {
+            "src": "/assets/teochew/images/qiaopi-zhengda-envelope.webp",
+            "mobile": "/assets/teochew/images/qiaopi-zhengda-envelope-mobile.webp",
+            "alt": "泉州新桥头正大信局侨批封套实物：外付龙银拾元及信力声明",
+            "position": "50% 50%",
+            "credit": "潮语资料《侨批》文档 · 泉州新桥头正大信局封套参考图"
+          },
+          "gallery": [],
+          "sourceIds": [
+            "qiaopi-doc"
+          ]
+        },
+        {
+          "id": "qiaopi-linshichen-1",
+          "eyebrow": "08 / 实物考据 · 烽火家书",
+          "title": "烽火家书 · 林史臣致儿子的抗战侨批",
+          "text": "平时是家长里短、育儿叮嘱，国难时则成为海外赤子捐款救国的通道。这封广东省档案馆藏抗战时期侨批，由印尼（吧城）华侨林史臣写给儿子林选英。信中在询问升学与家事之外，大篇幅关切国内抗战局势（“快乐中日战争日见好转，此次长沙大获胜利必现敌国兵力之有限”），并记录当地南侨筹赈会募捐及寄回药品、自来水笔等事宜，正是电影抗战侨批段落的真实历史原型。\n\n抗战侨批续页详述苏岛南侨华侨对于“此次国事赈灾委会”的逐月捐款明细与艰难邮寄手续（因战事限制只能通过航空或托友转寄），让后人看见一纸家书背后连接故土与世界的力量。\n\n回到当代，《来去打工》以“早餐”和“口袋”将打工日常的起伏落在可感物件上。国家统计局的农民工监测调查从就业、收入与生活维度记录着今日劳动者处境，可作为理解时代背景的延伸阅读，与百年侨批共同构成“谋生与守望”的双重时间截面（统计资料仅作社会背景延伸，不替代作品创作缘起）。",
+          "image": {
+            "src": "/assets/teochew/images/qiaopi-linshichen-1.webp",
+            "mobile": "/assets/teochew/images/qiaopi-linshichen-1-mobile.webp",
+            "alt": "广东省档案馆藏抗战时期林史臣致林选英侨批第一页（大有公司用笺）",
+            "position": "50% 50%",
+            "credit": "潮语资料《侨批》文档 · 广东省档案馆藏实物参考图"
+          },
+          "gallery": [
+            {
+              "src": "/assets/teochew/images/qiaopi-linshichen-2.webp",
+              "mobile": "/assets/teochew/images/qiaopi-linshichen-2-mobile.webp",
+              "alt": "广东省档案馆藏抗战时期林史臣侨批第二页手稿原件",
+              "position": "50% 50%",
+              "credit": "潮语资料《侨批》文档 · 广东省档案馆藏实物参考图"
+            }
+          ],
+          "sourceIds": [
+            "qiaopi-doc",
+            "work"
+          ]
+        }
+      ],
+      "sources": [
+        {
+          "id": "original",
+          "title": "王以诺：潮语原创《来去打工》（哔哩哔哩）",
+          "url": "https://www.bilibili.com/video/BV1VfWBenEyT/",
+          "note": "创作者发布 · 2024-08-25"
+        },
+        {
+          "id": "release",
+          "title": "Apple Music：《来去打工》单曲发行页",
+          "url": "https://music.apple.com/us/album/1806412026",
+          "note": "腾讯音乐人顶顶工作室发行 · 2025-02-12"
+        },
+        {
+          "id": "bg-doc",
+          "title": "本地整理：《来去打工》歌曲创作背景材料",
+          "url": "/assets/teochew/videos/wang-yinuo-original.mp4",
+          "note": "用户提供潮语资料 · 含王以诺成长经历、创作缘起与电影插曲改编说明"
+        },
+        {
+          "id": "film-doc",
+          "title": "本地整理：电影《给阿嬷的情书》剧情与潮汕文化资料",
+          "url": "/assets/teochew/images/poster-red-shopfront.webp",
+          "note": "用户提供潮语资料 · 蓝鸿春导演潮汕三部曲收官之作"
+        },
+        {
+          "id": "qiaopi-doc",
+          "title": "本地整理：潮汕侨批文化与馆藏实物档案参考",
+          "url": "/assets/teochew/images/qiaopi-zhangyimei-letter.webp",
+          "note": "用户提供潮语资料 · 岭南金融博物馆及广东省档案馆藏品图像与历史脉络"
+        },
+        {
+          "id": "language",
+          "title": "广东省委港澳工作办公室：人口语言",
+          "url": "https://www.gdhmo.gov.cn/gaikuang/content/post_70415.html",
+          "note": "广东地区方言分布背景"
+        },
+        {
+          "id": "work",
+          "title": "国家统计局：2025 年农民工监测调查报告",
+          "url": "https://www.stats.gov.cn/sj/zxfb/202604/t20260430_1963472.html",
+          "note": "社会背景延伸阅读，非作品创作证据"
+        }
+      ],
+      "research": {
+        "status": "awaiting-materials",
+        "note": "已接入王以诺原唱弹唱音频供全站聆听；正式双轨朗读与逐字时间标注仍在整理校核中，你也可先在下方声音实验室录制自己的版本。",
+        "tracks": [],
+        "syllables": []
+      }
+    }
+  ],
+  "credits": [
+    {
+      "title": "潮语电影《给阿嬷的情书》官方宣传海报（五幅）",
+      "url": "/assets/teochew/images/poster-cotton-postmark.webp",
+      "license": "项目研究与展览整理素材",
+      "licenseUrl": "/assets/teochew/images/poster-red-shopfront.webp",
+      "note": "来自项目提供《潮语资料》文件夹；已缩放转为 WebP 双规格供页面展示，版权归电影出品方及相关权利人所有。"
+    },
+    {
+      "title": "潮语歌曲《来去打工》实拍及翻唱影像三段（王以诺、广东卫视、徐培涌）",
+      "url": "/assets/teochew/videos/wang-yinuo-original.mp4",
+      "license": "项目研究与展览整理素材",
+      "licenseUrl": "/assets/teochew/videos/gd-tv-live.mp4",
+      "note": "来自项目提供《潮语资料》文件夹；已转码为标准 H.264/AAC MP4 并抽取音频与封面帧，仅供文化与方言声学研究展示。"
+    },
+    {
+      "title": "潮汕及闽南侨批实物档案参考图（岭南金融博物馆、广东省档案馆、泉州正大信局）",
+      "url": "/assets/teochew/images/qiaopi-zhangyimei-envelope.webp",
+      "license": "文化档案研究引用",
+      "licenseUrl": "/assets/teochew/images/qiaopi-linshichen-1.webp",
+      "note": "提取自项目提供《侨批.docx》文档；完整保留手写银信细节用于《来去打工》及潮汕侨批文化背景阐释。"
+    },
+    {
+      "title": "漓江山水摄影 · Dariusz Jemielniak (Pundit)",
+      "url": "https://commons.wikimedia.org/wiki/File:The_Li_River.jpg",
+      "license": "CC BY-SA 3.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0/",
+      "note": "已缩放、转为 WebP；首页底图有裁切与色彩叠加。图片衍生版本沿用相同许可。"
+    },
+    {
+      "title": "行政区域底图 · 阿里云 DataV GeoAtlas",
+      "url": "https://datav.aliyun.com/portal/school/atlas/area_selector",
+      "license": "来源说明",
+      "licenseUrl": "https://datav.aliyun.com/portal/school/atlas/area_selector",
+      "note": "底图用于地域导航；语言位置为概略标记，并非精确语言边界或作品采录地。"
+    }
+  ]
+}

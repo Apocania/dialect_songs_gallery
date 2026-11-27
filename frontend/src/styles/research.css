@@ -1,0 +1,515 @@
+.research-body h2,
+.materials-body .section-label h2 {
+  font: 600 clamp(25px, 2.7vw, 38px)/1.4 var(--display-font);
+}
+.research-lyric {
+  padding: 13px 19px;
+  border-left: 2px solid #ffb020;
+  background: #131c25;
+  margin-bottom: 18px;
+  font: 500 clamp(16px, 1.7vw, 23px)/1.8 var(--display-font);
+}
+.research-lyric button {
+  border-radius: 4px;
+  padding: 2px 5px;
+}
+.research-lyric button[aria-pressed='true'] {
+  color: #071c17;
+  background: var(--accent);
+  box-shadow: 0 0 10px #00f0b536;
+}
+.pitch-panel,
+.recording-workbench {
+  padding: clamp(14px, 2.1vw, 29px);
+  border: 1px solid var(--stage-border);
+  border-radius: 16px;
+  background: #0c1117;
+}
+.chart-toolbar,
+.pitch-legend,
+.waveform-heading,
+.waveform-controls,
+.audio-imports,
+.recording-actions,
+.offset-control,
+.loop-control {
+  display: flex;
+  align-items: center;
+  gap: 12px 19px;
+  flex-wrap: wrap;
+}
+.chart-toolbar {
+  justify-content: flex-end;
+  padding-bottom: 16px;
+  border-bottom: 1px solid var(--stage-border);
+  font-size: 12px;
+  color: #b2c0cd;
+}
+.segmented {
+  display: inline-flex;
+  padding: 3px;
+  border: 1px solid var(--stage-border);
+  border-radius: 999px;
+  gap: 2px;
+  margin-right: auto;
+}
+.segmented button {
+  position: relative;
+  isolation: isolate;
+  padding: 5px 15px;
+  border-radius: 999px;
+  font-size: 12px;
+}
+.segmented button[aria-pressed='true'] {
+  color: #bcffeb;
+}
+.chart-toolbar label,
+.waveform-heading label {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+}
+select {
+  padding: 4px 9px;
+  border: 1px solid #4d5c6c;
+  background: #121c27;
+  border-radius: 6px;
+  font-size: 12px;
+}
+input[type='range'] {
+  max-width: 100%;
+  accent-color: var(--accent);
+  cursor: pointer;
+}
+.chart-toolbar input {
+  width: 90px;
+}
+.pitch-legend {
+  padding: 12px 0;
+  font-size: 12px;
+}
+.pitch-legend span {
+  display: flex;
+  align-items: center;
+  gap: 7px;
+}
+.pitch-legend i {
+  width: 16px;
+  height: 3px;
+  border-radius: 2px;
+}
+.pitch-legend small {
+  margin-left: auto;
+  color: #9caab9;
+  font: 11px var(--mono);
+}
+.pitch-svg {
+  position: relative;
+  overflow: hidden;
+  border-radius: 9px;
+  border: 1px solid #27323d;
+  background:
+    linear-gradient(#15222d66 1px, transparent 1px),
+    linear-gradient(90deg, #15222d66 1px, transparent 1px), #0a0f16;
+  background-size: 25px 25px;
+}
+.pitch-svg svg {
+  width: 100%;
+  height: auto;
+  display: block;
+}
+.pitch-svg text {
+  fill: #8fa6b7;
+  font: 11px var(--mono);
+}
+.pitch-svg rect[fill='transparent'] {
+  cursor: crosshair;
+}
+.chart-empty {
+  position: absolute;
+  inset: 0;
+  background: #0b111758;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-direction: column;
+  text-align: center;
+  pointer-events: none;
+  padding: 10px;
+}
+.chart-empty > span {
+  font-size: 30px;
+  color: #73dbc4;
+}
+.chart-empty strong {
+  font: 550 clamp(15px, 1.7vw, 24px) var(--display-font);
+  color: #d6e7e0;
+}
+.chart-empty p {
+  font-size: 12px;
+  color: #a8b8c3;
+  margin-top: 5px;
+}
+.pitch-tooltip {
+  position: absolute;
+  pointer-events: none;
+  max-width: 13.6rem;
+  border: 1px solid #438679;
+  border-radius: 6px;
+  background: #13222df0;
+  backdrop-filter: blur(8px);
+  padding: 5px 9px;
+  font: 11px/1.5 var(--mono);
+  color: #c9ffed;
+}
+.chart-pan,
+.loop-control,
+.offset-control {
+  padding: 11px 0;
+  font-size: 12px;
+  color: #c6d1db;
+}
+.research-status,
+.privacy-note,
+.method-note,
+.notice {
+  padding: 14px 17px;
+  border: 1px solid var(--stage-border);
+  border-radius: 9px;
+  font-size: 13px;
+  color: #b6c3ce;
+}
+.research-status {
+  margin-top: 14px;
+  background: #13212a;
+}
+.research-status .live-dot {
+  margin-right: 9px;
+}
+.recorder-section {
+  padding-top: 52px;
+}
+.recording-workbench {
+  background:
+    radial-gradient(ellipse at top right, #24344066, transparent 55%), var(--stage-surface);
+}
+.recording-intro {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 24px;
+  margin-bottom: 17px;
+}
+.recording-intro h3 {
+  font: 560 clamp(21px, 2.3vw, 34px)/1.5 var(--display-font);
+}
+.recording-intro p {
+  font-size: 14px;
+  color: #acbac7;
+  margin-top: 7px;
+}
+.record-control {
+  display: grid;
+  justify-items: center;
+  min-width: 116px;
+  gap: 8px;
+}
+.record-control > span {
+  font: 12px/1.5 var(--sans);
+  color: #d6dce2;
+}
+.mic-meter {
+  --volume: 0;
+  position: relative;
+  isolation: isolate;
+  display: grid;
+  place-items: center;
+  width: 88px;
+  height: 88px;
+}
+.mic-meter i {
+  position: absolute;
+  inset: 11%;
+  border: 1px solid #ff83644d;
+  border-radius: 50%;
+  transform: scale(calc(0.88 + var(--volume) * 0.5));
+}
+.mic-meter i:nth-child(2) {
+  inset: 6%;
+  opacity: 0.65;
+  transform: scale(calc(0.88 + var(--volume) * 0.65));
+}
+.mic-meter i:nth-child(3) {
+  inset: 0;
+  opacity: 0.5;
+  transform: scale(calc(0.88 + var(--volume) * 0.8));
+}
+.record-button,
+.round-button {
+  display: grid;
+  place-items: center;
+  border-radius: 50%;
+  z-index: 1;
+}
+.record-button {
+  width: 52px;
+  height: 52px;
+  border: 1px solid #ef9478;
+  background: #482920;
+  color: #ffb097;
+}
+.is-recording .record-button {
+  background: #f75e4d;
+  color: #17191d;
+}
+.is-recording .mic-meter i {
+  border-color: #ff8568;
+}
+.audio-imports {
+  border-top: 1px solid var(--stage-border);
+  padding-top: 18px;
+  gap: 9px;
+}
+.file-button,
+.recording-actions button,
+.recording-actions a,
+.offset-control button,
+.waveform-controls button,
+.loop-control button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  padding: 7px 13px;
+  border: 1px solid #485767;
+  border-radius: 7px;
+  font-size: 12px;
+  cursor: pointer;
+  color: #d5e2e9;
+  background: #172330;
+}
+.file-button {
+  position: relative;
+  overflow: hidden;
+}
+.file-button input {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  opacity: 0;
+  cursor: pointer;
+}
+.file-button:focus-within {
+  outline: 2px solid var(--accent);
+}
+.audio-imports small {
+  color: var(--stage-muted);
+  font-size: 11px;
+}
+.privacy-note {
+  margin-top: 17px;
+  padding: 10px 0 0;
+  border: 0;
+  border-top: 1px solid var(--stage-border);
+  border-radius: 0;
+  font-size: 12px;
+}
+.notice {
+  margin-top: 18px;
+  background: #322622;
+  border-color: #865946;
+  color: #ffd3b6;
+}
+.comparison-audio {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 255px), 1fr));
+  gap: 16px;
+  margin-block: 16px;
+}
+.waveform {
+  border: 1px solid #334354;
+  background: #101923;
+  border-radius: 9px;
+  padding: 14px;
+}
+.waveform-heading {
+  justify-content: space-between;
+  font-size: 13px;
+  margin-bottom: 6px;
+}
+.waveform-controls {
+  margin-top: 5px;
+  font-size: 12px;
+  color: #b9c5ce;
+}
+.recording-actions {
+  margin-top: 7px;
+  gap: 7px;
+}
+.method-note {
+  margin: 26px 0 36px;
+  background: var(--stage-surface);
+}
+.method-note summary {
+  font-size: 15px;
+  color: #d8e6e9;
+}
+.method-note p {
+  margin-top: 10px;
+  line-height: 1.9;
+}
+.player-bar {
+  position: fixed;
+  z-index: 45;
+  bottom: max(16px, env(safe-area-inset-bottom));
+  left: 50%;
+  transform: translateX(-50%);
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  width: min(590px, calc(100% - 22px));
+  padding: 10px 17px 10px 11px;
+  border: 1px solid var(--stage-border);
+  border-radius: 40px;
+  background: #111b26eb;
+  backdrop-filter: blur(20px);
+  box-shadow: 0 8px 40px #0009;
+  view-transition-name: player;
+}
+.player-title {
+  display: flex;
+  align-items: center;
+  gap: 9px;
+  min-width: 0;
+}
+.mini-record {
+  width: 37px;
+  height: 37px;
+  border-radius: 50%;
+  object-fit: cover;
+  border: 4px solid #2a343c;
+  animation: spin 10s linear infinite;
+}
+.player-bar[data-playing='false'] .mini-record {
+  animation-play-state: paused;
+}
+.player-title > div {
+  min-width: 0;
+}
+.player-title a,
+.player-title small {
+  display: block;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+.player-title a {
+  font-weight: 580;
+  font-size: 14px;
+}
+.player-title small {
+  font-size: 10px;
+  color: #afbec7;
+}
+.round-button {
+  width: 33px;
+  height: 33px;
+  background: var(--accent);
+  color: #0a2520;
+  flex: none;
+}
+.time {
+  font: 11px var(--mono);
+  color: #c0ced5;
+}
+.player-bar input {
+  flex: 1;
+  min-width: 30px;
+  width: 60px;
+}
+.player-error {
+  position: absolute;
+  bottom: calc(100% + 5px);
+  left: 10%;
+  right: 10%;
+  padding: 5px 10px;
+  border-radius: 6px;
+  background: #3f2728;
+  text-align: center;
+  font-size: 12px;
+}
+@media (max-width: 760px) {
+  .chart-toolbar {
+    gap: 8px;
+    justify-content: flex-start;
+  }
+  .chart-toolbar input {
+    width: 67px;
+  }
+  .chart-toolbar label {
+    font-size: 11px;
+  }
+  .segmented {
+    margin-right: 0;
+  }
+  .segmented button {
+    padding: 4px 9px;
+  }
+  .pitch-panel,
+  .recording-workbench {
+    padding: 11px;
+  }
+  .pitch-legend {
+    gap: 7px;
+    font-size: 10px;
+  }
+  .pitch-legend small {
+    font-size: 9px;
+  }
+  .chart-empty > span {
+    font-size: 18px;
+  }
+  .chart-empty p {
+    font-size: 10px;
+  }
+  .chart-empty strong {
+    font-size: 14px;
+  }
+  .recording-intro {
+    gap: 10px;
+  }
+  .record-control {
+    min-width: 86px;
+  }
+  .recording-intro p {
+    font-size: 12px;
+  }
+  .mic-meter {
+    width: 72px;
+    height: 72px;
+  }
+  .record-button {
+    width: 44px;
+    height: 44px;
+  }
+  .player-bar {
+    gap: 7px;
+    padding: 7px 10px;
+  }
+  .player-bar > .bar-spectrum {
+    width: 27px;
+  }
+  .mini-record {
+    width: 29px;
+    height: 29px;
+  }
+  .player-title a {
+    font-size: 12px;
+  }
+  .player-title small {
+    max-width: 72px;
+  }
+  .player-bar .time {
+    font-size: 10px;
+  }
+}

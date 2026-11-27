@@ -1,0 +1,103 @@
+/* The browser snapshots the old map before React changes the route. */
+html[data-navigation='atlas']::view-transition-group(root) {
+  animation-duration: var(--atlas-duration);
+}
+html[data-navigation='atlas']::view-transition-old(root) {
+  transform-origin: var(--atlas-origin-x) var(--atlas-origin-y);
+  animation: atlas-depart var(--atlas-duration) var(--ease-flow) both;
+  mix-blend-mode: normal;
+}
+html[data-navigation='atlas']::view-transition-new(root) {
+  animation: atlas-arrive var(--atlas-duration) var(--ease-flow) both;
+  mix-blend-mode: normal;
+}
+::view-transition-group(site-header),
+::view-transition-group(player) {
+  animation-duration: 0s;
+}
+::view-transition-old(site-header),
+::view-transition-old(player) {
+  display: none;
+}
+::view-transition-new(site-header),
+::view-transition-new(player) {
+  animation: none;
+}
+@keyframes atlas-depart {
+  70% {
+    opacity: 1;
+  }
+  to {
+    transform: scale(1.75);
+    opacity: 0;
+  }
+}
+@keyframes atlas-arrive {
+  from {
+    clip-path: circle(16px at var(--atlas-origin-x) var(--atlas-origin-y));
+  }
+  to {
+    clip-path: circle(var(--atlas-radius) at var(--atlas-origin-x) var(--atlas-origin-y));
+  }
+}
+@keyframes hero-drift {
+  from {
+    transform: scale(1);
+  }
+  to {
+    transform: scale(1.08) translateX(-0.5%);
+  }
+}
+@keyframes light-drift {
+  from {
+    transform: translate(-4%, 2%) scale(0.96);
+  }
+  to {
+    transform: translate(4%, -2%) scale(1.05);
+  }
+}
+@keyframes spin {
+  to {
+    transform: rotate(1turn);
+  }
+}
+@keyframes wave-out {
+  0% {
+    transform: scale(0.8);
+    opacity: 0.7;
+  }
+  100% {
+    transform: scale(1.55);
+    opacity: 0.06;
+  }
+}
+@keyframes beam-flow {
+  to {
+    stroke-dashoffset: -100;
+  }
+}
+@keyframes marquee-run {
+  to {
+    transform: translateX(-25%);
+  }
+}
+[data-motion-paused='true'],
+[data-motion-paused='true']::before {
+  animation-play-state: paused !important;
+}
+html[data-motion='reduced'] *,
+html[data-motion='reduced'] *::before,
+html[data-motion='reduced'] *::after {
+  animation: none !important;
+  transition-duration: 0s !important;
+  scroll-behavior: auto !important;
+}
+@media (prefers-reduced-motion: reduce) {
+  html:not([data-motion='full']) *,
+  html:not([data-motion='full']) *::before,
+  html:not([data-motion='full']) *::after {
+    animation: none !important;
+    transition-duration: 0s !important;
+    scroll-behavior: auto !important;
+  }
+}

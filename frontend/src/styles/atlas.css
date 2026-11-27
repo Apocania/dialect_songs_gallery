@@ -1,0 +1,319 @@
+.atlas-section {
+  padding-block: 60px 12px;
+  background: radial-gradient(ellipse at 85% 65%, #12313942, transparent 55%);
+}
+.atlas-section.archive-top {
+  padding-top: 126px;
+}
+.atlas-connections {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+}
+.atlas {
+  position: relative;
+  background: var(--stage-surface);
+  border: 1px solid var(--stage-border);
+  border-radius: 18px;
+  overflow: hidden;
+  box-shadow: 0 24px 65px #0002;
+}
+.map-toolbar,
+.map-bottom,
+.map-song-list {
+  display: flex;
+  align-items: center;
+  gap: 15px;
+  padding: 15px 20px;
+  justify-content: space-between;
+}
+.map-toolbar {
+  border-bottom: 1px solid var(--stage-border);
+}
+.filter-pills {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 3px;
+}
+.filter-pills button {
+  position: relative;
+
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  border-radius: 30px;
+  padding: 7px 14px;
+  font-size: 13px;
+  color: var(--stage-muted);
+}
+.filter-pills button[aria-pressed='true'] {
+  color: #d2fff0;
+}
+.filter-pills button i {
+  width: 6px;
+  aspect-ratio: 1;
+  border-radius: 50%;
+}
+.map-coordinate,
+.map-bottom span {
+  font: 12px var(--mono);
+  color: #acbdcc;
+}
+.map-canvas {
+  position: relative;
+  background:
+    radial-gradient(ellipse at 65% 45%, #1233358c, transparent 53%),
+    linear-gradient(115deg, #0c1421, #08111c);
+}
+.map-canvas > svg {
+  display: block;
+  width: 100%;
+  height: clamp(330px, 43vw, 530px);
+  color: #81bbbf;
+}
+.province {
+  fill: #182e37;
+  stroke: #76b5b0;
+  stroke-width: 1.2;
+  filter: url(#coast-glow);
+}
+.province-label {
+  fill: #94a9b4;
+  font: 15px var(--sans);
+  text-anchor: middle;
+  letter-spacing: 0.16em;
+}
+.language-region text {
+  font: 600 13px var(--sans);
+  text-anchor: middle;
+  paint-order: stroke;
+  stroke: #112029;
+  stroke-width: 3px;
+}
+.region-wave,
+.pulse-ring {
+  transform-box: fill-box;
+  transform-origin: center;
+  animation: wave-out 3.4s ease-out infinite;
+}
+.language-region.selected .region-wave {
+  stroke-width: 2.5;
+}
+.pulse-ring {
+  fill: none;
+  stroke: var(--pin-color);
+  stroke-width: 2;
+}
+.pin-ring {
+  fill: #14252d;
+  stroke: var(--pin-color);
+  stroke-width: 1.4;
+}
+.pin-core {
+  fill: var(--pin-color);
+}
+.map-pin {
+  cursor: pointer;
+}
+.map-pin text {
+  fill: #101820;
+  font: bold 15px var(--sans);
+}
+.map-pin:focus-visible {
+  outline: none;
+}
+.map-pin:focus-visible .pin-ring {
+  stroke: white;
+  stroke-width: 3;
+}
+.map-svg-label rect {
+  fill: #101925;
+  stroke: #47655d;
+}
+.map-svg-label text {
+  fill: #f4f4e9;
+  font: 13px var(--sans);
+}
+.beam-trace {
+  stroke-dasharray: 7 93;
+  animation: beam-flow 5s linear infinite;
+}
+.sea-label {
+  font: 12px var(--mono);
+  letter-spacing: 0.18em;
+  fill: #7298a1;
+}
+.compass {
+  fill: #8cacae;
+  font: 14px var(--mono);
+}
+.map-zoom {
+  position: absolute;
+  top: 14px;
+  right: 14px;
+  display: grid;
+  gap: 5px;
+}
+.map-zoom button,
+.map-preview-close {
+  width: 34px;
+  height: 34px;
+  display: grid;
+  place-items: center;
+  border: 1px solid var(--stage-border);
+  border-radius: 8px;
+  background: #121d29;
+  color: white;
+}
+.map-hint {
+  position: absolute;
+  bottom: 12px;
+  right: 15px;
+  color: #9caeba;
+  font-size: 11px;
+}
+.map-preview {
+  position: absolute;
+  z-index: 4;
+  padding: 20px 12px 12px;
+  overflow: auto;
+  overscroll-behavior: contain;
+  border: 1px solid #5c817b;
+  border-radius: 13px;
+  background: #101b27ec;
+  color: var(--stage-text);
+  backdrop-filter: blur(16px);
+  box-shadow: 0 12px 36px #0008;
+}
+.map-preview-close {
+  position: absolute;
+  right: 5px;
+  top: 5px;
+  width: 26px;
+  height: 26px;
+  font-size: 19px;
+}
+.preview-track {
+  display: grid;
+  grid-template-columns: 52px minmax(0, 1fr);
+  gap: 10px;
+  align-items: center;
+}
+.preview-track + .preview-track {
+  padding-top: 12px;
+  margin-top: 12px;
+  border-top: 1px solid var(--stage-border);
+}
+.preview-track picture {
+  height: 68px;
+  border-radius: 5px;
+  overflow: hidden;
+}
+.preview-track small {
+  display: block;
+  font-size: 10px;
+  color: #b5c0cb;
+}
+.preview-track a {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  font-weight: 600;
+}
+.preview-track .listen-button {
+  min-height: 30px;
+  padding: 4px 9px;
+  font-size: 11px;
+  margin-top: 4px;
+  gap: 5px;
+}
+.map-bottom {
+  border-block: 1px solid var(--stage-border);
+  padding-block: 9px;
+}
+.map-bottom p {
+  color: #9eacbb;
+  font-size: 11px;
+}
+.map-bottom a {
+  color: #a4d8cd;
+}
+.map-song-list {
+  flex-wrap: wrap;
+  justify-content: flex-start;
+  padding-block: 13px;
+}
+.map-song-list a {
+  position: relative;
+  z-index: 1;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  font-size: 14px;
+}
+.map-song-list small,
+.map-song-list p {
+  font-size: 12px;
+  color: var(--stage-muted);
+}
+.map-song-list .arrow {
+  color: var(--accent);
+}
+@media (max-width: 760px) {
+  .atlas-section {
+    padding-top: 36px;
+  }
+  .atlas-section.archive-top {
+    padding-top: 94px;
+  }
+  .map-toolbar {
+    padding: 10px;
+  }
+  .filter-pills {
+    gap: 2px;
+  }
+  .filter-pills button {
+    padding: 6px 9px;
+    font-size: 12px;
+  }
+  .map-coordinate {
+    display: none;
+  }
+  .map-canvas > svg {
+    height: auto;
+    min-height: 270px;
+  }
+  .map-bottom {
+    gap: 6px;
+    padding-inline: 12px;
+  }
+  .map-bottom span {
+    white-space: nowrap;
+  }
+  .map-zoom {
+    top: 7px;
+    right: 7px;
+  }
+  .map-zoom button {
+    width: 29px;
+    height: 29px;
+  }
+  .map-song-list {
+    padding-inline: 12px;
+  }
+  .map-song-list a {
+    gap: 7px;
+  }
+  .map-preview {
+    padding: 15px 8px 8px;
+  }
+  .preview-track {
+    grid-template-columns: 38px 1fr;
+    gap: 7px;
+  }
+  .preview-track picture {
+    height: 52px;
+  }
+}

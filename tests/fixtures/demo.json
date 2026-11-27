@@ -1,0 +1,89 @@
+{
+  "schema_version": 1,
+  "songs": [
+    {
+      "id": "demo-song",
+      "title": "月落江边舟归",
+      "dialect": "模拟资料",
+      "summary": "这是一份用于验证网页与音频同步的演示资料。文字为自拟，音频为程序合成的单音，不对应真实方言、歌手或采录。",
+      "is_demo": true,
+      "recordings": [
+        {
+          "id": "demo-recording",
+          "title": "合成音频 · 框架演示",
+          "performer": "无真人演唱",
+          "source_label": "项目自拟文本与程序合成音频，仅用于功能验证。",
+          "is_demo": true,
+          "duration_ms": 9000,
+          "audio_path": "audio/demo.wav",
+          "lines": [
+            {
+              "id": "demo-line-1",
+              "position": 1,
+              "text": "月落江边舟归",
+              "translation": "自拟演示文本；尚未录入真实歌词、方言注音与文化解释。",
+              "start_ms": 0,
+              "end_ms": 9000,
+              "syllables": [
+                {
+                  "id": "demo-unit-1",
+                  "position": 1,
+                  "text": "月",
+                  "start_ms": 0,
+                  "end_ms": 800,
+                  "pronunciation": null,
+                  "annotation_status": "synthetic"
+                },
+                {
+                  "id": "demo-unit-2",
+                  "position": 2,
+                  "text": "落",
+                  "start_ms": 800,
+                  "end_ms": 2300,
+                  "pronunciation": null,
+                  "annotation_status": "synthetic"
+                },
+                {
+                  "id": "demo-unit-3",
+                  "position": 3,
+                  "text": "江",
+                  "start_ms": 2300,
+                  "end_ms": 3000,
+                  "pronunciation": null,
+                  "annotation_status": "synthetic"
+                },
+                {
+                  "id": "demo-unit-4",
+                  "position": 4,
+                  "text": "边",
+                  "start_ms": 3000,
+                  "end_ms": 5000,
+                  "pronunciation": null,
+                  "annotation_status": "synthetic"
+                },
+                {
+                  "id": "demo-unit-5",
+                  "position": 5,
+                  "text": "舟",
+                  "start_ms": 5000,
+                  "end_ms": 6200,
+                  "pronunciation": null,
+                  "annotation_status": "synthetic"
+                },
+                {
+                  "id": "demo-unit-6",
+                  "position": 6,
+                  "text": "归",
+                  "start_ms": 6200,
+                  "end_ms": 9000,
+                  "pronunciation": null,
+                  "annotation_status": "synthetic"
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

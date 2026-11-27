@@ -1,0 +1,38 @@
+<!doctype html>
+<html lang="zh-CN">
+  <meta charset="utf-8" /><meta
+    name="viewport"
+    content="width=device-width,initial-scale=1"
+  /><title>Mujica 连接核对</title
+  ><style>
+    body {
+      font: 18px/1.8 system-ui;
+      max-width: 760px;
+      margin: 10vh auto;
+      padding: 24px;
+      background: #eef3e7;
+      color: #183b2c;
+    }
+    code {
+      word-break: break-all;
+    }
+  </style>
+  <h1>已连接到当前 Mujica 开发目录</h1>
+  <p>这是一张临时连接检测页。</p>
+  <p>浏览器入口：<code id="entry"></code></p>
+  <p>对应项目：racknerd 上的 Mujica；当前开发服务监听服务器 127.0.0.1:5180。</p>
+  <p id="result">正在发送连接核对请求……</p>
+  <a href="/">返回网站</a>
+  <script>
+    document.querySelector('#entry').textContent = location.origin;
+    fetch('/api/__connection_check_20261126?entry=' + encodeURIComponent(location.origin), {
+      cache: 'no-store',
+    })
+      .then(() => {
+        document.querySelector('#result').textContent = '核对请求已发出。';
+      })
+      .catch(() => {
+        document.querySelector('#result').textContent = '页面可达，但核对请求未完成。';
+      });
+  </script>
+</html>
