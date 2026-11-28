@@ -1,31 +1,8 @@
 import { useId, useMemo, useState } from 'react';
 import { BookOpenText } from 'lucide-react';
-import type { ExhibitSong, LyricNote } from '../content/types';
+import type { ExhibitSong } from '../content/types';
 
-// Match the same normalized phrase as the content validator while preserving every original glyph.
-function tokenize(lyric: string, notes: LyricNote[]) {
-  const cleaned = (text: string) => text.replace(/[\s\p{P}]/gu, '');
-  const chars = Array.from(lyric);
-  const letters = chars.flatMap((c, i) => (cleaned(c) ? [{ c, i }] : []));
-  const terms = notes
-    .map((note) => ({ note, term: Array.from(cleaned(note.phrase)) }))
-    .filter((n) => n.term.length)
-    .sort((a, b) => b.term.length - a.term.length);
-  const parts: { text: string; note?: LyricNote }[] = [];
-  let pos = 0;
-  for (let j = 0; j < letters.length; j++) {
-    const match = terms.find(({ term }) => term.every((c, k) => letters[j + k]?.c === c));
-    if (!match) continue;
-    const start = letters[j].i,
-      end = letters[j + match.term.length - 1].i + 1;
-    if (start > pos) parts.push({ text: chars.slice(pos, start).join('') });
-    parts.push({ text: chars.slice(start, end).join(''), note: match.note });
-    pos = end;
-    j += match.term.length - 1;
-  }
-  if (pos < chars.length) parts.push({ text: chars.slice(pos).join('') });
-  return parts;
-}
+import { tokenize } from '../content/lyric';
 export function LyricNotes({ song }: { song: ExhibitSong }) {
   const [focus, setFocus] = useState<number | null>(null);
   const [hover, setHover] = useState<number | null>(null);
@@ -44,6 +21,7 @@ export function LyricNotes({ song }: { song: ExhibitSong }) {
   }
   return (
     <section
+      id="lyrics"
       className="lyric-interlude container"
       onKeyDown={(e) => {
         if (e.key === 'Escape') dismiss();
@@ -101,11 +79,17 @@ export function LyricNotes({ song }: { song: ExhibitSong }) {
               <>
                 <b>{note.phrase}</b>
                 <i>{note.pronunciation}</i>
-                <strong>{note.meaning}</strong>
-                <span>{note.note}</span>
+                {note.tone_value && (
+                  <strong>
+                    {note.tone_class} · {note.tone_value}
+                    {note.sandhi_tone_value && ' → ' + note.sandhi_tone_value + '（连读）'}
+                  </strong>
+                )}
+                <span>{note.meaning}</span>
+                {note.note && <span>{note.note}</span>}
               </>
             ) : (
-              <span>点按带注音的词，查看释义。</span>
+              <span>点按带注音的字，查看调值与释义。</span>
             )}
           </div>
         ) : null}

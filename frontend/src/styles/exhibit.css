@@ -189,13 +189,15 @@
   line-height: 2.65;
   font-family: var(--display-font);
   font-size: clamp(18px, 2vw, 29px);
+  text-wrap: balance;
 }
 .lyric-desk button {
   display: inline-flex;
   flex-direction: column;
   align-items: center;
   vertical-align: middle;
-  padding: 3px 6px;
+  min-inline-size: 44px;
+  padding: 3px 1px;
   margin: 1px;
   border: 1px solid transparent;
   border-radius: 7px;
@@ -832,9 +834,6 @@
   }
   .lyric-heading p {
     margin-left: 34px;
-  }
-  .lyric-desk button {
-    padding: 3px;
   }
   .lyric-gloss {
     font-size: 12px;

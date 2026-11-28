@@ -7,6 +7,7 @@ export function Waveform({
   onTime,
   onPlay,
   seekToken,
+  audition,
   startAt = 0,
   loopEnd,
 }: {
@@ -16,11 +17,13 @@ export function Waveform({
   onTime?: (t: number) => void;
   onPlay?: () => void;
   seekToken?: number;
+  audition?: { start: number; end: number };
   startAt?: number;
   loopEnd?: number;
 }) {
   const container = useRef<HTMLDivElement>(null);
   const wave = useRef<WaveSurfer | null>(null);
+  const auditionEnd = useRef<number | undefined>(undefined);
   const callback = useRef(onTime);
   callback.current = onTime;
   const playCallback = useRef(onPlay);
@@ -40,7 +43,7 @@ export function Waveform({
       container: container.current,
       url,
       height: 64,
-      waveColor: '#334155',
+      waveColor: ['#00f0b5', '#00f0b5', '#ff5e4d', '#ff5e4d'],
       progressColor: color,
       cursorColor: '#ffb020',
       barWidth: 2,
@@ -66,8 +69,15 @@ export function Waveform({
         void ws.play().catch(() => setError('无法播放此片段。'));
       }
     });
-    ws.on('timeupdate', (t) => {
+    ws.on('interaction', (t) => {
+      auditionEnd.current = undefined;
       callback.current?.(t);
+    });
+    ws.on('timeupdate', (t) => {
+      if (!ws.isPlaying()) return;
+      // Keep the last frame of a bounded audition inside its selected syllable.
+      const end = auditionEnd.current;
+      callback.current?.(end === undefined ? t : Math.min(t, end - 0.001));
       const b = bounds.current;
       if (b.loopEnd !== undefined && t >= b.loopEnd) ws.setTime(b.startAt);
     });
@@ -83,8 +93,20 @@ export function Waveform({
     };
   }, [url, color]);
   useEffect(() => {
-    if (ready) wave.current?.setTime(startAt);
+    if (ready) {
+      if (auditionEnd.current !== undefined) wave.current?.pause();
+      auditionEnd.current = undefined;
+      wave.current?.setTime(startAt);
+    }
   }, [startAt, ready, seekToken]);
+  useEffect(() => {
+    if (ready && audition) {
+      auditionEnd.current = audition.end;
+      void wave.current
+        ?.play(audition.start, audition.end)
+        .catch(() => setError('无法回放选中的字。'));
+    }
+  }, [audition, ready]);
   useEffect(() => wave.current?.setPlaybackRate(rate, true), [rate, url, ready]);
   return (
     <div className="waveform">
@@ -105,6 +127,7 @@ export function Waveform({
           disabled={!ready || !!error}
           onClick={() => {
             const w = wave.current;
+            auditionEnd.current = undefined;
             if (w?.isPlaying()) w.pause();
             else void w?.play().catch(() => setError('播放失败，请再次点击。'));
           }}

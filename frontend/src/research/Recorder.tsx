@@ -1,20 +1,53 @@
 import { useEffect, useRef, useState } from 'react';
-import type { ResearchTrack } from '../content/types';
+import type { PitchPoint, ResearchTrack } from '../content/types';
 import { Mic, Square } from 'lucide-react';
 import { useSiteMotion } from '../app/motion';
 import { analyze } from './audio';
 import { Waveform } from './Waveform';
-import { PitchChart } from './PitchChart';
-export function Recorder({ reference }: { reference?: ResearchTrack }) {
+import { monitorPitch } from './livePitch';
+import type { PitchTake } from './contours';
+export type LocalTrack = ResearchTrack & { starts?: number[] };
+interface RecorderProps {
+  reference?: ResearchTrack;
+  custom: ResearchTrack | null;
+  own: LocalTrack | null;
+  onReference: (track: ResearchTrack) => void;
+  onOwn: (track: LocalTrack | null) => void;
+  onLive: (take: PitchTake | null) => void;
+  onRecordingStart: () => void;
+  onTime: (time: number) => void;
+  seek: number;
+  seekToken: number;
+  characters: string[];
+  hasTiming: boolean;
+  offset: number;
+  onOffset: (value: number) => void;
+}
+export function Recorder({
+  reference,
+  custom,
+  own,
+  onOwn,
+  onReference,
+  onLive,
+  onRecordingStart,
+  onTime,
+  seek,
+  seekToken,
+  characters,
+  hasTiming,
+  offset,
+  onOffset,
+}: RecorderProps) {
   const [recording, setRecording] = useState(false);
   const [requesting, setRequesting] = useState(false);
   const [seconds, setSeconds] = useState(0);
-  const [own, setOwn] = useState<ResearchTrack | null>(null);
-  const [custom, setCustom] = useState<ResearchTrack | null>(null);
   const [busy, setBusy] = useState(false);
   const [error, setError] = useState('');
-  const [offset, setOffset] = useState(0);
-  const [time, setTime] = useState(0);
+  const startedAt = useRef(0);
+  const marks = useRef<number[]>([]);
+  const samples = useRef<PitchPoint[]>([]);
+  const [word, setWord] = useState(0);
   const recorder = useRef<MediaRecorder | null>(null);
   const stream = useRef<MediaStream | null>(null);
   const alive = useRef(true);
@@ -23,42 +56,30 @@ export function Recorder({ reference }: { reference?: ResearchTrack }) {
   const timer = useRef<ReturnType<typeof setInterval> | null>(null);
   const meter = useRef<HTMLDivElement>(null);
   const { reduced } = useSiteMotion();
-  // The meter is input-only. Never route the microphone back to the speakers.
+  const quiet = useRef(reduced);
+  quiet.current = reduced;
   useEffect(() => {
-    if (!recording || reduced || !stream.current || typeof AudioContext === 'undefined') return;
-    let context: AudioContext | undefined,
-      source: MediaStreamAudioSourceNode | undefined,
-      frame = 0;
+    if (!recording || !stream.current) return;
     const rings = meter.current;
+    let dispose: (() => void) | undefined;
     try {
-      context = new AudioContext();
-      const analyser = context.createAnalyser();
-      analyser.fftSize = 512;
-      source = context.createMediaStreamSource(stream.current);
-      source.connect(analyser);
-      void context.resume().catch(() => {});
-      const buffer = new Uint8Array(analyser.fftSize);
-      const tick = () => {
-        analyser.getByteTimeDomainData(buffer);
-        let energy = 0;
-        for (const sample of buffer) energy += ((sample - 128) / 128) ** 2;
-        rings?.style.setProperty(
-          '--volume',
-          String(Math.min(1, Math.sqrt(energy / buffer.length) * 3)),
-        );
-        frame = requestAnimationFrame(tick);
-      };
-      tick();
+      dispose = monitorPitch(stream.current, startedAt.current, (p, level) => {
+        samples.current.push(p);
+        onLive({
+          points: samples.current.slice(),
+          duration: (performance.now() - startedAt.current) / 1000,
+          starts: marks.current.slice(),
+        });
+        if (!quiet.current) rings?.style.setProperty('--volume', String(level));
+      });
     } catch {
-      /* Recording remains available independently of the level meter. */
+      setError('当前设备无法实时显示音高，停止录音后仍会分析完整片段。');
     }
     return () => {
-      cancelAnimationFrame(frame);
-      source?.disconnect();
-      void context?.close().catch(() => {});
+      dispose?.();
       rings?.style.removeProperty('--volume');
     };
-  }, [recording, reduced]);
+  }, [recording, onLive]);
   const localReference = custom || reference;
   useEffect(() => {
     alive.current = true;
@@ -74,8 +95,10 @@ export function Recorder({ reference }: { reference?: ResearchTrack }) {
       urls.current.forEach(URL.revokeObjectURL);
     };
   }, []);
-  async function consume(blob: Blob, kind: 'own' | 'reference') {
+  async function consume(blob: Blob, kind: 'own' | 'reference', starts?: number[]) {
     if (blob.size > 30 * 1024 * 1024) {
+      setBusy(false);
+      onLive(null);
       setError('单句文件请小于 30 MB、短于 45 秒。');
       return;
     }
@@ -95,19 +118,30 @@ export function Recorder({ reference }: { reference?: ResearchTrack }) {
         points: result.points,
         source: '本次浏览器会话，本地处理',
       };
-      if (kind === 'own') setOwn(next);
-      else setCustom(next);
+      if (kind === 'own') {
+        if (own) URL.revokeObjectURL(own.url);
+        onOwn({ ...next, starts });
+      } else {
+        if (custom) URL.revokeObjectURL(custom.url);
+        onReference(next);
+      }
       if (!result.points.some((p) => p.hz !== null))
         setError('已保留音频，但没有识别到稳定人声音高。可回放或换一段更清晰的录音。');
     } catch (e) {
       if (alive.current && !(e instanceof DOMException && e.name === 'AbortError'))
         setError(e instanceof Error ? e.message : '无法处理音频。');
     } finally {
-      if (alive.current) setBusy(false);
+      if (alive.current) {
+        setBusy(false);
+        onLive(null);
+      }
     }
   }
   function stop() {
-    if (recorder.current?.state === 'recording') recorder.current.stop();
+    if (recorder.current?.state === 'recording') {
+      setBusy(true);
+      recorder.current.stop();
+    }
     stream.current?.getTracks().forEach((t) => {
       if (t.readyState !== 'ended') t.stop();
     });
@@ -153,10 +187,16 @@ export function Recorder({ reference }: { reference?: ResearchTrack }) {
         if (timer.current) clearInterval(timer.current);
         if (alive.current) {
           setRecording(false);
-          void consume(new Blob(chunks, { type: mr.mimeType }), 'own');
+          void consume(new Blob(chunks, { type: mr.mimeType }), 'own', marks.current.slice());
         }
       };
       mr.start();
+      startedAt.current = performance.now();
+      marks.current = hasTiming || !characters.length ? [] : [0];
+      samples.current = [];
+      setWord(0);
+      onRecordingStart();
+      onLive({ points: [], duration: 0, starts: marks.current.slice() });
       setSeconds(0);
       setRecording(true);
       const started = Date.now();
@@ -212,6 +252,23 @@ export function Recorder({ reference }: { reference?: ResearchTrack }) {
           </span>
         </div>
       </div>
+      {recording && marks.current.length > 0 && (
+        <div className="mark-lyrics">
+          <span>
+            正在录第 {word + 1} 字 <b>{characters[word]}</b>
+          </span>
+          <button
+            disabled={word + 1 >= characters.length}
+            onClick={() => {
+              marks.current.push((performance.now() - startedAt.current) / 1000);
+              setWord(marks.current.length - 1);
+            }}
+          >
+            下一字{word + 1 < characters.length ? ' · ' + characters[word + 1] : ''}
+          </button>
+          <small>唱到下一字时点按，记录实际换字时间。</small>
+        </div>
+      )}
       <div className="audio-imports">
         <label className="file-button">
           导入参考片段
@@ -252,7 +309,13 @@ export function Recorder({ reference }: { reference?: ResearchTrack }) {
         <>
           <div className="comparison-audio">
             {localReference && (
-              <Waveform url={localReference.url} label="A / 参考声音" onTime={setTime} />
+              <Waveform
+                url={localReference.url}
+                label="A / 参考声音"
+                onTime={onTime}
+                startAt={Math.min(seek, localReference.duration)}
+                seekToken={seekToken}
+              />
             )}{' '}
             {own && (
               <div>
@@ -260,7 +323,9 @@ export function Recorder({ reference }: { reference?: ResearchTrack }) {
                   color="#ff4d3d"
                   url={own.url}
                   label="B / 我的录音"
-                  onTime={(t) => setTime(t + offset)}
+                  startAt={Math.min(own.duration, Math.max(0, seek - offset))}
+                  seekToken={seekToken}
+                  onTime={(t) => onTime(t + offset)}
                 />
                 <div className="recording-actions">
                   <a href={own.url} download="mujica-my-voice">
@@ -269,7 +334,7 @@ export function Recorder({ reference }: { reference?: ResearchTrack }) {
                   <button
                     onClick={() => {
                       URL.revokeObjectURL(own.url);
-                      setOwn(null);
+                      onOwn(null);
                     }}
                   >
                     清除录音
@@ -288,12 +353,12 @@ export function Recorder({ reference }: { reference?: ResearchTrack }) {
                 max="5"
                 step=".05"
                 value={offset}
-                onChange={(e) => setOffset(Number(e.target.value))}
+                onChange={(e) => onOffset(Number(e.target.value))}
               />
-              <button onClick={() => setOffset(0)}>重置</button>
+              <button onClick={() => onOffset(0)}>重置</button>
             </label>
           )}
-          <PitchChart tracks={tracks} time={time} offset={offset} />
+
           <p className="small-note">
             本地音高为单声部探索性估计（YIN 差分阈值 0.15，65–550
             Hz），不作为正式语言学标注或演唱评分。

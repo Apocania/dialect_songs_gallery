@@ -45,3 +45,8 @@ export async function analyze(
     worker.postMessage({ samples, rate: 8000 }, [samples.buffer]);
   });
 }
+
+export function normalizePitchToMidi(hz: number, minHz: number, maxHz: number) {
+  if (maxHz === minHz) return 0.5;
+  return Math.max(0, Math.min(1, Math.log2(hz / minHz) / Math.log2(maxHz / minHz)));
+}

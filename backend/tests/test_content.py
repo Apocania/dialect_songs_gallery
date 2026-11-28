@@ -19,7 +19,13 @@ def exhibit():
 def test_current_content_and_local_assets(exhibit):
     content = validate_content(exhibit)
     assert [s.id for s in content.songs] == ["lai-qu-da-gong"]
-    assert content.songs[0].research.tracks == []
+    research = content.songs[0].research
+    assert research.status == "singing-estimate"
+    (track,) = research.tracks
+    assert track.kind == "singing" and any(p.hz for p in track.points)
+    assert len(research.syllables) == 18
+    assert all(unit.speechStart is None and unit.speechEnd is None for unit in research.syllables)
+    assert any(unit.annotationNote for unit in research.syllables)
 
 
 @pytest.mark.parametrize(
@@ -92,6 +98,9 @@ def test_publish_replaces_old_catalog_and_saves_recoverable_snapshot(seeded, exh
 
 def test_lyric_notes_and_backward_compatible_galleries(exhibit):
     song = exhibit["songs"][0]
+    song["lyricNotes"] = [
+        {"id": "phrase", "phrase": "无钱", "pronunciation": "bô-tsînn", "meaning": "没钱"}
+    ]
     note = song["lyricNotes"][0]
     note["phrase"] = "无，钱"
     validate_content(exhibit)
@@ -126,3 +135,16 @@ def test_media_upload_rejects_active_content():
     with pytest.raises(ValueError):
         studio.media_extension(b"<html><script>alert(1)</script></html>")
     assert studio.media_extension(b"RIFFxxxxWAVE") == ".wav"
+
+
+def test_tone_note_order_and_bounds(exhibit):
+    notes = exhibit["songs"][0]["lyricNotes"]
+    assert notes[0]["phrase"] == notes[9]["phrase"] == "无"
+    assert notes[0]["tonal_contour_points"] != notes[9]["tonal_contour_points"]
+    notes[0]["tonal_contour_points"] = [1.1]
+    with pytest.raises(ValidationError):
+        validate_content(exhibit)
+    notes[0]["tonal_contour_points"] = [0.1]
+    notes.reverse()
+    with pytest.raises(ValidationError, match="顺序"):
+        validate_content(exhibit)

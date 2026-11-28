@@ -1,346 +1,629 @@
-import { useEffect, useId, useMemo, useState } from 'react';
-import type { ResearchTrack, Syllable } from '../content/types';
-import { ActivePill } from '../components/fx/ExhibitMotion';
+import { useId, useLayoutEffect, useMemo, useRef, useState, type KeyboardEvent } from 'react';
+import { scaleLinear, scaleBand } from 'd3-scale';
+import { line } from 'd3-shape';
+import { axisBottom } from 'd3-axis';
+import { select } from 'd3-selection';
+import { AudioLines } from 'lucide-react';
+import { CharacterReading } from './CharacterReading';
+import type { PitchPoint } from '../content/types';
+import { normalizePitchToMidi } from './audio';
+import {
+  summarizeMelody,
+  characterTone,
+  toneTrend,
+  compareTrends,
+  type PitchTake,
+  type Column,
+  type Interval,
+} from './contours';
 
-const emptySyllables: Syllable[] = [];
-function trackColor(track: Pick<ResearchTrack, 'id' | 'kind'>) {
-  if (track.id === 'reference') return '#00f0b5';
-  return track.kind === 'speech' ? '#00f0b5' : '#ff5e4d';
-}
-const noteNames = ['C', 'C♯', 'D', 'D♯', 'E', 'F', 'F♯', 'G', 'G♯', 'A', 'A♯', 'B'];
-export function PitchChart({
-  tracks,
-  syllables = emptySyllables,
-  time = 0,
-  onSeek,
-  offset = 0,
-  cursorKind = 'singing',
+export type ChartMode = 'lyric' | 'time';
+type XY = { x: number; y: number | null };
+const path = line<XY>()
+  .defined((p) => p.y !== null)
+  .x((p) => p.x)
+  .y((p) => p.y!);
+const top = 37,
+  bottom = 207,
+  height = 305,
+  left = 37,
+  right = 42;
+const y = scaleLinear([0, 1], [bottom, top]).clamp(true);
+const none: PitchPoint[] = [];
+function CharacterAxis({
+  columns,
+  scale,
 }: {
-  tracks: ResearchTrack[];
-  syllables?: Syllable[];
-  time?: number;
-  onSeek?: (time: number) => void;
-  offset?: number;
-  cursorKind?: 'speech' | 'singing';
+  columns: Column[];
+  scale: ReturnType<typeof scaleBand<number>>;
 }) {
-  const chartId = useId();
-  const [overlay, setOverlay] = useState(false);
-  const [axis, setAxis] = useState('time');
+  const ref = useRef<SVGGElement>(null);
+  useLayoutEffect(() => {
+    const axis = select(ref.current!);
+    axis.call(
+      axisBottom(scale)
+        .tickSize(0)
+        .tickFormat((i) => columns[i].text),
+    );
+    axis.select('.domain').remove();
+    axis.selectAll<SVGTextElement, number>('.tick text').each(function (i) {
+      const node = select(this),
+        note = columns[i].note;
+      node.text('').attr('y', 0).attr('dy', 0);
+      node
+        .append('tspan')
+        .attr('class', 'axis-character')
+        .attr('x', 0)
+        .attr('y', 23)
+        .text(columns[i].text);
+      node
+        .append('tspan')
+        .attr('x', 0)
+        .attr('y', 42)
+        .text(note?.pronunciation || '—');
+      node
+        .append('tspan')
+        .attr('class', 'axis-tone')
+        .attr('x', 0)
+        .attr('y', 59)
+        .text(
+          note?.sandhi_tone_value
+            ? note.tone_value + '→' + note.sandhi_tone_value
+            : note?.tone_value || '待核',
+        );
+    });
+  }, [columns, scale]);
+  return <g ref={ref} transform={`translate(0,${bottom})`} aria-hidden="true" />;
+}
+
+interface Props {
+  columns: Column[];
+  intervals: (Interval | null)[];
+  melody?: PitchTake;
+  own?: PitchTake;
+  referenceLabel: string;
+  official: boolean;
+  showOwn: boolean;
+  onToggleOwn: () => void;
+  mode: ChartMode;
+  onMode: (mode: ChartMode) => void;
+  offset: number;
+  activeColumn: number;
+  time: number;
+  onSeek: (time: number) => void;
+  onSelect: (index: number) => void;
+  onAudition: (index: number) => void;
+  estimated: boolean;
+}
+export function PitchChart({
+  columns,
+  intervals,
+  melody,
+  own,
+  official,
+  referenceLabel,
+  showOwn,
+  onToggleOwn,
+  mode,
+  onMode,
+  offset,
+  activeColumn,
+  time,
+  onSeek,
+  onSelect,
+  onAudition,
+  estimated,
+}: Props) {
+  const [hover, setHover] = useState<number | null>(null);
   const [zoom, setZoom] = useState(1);
   const [pan, setPan] = useState(0);
-  const [hover, setHover] = useState<{ x: number; y: number; label: string } | null>(null);
-  useEffect(() => {
-    setHover(null);
-  }, [tracks, axis, overlay, zoom, pan, offset, syllables]);
-  const duration = Math.max(1, ...tracks.map((t) => t.duration));
-  const count = Math.max(1, syllables.length);
-  const end = axis === 'syllable' ? count : duration;
-  const span = end / zoom;
-  const start = pan * (end - span);
-  const width = 900,
-    left = 60,
-    right = 875;
-  const rowHeight = 140;
-  const height = overlay ? 210 : Math.max(2, tracks.length) * rowHeight + 60;
-  const values = tracks.flatMap((t) =>
-    t.points.filter((p) => p.hz !== null).map((p) => 12 * Math.log2(p.hz! / 440) + 69),
-  );
-  const min = values.length ? Math.floor(Math.min(...values) / 6) * 6 : 36;
-  const max = values.length ? Math.ceil(Math.max(...values) / 6) * 6 + 6 : 84;
-  function xValue(t: ResearchTrack, seconds: number, index: number) {
-    if (axis === 'time') return seconds + (index === 1 ? offset : 0);
-    const i = syllables.findIndex(
-      (s) =>
-        seconds >= (t.kind === 'speech' ? s.speechStart : s.start) &&
-        seconds <= (t.kind === 'speech' ? s.speechEnd : s.end),
-    );
-    if (i < 0) return null;
-    const s = syllables[i];
-    const a = t.kind === 'speech' ? s.speechStart : s.start,
-      b = t.kind === 'speech' ? s.speechEnd : s.end;
-    return i + (seconds - a) / (b - a);
-  }
-  const x = (v: number) => left + ((v - start) / span) * (right - left);
-  const y = (hz: number, row: number) =>
-    40 + row * rowHeight + (1 - (12 * Math.log2(hz / 440) + 69 - min) / (max - min)) * 100;
-  const curves = useMemo(
+  const [inspectTime, setInspectTime] = useState<number | null>(null);
+  const [chosen, setChosen] = useState<number | null>(null);
+  const id = useId();
+  const perChar = mode === 'lyric';
+  const width = perChar ? Math.max(680, left + columns.length * 51 + 14) : 850;
+  const x = useMemo(
     () =>
-      tracks.map((track, index) => {
-        const row = overlay ? 0 : index;
-        const segments: string[][] = [];
-        let segment: string[] = [];
-        for (const p of track.points) {
-          const v = xValue(track, p.time, index);
-          if (p.hz === null || v === null || v < start || v > start + span) {
-            segment = [];
-            continue;
-          }
-          if (!segment.length) segments.push(segment);
-          segment.push(x(v).toFixed(2) + ',' + y(p.hz, row).toFixed(2));
-        }
-        const baseline = 140 + row * rowHeight;
-        return {
-          line: segments.map((points) => 'M' + points.join(' L')).join(' '),
-          areas: segments.map(
-            (points) =>
-              points.join(' ') +
-              ' ' +
-              points.at(-1)!.split(',')[0] +
-              ',' +
-              baseline +
-              ' ' +
-              points[0].split(',')[0] +
-              ',' +
-              baseline,
-          ),
-        };
-      }),
-    [tracks, axis, overlay, zoom, pan, offset, syllables, min, max],
+      scaleBand<number>()
+        .domain(columns.map((_, i) => i))
+        .range([left, width - right]),
+    [columns, width],
   );
-  const cursorTrack = tracks.find((t) => t.kind === cursorKind) || tracks[0];
-  const cursorValue = cursorTrack ? xValue(cursorTrack, time, 0) : null;
+  const total = Math.max(1, melody?.duration || 0, (own?.duration || 0) + offset);
+  const span = total / zoom;
+  const start = pan * (total - span),
+    end = start + span;
+  const seconds = scaleLinear([start, end], [left, width - right]);
+  function pointerTime(node: SVGRectElement, clientX: number) {
+    const box = node.getBoundingClientRect();
+    return start + span * Math.max(0, Math.min(1, (clientX - box.left) / box.width));
+  }
+  const notes = melody?.points || none,
+    user = own?.points || none;
+  const timeReadouts = [{ label: referenceLabel, points: notes, shift: 0 }];
+  if (showOwn) timeReadouts.push({ label: '我的录音', points: user, shift: offset });
+  const [low, high] = useMemo(() => {
+    let min = Infinity,
+      max = 0;
+    for (const points of [notes, user])
+      for (const p of points)
+        if (p.hz !== null && p.hz > 0) {
+          min = Math.min(min, p.hz);
+          max = Math.max(max, p.hz);
+        }
+    return max ? [min, max] : [65, 550];
+  }, [notes, user]);
+  const ordinate = (hz: number) => y(normalizePitchToMidi(hz, low, high));
+  const summaries = useMemo(
+    () => intervals.map((span) => summarizeMelody(notes, span)),
+    [intervals, notes],
+  );
+  const tones = useMemo(() => columns.map((c) => characterTone(c.note)), [columns]);
+  const verdicts = columns.map((_, i) =>
+    compareTrends(toneTrend(tones[i]), summaries[i].trend, intervals[i]?.annotationNote),
+  );
+  const bestExample = verdicts.findIndex(
+    (v, i) => v.state === 'same' && toneTrend(tones[i]) !== 'level',
+  );
+  const firstComparable = verdicts.findIndex((v) => v.state !== 'unknown');
+  const example = bestExample >= 0 ? bestExample : Math.max(0, firstComparable);
+  const inspected = activeColumn >= 0 ? activeColumn : (chosen ?? example);
+  const selectColumn = (i: number) => {
+    setChosen(i);
+    onSelect(i);
+  };
+  const center = (i: number) => x(i)! + x.bandwidth() / 2;
+  const gap = { x: 0, y: null };
+  const melodyWords: XY[][] = summaries.map((s, i) => {
+    if (s.hz === null) return [];
+    const point = { x: center(i), y: ordinate(s.hz) };
+    if (s.firstHz === null || s.lastHz === null) return [point];
+    const half = x.bandwidth() * 0.32;
+    return [
+      { x: center(i) - half, y: ordinate(s.firstHz) },
+      point,
+      { x: center(i) + half, y: ordinate(s.lastHz) },
+    ];
+  });
+  const melodyCurve = perChar
+    ? melodyWords.flatMap((points) => [...points, gap])
+    : notes
+        .filter((p) => p.time >= start && p.time <= end)
+        .map((p) => ({ x: seconds(p.time), y: p.hz === null ? null : ordinate(p.hz) }));
+  const toneCurves: XY[][] = tones.map((values, i) => {
+    const win = intervals[i];
+    if (!perChar && (!win || !official)) return [];
+    return values.map((v, j) => {
+      const fraction = values.length === 1 ? 0.5 : j / (values.length - 1);
+      return {
+        x: perChar
+          ? x(i)! + x.bandwidth() * (0.18 + 0.64 * fraction)
+          : seconds(win!.start + fraction * (win!.end - win!.start)),
+        y: y(v),
+      };
+    });
+  });
+  function bridges(groups: XY[][]) {
+    return groups.flatMap((points, i) => {
+      const previous = groups[i - 1]?.at(-1);
+      return previous && points.length && !columns[i].breakBefore ? [previous, points[0], gap] : [];
+    });
+  }
+  const ownCurve: XY[] = [];
+  if (!perChar) {
+    for (const p of user) {
+      const t = p.time + offset;
+      if (t >= start && t <= end)
+        ownCurve.push({ x: seconds(t), y: p.hz === null ? null : ordinate(p.hz) });
+    }
+  } else {
+    const windows = own?.starts?.length
+      ? own.starts.map((start, i) => ({ start, end: own.starts?.[i + 1] ?? own.duration }))
+      : intervals;
+    let j = 0;
+    for (const p of user) {
+      const t = p.time + (own?.starts?.length ? 0 : offset);
+      while (j < windows.length && (!windows[j] || t >= windows[j]!.end)) j++;
+      const win = windows[j];
+      if (!win || t < win.start || j >= columns.length) {
+        ownCurve.push({ x: 0, y: null });
+        continue;
+      }
+      ownCurve.push({
+        x: x(j)! + (x.bandwidth() * (t - win.start)) / (win.end - win.start),
+        y: p.hz === null ? null : ordinate(p.hz),
+      });
+    }
+  }
+  const displayOwn = showOwn && ownCurve.some((p) => p.y !== null);
+  const measured = melodyCurve.some((p) => p.y !== null);
+  const selected = perChar && hover !== null ? columns[hover] : undefined;
+  const timeColumn =
+    !perChar && official && inspectTime !== null
+      ? intervals.findIndex((win) => win && inspectTime >= win.start && inspectTime < win.end)
+      : -1;
+  const tip = selected?.note;
+  const choose = (next: ChartMode) => {
+    setHover(null);
+    setInspectTime(null);
+    onMode(next);
+  };
+  function keyboard(e: KeyboardEvent<SVGRectElement>, i: number) {
+    if (e.key === 'Escape') {
+      setHover(null);
+      return;
+    }
+    if (e.key === 'Enter' || e.key === ' ') {
+      e.preventDefault();
+      selectColumn(i);
+      return;
+    }
+    const step = e.key === 'ArrowRight' ? 1 : e.key === 'ArrowLeft' ? -1 : 0;
+    if (step) {
+      e.preventDefault();
+      e.currentTarget.ownerSVGElement
+        ?.querySelector<SVGRectElement>(`[data-column="${i + step}"]`)
+        ?.focus();
+    }
+  }
   return (
-    <div className="pitch-panel">
-      <div className="chart-toolbar">
-        <div className="segmented" role="group" aria-label="曲线布局">
-          <button aria-pressed={!overlay} onClick={() => setOverlay(false)}>
-            {!overlay && <ActivePill id={chartId + '-layout'} />}
-            <span>分轨</span>
+    <section className="pitch-panel tonal-panel" aria-label="依字行腔工作台">
+      <div className="pitch-controls">
+        <div className="segmented" role="group" aria-label="图表横轴">
+          <button aria-pressed={perChar} onClick={() => choose('lyric')}>
+            逐字对照
           </button>
-          <button aria-pressed={overlay} onClick={() => setOverlay(true)}>
-            {overlay && <ActivePill id={chartId + '-layout'} />}
-            <span>叠合</span>
+          <button aria-pressed={!perChar} onClick={() => choose('time')}>
+            片段时间
           </button>
         </div>
-        <label>
-          横轴{' '}
-          <select
-            aria-label="横轴"
-            value={axis}
-            onChange={(e) => {
-              setAxis(e.target.value);
-              setPan(0);
-            }}
-          >
-            <option value="time">实际时间</option>
-            <option value="syllable" disabled={!syllables.length}>
-              音节对齐
-            </option>
-          </select>
-        </label>
-        <label>
-          缩放{' '}
-          <input
-            aria-label="曲线缩放"
-            type="range"
-            min="1"
-            max="4"
-            step=".5"
-            value={zoom}
-            onChange={(e) => setZoom(Number(e.target.value))}
-          />
-        </label>
+        {!perChar && (melody || own) && (
+          <label className="time-zoom">
+            缩放
+            <input
+              aria-label="曲线缩放"
+              type="range"
+              min="1"
+              max="4"
+              step=".5"
+              value={zoom}
+              onChange={(e) => {
+                setZoom(Number(e.target.value));
+                setInspectTime(null);
+              }}
+            />
+          </label>
+        )}
+        {own && (
+          <label className="trace-switch">
+            <input
+              type="checkbox"
+              checked={showOwn}
+              aria-label="显示录音轨迹"
+              onChange={onToggleOwn}
+            />
+            显示我的录音
+          </label>
+        )}
       </div>
       <div className="pitch-legend">
-        {(tracks.length
-          ? tracks
-          : [
-              { id: 'pending-speech', label: '自然朗读', kind: 'speech' as const },
-              { id: 'pending-sing', label: '演唱旋律', kind: 'singing' as const },
-            ]
-        ).map((t) => (
-          <span key={t.id}>
-            <i style={{ background: trackColor(t) }} />
-            {t.label}
+        {(perChar || (official && intervals.some(Boolean))) && (
+          <span>
+            <i className="tone-swatch" />
+            字调 · 五度调值
           </span>
-        ))}
-        <small>音高 / MIDI 半音</small>
+        )}
+        {melody && (
+          <span>
+            <i className="melody-swatch" />
+            {referenceLabel} · {perChar ? '字内走势与中位音高' : '连续采样'}
+          </span>
+        )}
+        {own && showOwn && (
+          <span>
+            <i className="own-swatch" />
+            我的录音
+          </span>
+        )}
+        <small>{perChar ? '横轴按字等宽' : '横轴按秒计时'}</small>
       </div>
-      <div className="pitch-svg">
-        <svg
-          viewBox={`0 0 ${width} ${height}`}
-          role="img"
-          aria-label="朗读与演唱音高对比图"
-          onPointerLeave={() => setHover(null)}
-          onPointerCancel={() => setHover(null)}
-        >
-          <defs>
-            <filter id={chartId + '-glow'} x="-8%" y="-18%" width="116%" height="136%">
-              <feGaussianBlur stdDeviation="2.2" />
-              <feMerge>
-                <feMergeNode />
-                <feMergeNode in="SourceGraphic" />
-              </feMerge>
-            </filter>
-            {tracks.map((track, i) => (
-              <linearGradient
-                key={track.id}
-                id={chartId + '-area-' + i}
-                x1="0"
-                x2="0"
-                y1="0"
-                y2="1"
-              >
-                <stop stopColor={trackColor(track)} stopOpacity=".24" />
-                <stop offset="1" stopColor={trackColor(track)} stopOpacity=".02" />
-              </linearGradient>
+      <div className="plot-scroll" data-lenis-prevent-horizontal="">
+        <div className="pitch-svg" style={{ minWidth: perChar ? width : 500 }}>
+          <svg
+            viewBox={`0 0 ${width} ${height}`}
+            role="group"
+            aria-label="字调、旋律与我的录音"
+            onPointerLeave={() => {
+              setHover(null);
+              setInspectTime(null);
+            }}
+            onPointerCancel={() => {
+              setHover(null);
+              setInspectTime(null);
+            }}
+          >
+            <defs>
+              <clipPath id={id + '-plot'}>
+                <rect
+                  x={left - 2}
+                  y={top - 4}
+                  width={width - left - right + 4}
+                  height={bottom - top + 8}
+                />
+              </clipPath>
+            </defs>
+            <text className="tone-axis-label" x={left} y="17">
+              {perChar || official ? '字调 · 度' : ''}
+            </text>
+            {(measured || displayOwn) && (
+              <text className="hz-axis-label" x={width - 5} y="17" textAnchor="end">
+                音高 · Hz
+              </text>
+            )}
+            {[0, 0.25, 0.5, 0.75, 1].map((t) => (
+              <g key={t}>
+                <line
+                  x1={left}
+                  x2={width - right}
+                  y1={y(t)}
+                  y2={y(t)}
+                  stroke="#31404a"
+                  strokeDasharray="3 6"
+                />
+                {(perChar || official) && (
+                  <text x={left - 9} y={y(t) + 4} textAnchor="end">
+                    {1 + t * 4}
+                  </text>
+                )}
+                {(measured || displayOwn) && (low !== high || t === 0.5) && (
+                  <text className="hz-tick" x={width - right + 6} y={y(t) + 4}>
+                    {Math.round(low * (high / low) ** t)}
+                  </text>
+                )}
+              </g>
             ))}
-          </defs>
-          {Array.from({ length: overlay ? 1 : Math.max(2, tracks.length) }, (_, row) => (
-            <g key={row}>
-              {Array.from({ length: 5 }, (_, i) => {
-                const value = min + ((max - min) * i) / 4;
-                const yy = 40 + row * rowHeight + 100 * (1 - i / 4);
+            {perChar &&
+              columns.map((c, i) => {
+                const agreement = official ? verdicts[i].state : 'unknown';
+                const start = x(i)!,
+                  bw = x.bandwidth();
                 return (
-                  <g key={i}>
-                    <line
-                      x1={left}
-                      x2={right}
-                      y1={yy}
-                      y2={yy}
-                      stroke="#334155"
-                      strokeDasharray="3 5"
+                  <g key={i} data-agreement={agreement}>
+                    <rect
+                      x={start}
+                      y={top}
+                      width={bw}
+                      height={bottom - top}
+                      fill={
+                        agreement === 'same'
+                          ? '#00f0b510'
+                          : agreement === 'opposite'
+                            ? '#ff4d3d10'
+                            : 'transparent'
+                      }
                     />
-                    <text x="48" y={yy + 4} textAnchor="end">
-                      {value.toFixed(0)}
-                    </text>
+                    <line
+                      x1={start}
+                      x2={start}
+                      y1={top}
+                      y2={bottom + 64}
+                      stroke={c.breakBefore ? '#86939a' : '#263440'}
+                      strokeDasharray={c.breakBefore ? '4 3' : undefined}
+                    />
+                    {official && (
+                      <text
+                        className={'verdict-text ' + agreement}
+                        x={center(i)}
+                        y={bottom + 80}
+                        textAnchor="middle"
+                      >
+                        {verdicts[i].label}
+                      </text>
+                    )}
                   </g>
                 );
               })}
+            <g clipPath={`url(#${id}-plot)`}>
+              {perChar && (
+                <>
+                  <path className="tone-bridge" d={path(bridges(toneCurves)) || ''} />
+                  <path className="melody-bridge" d={path(bridges(melodyWords)) || ''} />
+                </>
+              )}
+              {toneCurves.map((points, i) =>
+                points.length === 1 ? (
+                  <circle key={i} className="tone-point" cx={points[0].x} cy={points[0].y!} r={3} />
+                ) : points.length > 1 ? (
+                  <path key={i} className="tone-line" d={path(points) || ''} />
+                ) : null,
+              )}
             </g>
-          ))}
-          {Array.from({ length: 7 }, (_, i) => {
-            const value = start + (span * i) / 6;
-            return (
-              <text key={i} x={x(value)} y={height - 16} textAnchor="middle">
-                {value.toFixed(1)}
-                {axis === 'time' ? 's' : ''}
-              </text>
-            );
-          })}
-          {curves.map((curve, i) => (
-            <g key={tracks[i].id}>
-              {curve.areas.map((points, j) => (
-                <polygon key={j} points={points} fill={`url(#${chartId}-area-${i})`} />
-              ))}
-              <path
-                d={curve.line}
-                fill="none"
-                stroke={trackColor(tracks[i])}
-                strokeWidth="2.3"
-                filter={`url(#${chartId}-glow)`}
-              />
-            </g>
-          ))}
-          {tracks.length > 0 &&
-            cursorValue !== null &&
-            cursorValue >= start &&
-            cursorValue <= start + span && (
-              <line
-                x1={x(cursorValue!)}
-                x2={x(cursorValue!)}
-                y1="24"
-                y2={height - 35}
-                stroke="#ffb020"
-                strokeWidth="1.3"
+            {measured && <path className="melody-line" d={path(melodyCurve) || ''} />}
+            {measured &&
+              perChar &&
+              summaries.map((s, i) =>
+                s.hz !== null ? (
+                  <circle
+                    className="melody-point"
+                    key={i}
+                    cx={center(i)}
+                    cy={ordinate(s.hz)}
+                    r="3.3"
+                  />
+                ) : null,
+              )}
+            {displayOwn && <path className="own-line" d={path(ownCurve) || ''} />}
+            {perChar ? (
+              <CharacterAxis columns={columns} scale={x} />
+            ) : (
+              seconds.ticks(8).map((t) => (
+                <text key={t} x={seconds(t)} y={bottom + 24} textAnchor="middle">
+                  {t.toFixed(1)}s
+                </text>
+              ))
+            )}
+            {!perChar && official && (
+              <g className="time-words" aria-label="逐字演唱时间区间">
+                {intervals.map((win, i) => {
+                  if (!win || win.end <= start || win.start >= end) return null;
+                  const a = seconds(Math.max(start, win.start));
+                  const b = seconds(Math.min(end, win.end));
+                  return (
+                    <g
+                      key={i}
+                      data-time-column={i}
+                      data-active={time >= win.start && time < win.end}
+                    >
+                      <title>
+                        {columns[i].text} · {win.start.toFixed(2)}–{win.end.toFixed(2)} 秒
+                      </title>
+                      <path d={`M${a},${bottom + 39}v-4H${b}v4`} />
+                      {b - a >= 17 && (
+                        <text x={(a + b) / 2} y={bottom + 56} textAnchor="middle">
+                          {columns[i].text}
+                        </text>
+                      )}
+                    </g>
+                  );
+                })}
+              </g>
+            )}
+            {perChar && columns[inspected] && (
+              <rect
+                className="play-column"
+                x={x(inspected)}
+                y={top}
+                width={x.bandwidth()}
+                height={bottom + 61 - top}
+                fill="#00f0b50c"
+                stroke="#4b8c7d"
+                pointerEvents="none"
               />
             )}
-          <rect
-            x={left}
-            y="25"
-            width={right - left}
-            height={height - 60}
-            fill="transparent"
-            onPointerLeave={() => setHover(null)}
-            onPointerCancel={() => setHover(null)}
-            onPointerMove={(e) => {
-              if (e.pointerType === 'touch' || !tracks.length) return;
-              const box = e.currentTarget.ownerSVGElement!.getBoundingClientRect();
-              const xx = ((e.clientX - box.left) / box.width) * width;
-              const v = start + ((xx - left) / (right - left)) * span;
-              const yy = ((e.clientY - box.top) / box.height) * height;
-              const row = Math.max(
-                0,
-                Math.min(tracks.length - 1, Math.floor((yy - 20) / rowHeight)),
-              );
-              let label = axis === 'time' ? v.toFixed(2) + ' 秒' : '音节 ' + (Math.floor(v) + 1);
-              let closest = Infinity,
-                detail = '未检出音高';
-              tracks.forEach((track, i) => {
-                if (!overlay && i !== row) return;
-                let nearest: ResearchTrack['points'][number] | undefined,
-                  distance = Infinity;
-                for (const point of track.points) {
-                  const coordinate = xValue(track, point.time, i);
-                  if (coordinate === null) continue;
-                  const dx = Math.abs(coordinate - v);
-                  if (dx < distance) {
-                    distance = dx;
-                    nearest = point;
+            {!perChar && time >= start && time <= end && (
+              <line x1={seconds(time)} x2={seconds(time)} y1={top} y2={bottom} stroke="#b3c1c6">
+                <title>播放位置</title>
+              </line>
+            )}
+            {!perChar && (melody || own) && (
+              <rect
+                x={left}
+                y={top}
+                width={width - right - left}
+                height={bottom - top}
+                fill="transparent"
+                role="slider"
+                tabIndex={0}
+                aria-label="片段定位"
+                aria-valuemin={0}
+                aria-valuemax={total}
+                aria-valuenow={Math.max(0, Math.min(time, total))}
+                aria-valuetext={time.toFixed(2) + ' 秒'}
+                onPointerMove={(e) => setInspectTime(pointerTime(e.currentTarget, e.clientX))}
+                onClick={(e) => onSeek(pointerTime(e.currentTarget, e.clientX))}
+                onBlur={() => setInspectTime(null)}
+                onKeyDown={(e) => {
+                  if (e.key === 'Escape') {
+                    setInspectTime(null);
+                    return;
                   }
-                }
-                if (!nearest?.hz) return;
-                const dy = Math.abs(yy - y(nearest.hz, overlay ? 0 : i));
-                if (dy >= closest) return;
-                closest = dy;
-                const midi = 69 + 12 * Math.log2(nearest.hz / 440),
-                  n = Math.round(midi);
-                const name = noteNames[((n % 12) + 12) % 12] + (Math.floor(n / 12) - 1);
-                detail =
-                  nearest.time.toFixed(2) +
-                  's · ' +
-                  name +
-                  ' · ' +
-                  nearest.hz.toFixed(0) +
-                  ' Hz · MIDI ' +
-                  midi.toFixed(1);
-              });
-              setHover({ x: xx, y: yy, label: label + '｜' + detail });
-            }}
-            onClick={(e) => {
-              if (axis !== 'time') return;
-              const box = e.currentTarget.ownerSVGElement!.getBoundingClientRect();
-              onSeek?.(
-                Math.max(
-                  0,
-                  start +
-                    ((((e.clientX - box.left) / box.width) * width - left) / (right - left)) * span,
-                ),
-              );
-            }}
-          />
-          {hover && (
-            <line
-              pointerEvents="none"
-              x1={hover.x}
-              x2={hover.x}
-              y1="24"
-              y2={height - 35}
-              stroke="#00f0b5"
-              strokeDasharray="4 3"
-            />
+                  const step = e.key === 'ArrowRight' ? 0.1 : e.key === 'ArrowLeft' ? -0.1 : 0;
+                  if (step) {
+                    e.preventDefault();
+                    onSeek(Math.min(end, Math.max(start, time + step)));
+                  }
+                }}
+              />
+            )}
+            {perChar &&
+              columns.map((c, i) => (
+                <rect
+                  key={i}
+                  x={x(i)}
+                  y={top}
+                  width={x.bandwidth()}
+                  height={bottom + 61 - top}
+                  fill="transparent"
+                  data-column={i}
+                  tabIndex={0}
+                  role="button"
+                  aria-label={`第${i + 1}字 ${c.text} · ${c.note?.pronunciation || '待核'}`}
+                  aria-describedby={i === hover ? id + '-tip' : undefined}
+                  onPointerMove={() => setHover(i)}
+                  onFocus={() => setHover(i)}
+                  onBlur={() => setHover(null)}
+                  onClick={() => {
+                    setHover(i);
+                    selectColumn(i);
+                  }}
+                  onKeyDown={(e) => keyboard(e, i)}
+                />
+              ))}
+          </svg>
+          {!perChar && inspectTime !== null && (melody || own) && (
+            <div
+              role="tooltip"
+              className="pitch-tooltip"
+              style={{
+                left: `clamp(4px, ${(seconds(inspectTime) / width) * 100}% - 58px, 100% - 146px)`,
+                top: 7,
+              }}
+            >
+              {timeColumn >= 0 && `第${timeColumn + 1}字 ${columns[timeColumn].text} · `}
+              {inspectTime.toFixed(2)} 秒
+              {timeReadouts.map(({ label, points, shift }) => {
+                if (!points.length) return null;
+                const t = inspectTime - shift;
+                const nearest = points.reduce((a, b) =>
+                  Math.abs(a.time - t) <= Math.abs(b.time - t) ? a : b,
+                );
+                const hz =
+                  t >= points[0].time && t <= points[points.length - 1].time ? nearest.hz : null;
+                return (
+                  <div key={label}>
+                    {label} · {hz === null ? '无音高' : hz.toFixed(0) + ' Hz'}
+                  </div>
+                );
+              })}
+            </div>
           )}
-        </svg>
-        {hover && (
-          <div
-            className="pitch-tooltip"
-            style={{
-              left: `clamp(8px,${(hover.x / width) * 100}% - 6rem, 100% - 14rem)`,
-              top: `clamp(6px,${(hover.y / height) * 100}% - 3.5rem, 100% - 3rem)`,
-            }}
-          >
-            {hover.label}
-          </div>
-        )}
-        {!tracks.length && (
-          <div className="chart-empty">
-            <span>◌</span>
-            <strong>等待真实声音，留下真实的轨迹。</strong>
-            <p>同句朗读与演唱材料接入后，曲线将在这里相遇。</p>
-          </div>
-        )}
+          {selected && hover !== null && (
+            <div
+              className="pitch-tooltip"
+              id={id + '-tip'}
+              role="tooltip"
+              style={{
+                left: `clamp(4px, ${(center(hover) / width) * 100}% - 58px, 100% - 146px)`,
+                top: 7,
+              }}
+            >
+              {selected.text} · {tip?.pronunciation || '注音待核'}
+              <br />
+              {tip?.tone_value
+                ? `${tip.tone_class} ${tip.tone_value}${tip.sandhi_tone_value ? ' → ' + tip.sandhi_tone_value : ''}`
+                : '调值待核'}
+              {summaries[hover]?.hz != null && ' · ' + summaries[hover].hz!.toFixed(0) + ' Hz'}
+            </div>
+          )}
+        </div>
       </div>
-      {zoom > 1 && (
+      {perChar && official && columns[inspected] && (
+        <CharacterReading
+          column={columns[inspected]}
+          index={inspected}
+          span={intervals[inspected]}
+          reading={summaries[inspected]}
+          ordinate={(hz) => normalizePitchToMidi(hz, low, high)}
+          onListen={() => onAudition(inspected)}
+        />
+      )}
+      {perChar && official && (
+        <p className="plot-key">
+          逐字看两条线的升降。绿格表示走势一致，红格表示走势有别，灰格表示暂缓判断。
+          {estimated ? '字界与演唱音高均为估计。' : ''}
+        </p>
+      )}
+      {!perChar && zoom > 1 && (
         <label className="chart-pan">
           移动视窗
           <input
@@ -350,16 +633,23 @@ export function PitchChart({
             max="1"
             step=".01"
             value={pan}
-            onChange={(e) => setPan(Number(e.target.value))}
+            onChange={(e) => {
+              setPan(Number(e.target.value));
+              setInspectTime(null);
+            }}
           />
         </label>
       )}
-      <p className="small-note">
-        {axis === 'syllable'
-          ? '音节视图按各自标注区间归一化，不表示真实时长。'
-          : '时间以各轨片段起点计。'}{' '}
-        无声或不可靠片段留空；音高差异不等于发音准确度。
-      </p>
-    </div>
+      {!measured && (
+        <p className="chart-empty">
+          <AudioLines size={16} />
+          {perChar
+            ? '演唱旋律等待音高与逐字时间标注。'
+            : melody
+              ? '当前时间范围内没有参考音高。'
+              : '等待参考片段，导入音频可查看实测音高。'}
+        </p>
+      )}
+    </section>
   );
 }

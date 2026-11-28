@@ -6,8 +6,9 @@ import { PlayerBar } from '../audio/PlayerBar';
 import { chapterRegistry } from '../exhibit/registry';
 import { Home } from '../exhibit/Home';
 import { Song } from '../exhibit/Song';
-import { AudioLines, Disc3, Map, Info, Waves, Pause, Menu, X } from 'lucide-react';
+import { AudioLines, Disc3, Map, Info, Menu, X } from 'lucide-react';
 import { ActivePill } from '../components/fx/ExhibitMotion';
+import { useScrollDirection } from '../hooks/useScrollDirection';
 import { SmoothScroll, useScrollEngine } from '../components/SmoothScroll';
 import { Arrow } from '../exhibit/shared';
 import { motionDuration, motionEase, useSiteMotion } from './motion';
@@ -19,6 +20,8 @@ function SongRoute({ chapter = false }: { chapter?: boolean }) {
   const theme = {
     '--accent': song.accent,
     '--song-accent': song.accent,
+    '--stage-bg': song.regionId === 'teochew' ? '#120b0d' : undefined,
+    backgroundColor: 'var(--stage-bg)',
     '--accent-secondary': song.secondaryAccent || '#ffb020',
   } as CSSProperties;
   if (!chapter)
@@ -78,14 +81,8 @@ export function App() {
   const data = useContent();
   const loc = useLocation();
   const [menu, setMenu] = useState(false);
-  const { reduced, scale, nativeTransition, toggleMotion } = useSiteMotion();
-  const [scrolled, setScrolled] = useState(false);
-  useEffect(() => {
-    const fn = () => setScrolled(window.scrollY > 40);
-    fn();
-    window.addEventListener('scroll', fn, { passive: true });
-    return () => window.removeEventListener('scroll', fn);
-  }, []);
+  const { reduced, scale, nativeTransition } = useSiteMotion();
+  const direction = useScrollDirection(loc.key);
   useEffect(() => {
     setMenu(false);
     const song = data.songs.find((s) => loc.pathname.includes(s.id));
@@ -98,7 +95,10 @@ export function App() {
         <a className="skip-link" href="#main-content">
           跳至主要内容
         </a>
-        <header className={`site-header ${scrolled || menu ? 'solid' : ''}`}>
+        <header
+          className={`site-header ${direction !== 'idle' || menu ? 'solid' : ''}`}
+          data-tucked={direction === 'down' && !menu}
+        >
           <Link className="brand" to="/" aria-label={`${data.site.name}首页`}>
             <span className="brand-mark" aria-hidden="true">
               <AudioLines size={23} strokeWidth={2.2} />
@@ -147,17 +147,6 @@ export function App() {
             ))}
           </nav>
           <div className="header-actions">
-            <button
-              className="motion-toggle"
-              aria-pressed={reduced}
-              onClick={toggleMotion}
-              aria-label={reduced ? '开启丰富动效' : '减少动态效果'}
-            >
-              <span aria-hidden="true">
-                <>{reduced ? <Pause size={16} /> : <Waves size={17} />}</>
-              </span>
-              <span className="desktop-label">{reduced ? '开启动效' : '动效已开启'}</span>
-            </button>
             <button
               id="menu-toggle"
               className="menu-toggle"

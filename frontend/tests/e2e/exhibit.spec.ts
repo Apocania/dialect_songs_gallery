@@ -2,12 +2,24 @@ import { expect, test } from '@playwright/test';
 test.use({ reducedMotion: 'reduce' });
 const song = '/songs/lai-qu-da-gong';
 
-test('逐词释义包含重复歌词，支持点按与 Escape', async ({ page }) => {
+test('同字在不同字位显示本调和变调，支持点按与 Escape', async ({ page }) => {
   await page.goto(song);
-  await expect(page.locator('.lyric-desk button').filter({ hasText: '无钱' })).toHaveCount(2);
-  const word = page.getByRole('button', { name: '得撒风 · tit-sat-hong' });
-  await word.click();
-  await expect(page.locator('.lyric-gloss')).toContainText('空腹挨饿');
+  const words = page.getByRole('button', { name: '无 · bho5', exact: true });
+  await expect(words).toHaveCount(2);
+  await words.last().click();
+  await expect(page.locator('.lyric-gloss')).toContainText('11 → 55');
+  await words.first().click();
+  await expect(page.locator('.lyric-gloss')).toContainText('阳去 · 11');
+  await expect(page.locator('.lyric-gloss')).not.toContainText('55');
+  const syllables = page.locator('.lyric-desk blockquote button');
+  await expect(syllables).toHaveCount(18);
+  for (const syllable of (await syllables.all()).slice(-2)) {
+    await expect(syllable.locator('strong')).toHaveText('空');
+    await expect(syllable.locator('small')).toHaveText('kang1');
+    await syllable.click();
+    await expect(syllable).toHaveAttribute('aria-pressed', 'true');
+    await expect(page.locator('.lyric-gloss')).toContainText('阴平 · 33');
+  }
   await page.keyboard.press('Escape');
   await expect(page.locator('.lyric-gloss')).not.toHaveClass(/open/);
 });
@@ -68,4 +80,27 @@ test('三段本地影像能实际解码播放', async ({ page }) => {
       .toBeGreaterThan(0.1);
     expect(await video.evaluate((el: HTMLVideoElement) => el.videoWidth)).toBeGreaterThan(0);
   }
+});
+
+test('播放器收起后可暂停、继续、跨页与键盘展开', async ({ page }) => {
+  await page.goto(song);
+  await page.getByRole('button', { name: '播放这首歌' }).click();
+  const audio = page.locator('audio').first();
+  await expect(audio).toHaveJSProperty('paused', false);
+  await page.getByRole('slider', { name: '播放进度' }).fill('12');
+  await page.getByRole('button', { name: '收起播放器' }).click();
+  const mini = page.locator('.player-mini');
+  await expect(mini).toBeVisible();
+  await expect(page.locator('.player-bar')).toHaveCount(0);
+  await mini.getByRole('button', { name: '暂停' }).click();
+  await expect(audio).toHaveJSProperty('paused', true);
+  expect(await audio.evaluate((el: HTMLAudioElement) => el.currentTime)).toBeGreaterThanOrEqual(12);
+  await page.locator('.chapter-card').first().click();
+  await expect(mini).toBeVisible();
+  await mini.getByRole('button', { name: '播放', exact: true }).click();
+  await expect(audio).toHaveJSProperty('paused', false);
+  await mini.getByRole('button', { name: '展开播放器' }).focus();
+  await page.keyboard.press('Enter');
+  await expect(page.getByRole('button', { name: '收起播放器' })).toBeFocused();
+  await expect(audio).toHaveJSProperty('paused', false);
 });

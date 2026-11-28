@@ -5,10 +5,11 @@ import {
   useEffect,
   useRef,
   useState,
+  useSyncExternalStore,
   type ReactNode,
 } from 'react';
 import { flushSync } from 'react-dom';
-import { MotionConfig, useReducedMotion } from 'motion/react';
+import { MotionConfig } from 'motion/react';
 import { useLocation, useNavigate } from 'react-router-dom';
 import { useContent } from '../content/ContentProvider';
 
@@ -19,7 +20,6 @@ type SiteMotionValue = {
   reduced: boolean;
   scale: number;
   nativeTransition: boolean;
-  toggleMotion: () => void;
   onRouteReady: () => void;
   enterSong: (id: string, origin: Element) => void;
 };
@@ -74,21 +74,19 @@ function useAmbientMotion() {
   }, []);
 }
 
+const media = () => window.matchMedia('(prefers-reduced-motion: reduce)');
+function subscribeMotion(listener: () => void) {
+  const query = media();
+  query.addEventListener('change', listener);
+  return () => query.removeEventListener('change', listener);
+}
+const systemReduced = () => media().matches;
+
 export function SiteMotionProvider({ children }: { children: ReactNode }) {
   const { site } = useContent();
   const navigate = useNavigate();
   const location = useLocation();
-  const systemReduced = useReducedMotion();
-  const [preference, setPreference] = useState<'full' | 'reduced' | null>(() => {
-    const saved = localStorage.getItem('mujica-motion');
-    if (saved === 'full' || saved === 'reduced') return saved;
-    // The old implementation wrote false even before the visitor made a choice.
-    return localStorage.getItem('mujica-quiet') === 'true' ? 'reduced' : null;
-  });
-  const reduced =
-    preference === null
-      ? site.theme.motion === 'reduced' || Boolean(systemReduced)
-      : preference === 'reduced';
+  const reduced = useSyncExternalStore(subscribeMotion, systemReduced);
   const scale = site.theme.motionScale || 1;
   const [nativeTransition, setNativeTransition] = useState(false);
   const active = useRef<{ transition: ViewTransition; path: string } | null>(null);
@@ -101,12 +99,8 @@ export function SiteMotionProvider({ children }: { children: ReactNode }) {
 
   useEffect(() => {
     document.documentElement.dataset.motion = reduced ? 'reduced' : 'full';
-    if (preference !== null) {
-      localStorage.setItem('mujica-motion', preference);
-      localStorage.removeItem('mujica-quiet');
-    }
     if (reduced) active.current?.transition.skipTransition();
-  }, [preference, reduced]);
+  }, [reduced]);
   useEffect(() => {
     // Back/forward or another navigation must never be held behind a stale snapshot.
     if (active.current && location.pathname !== active.current.path) {
@@ -174,7 +168,6 @@ export function SiteMotionProvider({ children }: { children: ReactNode }) {
         reduced,
         scale,
         nativeTransition,
-        toggleMotion: () => setPreference(reduced ? 'full' : 'reduced'),
         enterSong,
         onRouteReady,
       }}

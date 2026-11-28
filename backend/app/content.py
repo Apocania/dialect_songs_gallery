@@ -157,15 +157,20 @@ class Syllable(Model):
     text: str = Field(min_length=1)
     start: float = Field(ge=0)
     end: float = Field(gt=0)
-    speechStart: float = Field(ge=0)
-    speechEnd: float = Field(gt=0)
+    speechStart: float | None = Field(default=None, ge=0)
+    speechEnd: float | None = Field(default=None, gt=0)
+    annotationNote: str = ""
 
 
 class LyricNote(Model):
     id: ID
     phrase: str = Field(min_length=1)
     pronunciation: str = Field(min_length=1)
-    meaning: str = Field(min_length=1)
+    tone_class: str = ""
+    tone_value: str = Field(default="", pattern=r"^[1-5]*$")
+    sandhi_tone_value: str = Field(default="", pattern=r"^[1-5]*$")
+    tonal_contour_points: list[Annotated[float, Field(ge=0, le=1)]] = Field(default_factory=list)
+    meaning: str = ""
     note: str = ""
 
 
@@ -176,7 +181,7 @@ def lyric_letters(value: str) -> str:
 
 
 class Research(Model):
-    status: Literal["ready", "awaiting-materials"]
+    status: Literal["ready", "singing-estimate", "awaiting-materials"]
     note: str
     tracks: list[Track] = Field(max_length=2)
     syllables: list[Syllable]
@@ -189,19 +194,26 @@ class Research(Model):
         if self.status == "ready" and (kinds != {"speech", "singing"} or not self.syllables):
             raise ValueError("ready 状态需要朗读、演唱两轨与音节标注")
         lengths = {track.kind: track.duration for track in self.tracks}
-        ends = [0.0, 0.0]
+        if self.status == "singing-estimate" and not (
+            "singing" in kinds
+            and self.syllables
+            and any(p.hz for track in self.tracks if track.kind == "singing" for p in track.points)
+        ):
+            raise ValueError("演唱估计需要演唱录音、有效音高与逐字区间")
+        last_singing = last_speech = 0.0
         for unit in self.syllables:
-            if kinds != {"speech", "singing"}:
-                raise ValueError("音节对齐需要两轨音频")
-            for i, (a, b, kind) in enumerate(
-                [
-                    (unit.start, unit.end, "singing"),
-                    (unit.speechStart, unit.speechEnd, "speech"),
-                ]
+            if not (last_singing <= unit.start < unit.end <= lengths.get("singing", 0)):
+                raise ValueError("演唱区间必须有序、不重叠并位于演唱录音内")
+            last_singing = unit.end
+            if unit.speechStart is None and unit.speechEnd is None and self.status != "ready":
+                continue
+            if (
+                unit.speechStart is None
+                or unit.speechEnd is None
+                or not last_speech <= unit.speechStart < unit.speechEnd <= lengths.get("speech", 0)
             ):
-                if a < ends[i] or b <= a or b > lengths[kind]:
-                    raise ValueError("音节区间必须有序、不重叠并位于对应录音内")
-                ends[i] = b
+                raise ValueError("朗读区间必须成对、有序、不重叠并位于朗读录音内")
+            last_speech = unit.speechEnd
         return self
 
 
@@ -251,10 +263,23 @@ class SongContent(Model):
         if any(ref not in ids for section in self.background for ref in section.sourceIds):
             raise ValueError("背景文章引用了不存在的资料来源")
         letters = lyric_letters(self.lyric)
+        next_letter = 0
         for note in self.lyricNotes:
             phrase = lyric_letters(note.phrase)
             if not phrase or phrase not in letters:
                 raise ValueError(f"歌词注释 {note.id} 的原词「{note.phrase}」未出现在研究歌词中")
+            if (
+                note.tone_class
+                or note.tone_value
+                or note.sandhi_tone_value
+                or note.tonal_contour_points
+            ):
+                if len(phrase) != 1:
+                    raise ValueError("声调注释应对应一个歌词字")
+                index = letters.find(phrase, next_letter)
+                if index < 0:
+                    raise ValueError(f"声调注释 {note.id} 未按歌词中各字的出现顺序排列")
+                next_letter = index + 1
         if self.research.syllables:
             if lyric_letters("".join(s.text for s in self.research.syllables)) != letters:
                 raise ValueError("音节文字必须完整覆盖研究歌词")

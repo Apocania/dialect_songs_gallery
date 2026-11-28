@@ -96,8 +96,34 @@
           "title": "Pronunciation",
           "type": "string"
         },
+        "tone_class": {
+          "default": "",
+          "title": "Tone Class",
+          "type": "string"
+        },
+        "tone_value": {
+          "default": "",
+          "pattern": "^[1-5]*$",
+          "title": "Tone Value",
+          "type": "string"
+        },
+        "sandhi_tone_value": {
+          "default": "",
+          "pattern": "^[1-5]*$",
+          "title": "Sandhi Tone Value",
+          "type": "string"
+        },
+        "tonal_contour_points": {
+          "items": {
+            "maximum": 1,
+            "minimum": 0,
+            "type": "number"
+          },
+          "title": "Tonal Contour Points",
+          "type": "array"
+        },
         "meaning": {
-          "minLength": 1,
+          "default": "",
           "title": "Meaning",
           "type": "string"
         },
@@ -107,7 +133,7 @@
           "type": "string"
         }
       },
-      "required": ["id", "phrase", "pronunciation", "meaning"],
+      "required": ["id", "phrase", "pronunciation"],
       "title": "LyricNote",
       "type": "object"
     },
@@ -224,7 +250,7 @@
       "additionalProperties": false,
       "properties": {
         "status": {
-          "enum": ["ready", "awaiting-materials"],
+          "enum": ["ready", "singing-estimate", "awaiting-materials"],
           "title": "Status",
           "type": "string"
         },
@@ -529,17 +555,38 @@
           "type": "number"
         },
         "speechStart": {
-          "minimum": 0,
-          "title": "Speechstart",
-          "type": "number"
+          "anyOf": [
+            {
+              "minimum": 0,
+              "type": "number"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Speechstart"
         },
         "speechEnd": {
-          "exclusiveMinimum": 0,
-          "title": "Speechend",
-          "type": "number"
+          "anyOf": [
+            {
+              "exclusiveMinimum": 0,
+              "type": "number"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Speechend"
+        },
+        "annotationNote": {
+          "default": "",
+          "title": "Annotationnote",
+          "type": "string"
         }
       },
-      "required": ["text", "start", "end", "speechStart", "speechEnd"],
+      "required": ["text", "start", "end"],
       "title": "Syllable",
       "type": "object"
     },

@@ -61,7 +61,9 @@ export function Home({ archive = false }: { archive?: boolean }) {
   const { reduced } = useSiteMotion();
   const first = songs[0];
   const [lead, ...rest] = site.tagline.replace(/[。！]$/, '').split('，');
-  const entries = first?.lyricNotes?.map((n) => n.phrase + ' · ' + n.pronunciation) || [];
+  const entries = Array.from(
+    new Set(first?.lyricNotes?.map((n) => n.phrase + ' · ' + n.pronunciation)),
+  );
   return (
     <>
       {!archive && (

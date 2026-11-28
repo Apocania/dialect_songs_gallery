@@ -80,23 +80,65 @@ test('原始视频按点击加载，来源可访问，切换视频卸载旧播�
   await expect(page.locator('iframe')).toHaveCount(0);
   await expect(page.getByRole('button', { name: '加载视频：《来去打工》发行音源' })).toBeVisible();
 });
-test('研究空态不画假曲线，本地双录音导入可分析与比较', async ({ page }) => {
+test('公开页默认对照字调和原声，点字回听后可切换本地双录音', async ({ page }) => {
   await page.goto(song + '/research');
-  await expect(page.locator('.chart-empty')).toContainText('等待真实声音');
-  await expect(page.locator('.pitch-svg path')).toHaveCount(0);
+  await expect(page.locator('.pitch-svg .tone-line').nth(2)).toBeVisible();
+  await expect(page.locator('.pitch-svg .tone-bridge')).toBeVisible();
+  await expect(page.locator('.pitch-svg .tone-point')).toHaveCount(2);
+  await expect(page.locator('.pitch-svg .melody-line')).toBeVisible();
+  await expect(page.locator('.melody-point')).toHaveCount(17);
+  await page.locator('[data-column="13"]').click();
+  await expect(page.locator('.character-reading')).toContainText('异写待核');
+  await page.locator('[data-column="1"]').click();
+  await page.getByRole('button', { name: '试听第2字 钱' }).click();
+  const clip = page.locator('.comparison-audio audio').first();
+  await expect
+    .poll(() => clip.evaluate((el: HTMLAudioElement) => el.currentTime))
+    .toBeGreaterThan(0.85);
+  await expect(clip).toHaveJSProperty('paused', true);
+  expect(await clip.evaluate((el: HTMLAudioElement) => el.currentTime)).toBeLessThan(0.97);
+  await expect(page.locator('.character-reading')).toContainText('237 → 233 Hz');
+  await expect(page.locator('.character-reading')).toContainText('均平稳');
+  await expect(page.locator('[data-column]')).toHaveCount(18);
+  for (const index of [16, 17]) {
+    const column = page.locator(`[data-column="${index}"]`);
+    await expect(column).toHaveAccessibleName(`第${index + 1}字 空 · kang1`);
+    await expect(page.locator('.axis-tone').nth(index)).toHaveText('33');
+  }
+  await expect(page.locator('.pitch-svg .own-line')).toHaveCount(0);
+  await page.getByRole('button', { name: '片段时间' }).click();
+  await expect(page.locator('[data-time-column]')).toHaveCount(18);
+  await expect(page.locator('[data-time-column="1"] title')).toHaveText('钱 · 0.53–0.90 秒');
+  await expect(page.locator('.pitch-svg .tone-point')).toHaveCount(2);
   await page
     .getByLabel('导入参考片段', { exact: true })
     .setInputFiles({ name: 'reference.wav', mimeType: 'audio/wav', buffer: tone });
   await expect(page.getByRole('button', { name: '播放 · A / 参考声音' })).toBeEnabled({
     timeout: 20000,
   });
+  await expect(page.locator('[data-time-column]')).toHaveCount(0);
   await page
     .getByLabel('导入我的录音', { exact: true })
     .setInputFiles({ name: 'mine.wav', mimeType: 'audio/wav', buffer: tone });
   await expect(page.getByRole('button', { name: '播放 · B / 我的录音' })).toBeEnabled({
     timeout: 20000,
   });
-  await expect(page.locator('.recording-workbench .pitch-svg path')).toHaveCount(2);
+  await expect(page.locator('.pitch-svg')).toHaveCount(1);
+  await page.getByLabel('曲线缩放').fill('2');
+  await page.getByLabel('移动曲线视窗').fill('.2');
+  const seekControl = page.getByRole('slider', { name: '片段定位' });
+  await seekControl.focus();
+  await page.keyboard.press('ArrowRight');
+  await expect
+    .poll(async () => Number(await seekControl.getAttribute('aria-valuenow')))
+    .toBeGreaterThan(0);
+  await page.getByLabel('曲线缩放').fill('1');
+  await expect(page.locator('.melody-line')).toHaveCount(1);
+  await expect(page.locator('.own-line')).toHaveCount(1);
+  await page.getByLabel('显示录音轨迹').uncheck();
+  await expect(page.locator('.own-line')).toHaveCount(0);
+  await page.getByLabel('显示录音轨迹').check();
+  await expect(page.locator('.own-line')).toHaveCount(1);
   await page.getByRole('button', { name: '播放 · A / 参考声音' }).click();
   await expect(page.getByRole('button', { name: '暂停 · A / 参考声音' })).toBeVisible();
   await page.getByRole('button', { name: '播放 · B / 我的录音' }).click();
@@ -117,7 +159,18 @@ test('麦克风拒绝有恢复路径', async ({ page }) => {
   await expect(page.getByRole('alert')).toContainText('麦克风未获授权');
   await expect(page.getByLabel('导入我的录音', { exact: true })).toBeEnabled();
 });
-test('无设备限制的录音链路和离页释放麦克风', async ({ page }) => {
+test('无标注时仍可手动换字录音，离页释放麦克风', async ({ page }) => {
+  await page.route('**/content/catalog.json', async (route) => {
+    const response = await route.fetch();
+    const catalog = await response.json();
+    catalog.songs[0].research = {
+      status: 'awaiting-materials',
+      note: '等待音源',
+      tracks: [],
+      syllables: [],
+    };
+    await route.fulfill({ json: catalog });
+  });
   await page.addInitScript(() => {
     Object.assign(window, { __stopped: false });
     navigator.mediaDevices.getUserMedia = async () => {
@@ -139,9 +192,13 @@ test('无设备限制的录音链路和离页释放麦克风', async ({ page }) 
     };
   });
   await page.goto(song + '/research');
+  await expect(page.locator('.chart-empty')).toContainText('等待音高');
+  await expect(page.locator('.pitch-svg .melody-line')).toHaveCount(0);
   await page.getByRole('button', { name: '开始录音' }).click();
   await expect(page.getByRole('button', { name: '停止录音' })).toBeVisible();
-  await page.waitForTimeout(1200);
+  await expect(page.locator('.own-line')).toHaveCount(1);
+  await page.getByRole('button', { name: '下一字 · 钱' }).click();
+  await expect(page.locator('.mark-lyrics')).toContainText('第 2 字');
   await page.getByRole('button', { name: '停止录音' }).click();
   await expect(page.getByRole('link', { name: '下载我的录音' })).toBeVisible({ timeout: 20000 });
   expect(await page.evaluate(() => (window as unknown as { __stopped: boolean }).__stopped)).toBe(
@@ -173,18 +230,9 @@ test('本地音高分析识别测试音且保持静音缺失', async ({ page }) 
   expect(voiced.every((p: { hz: number }) => Math.abs(p.hz - 220) < 3)).toBe(true);
   expect(result.points.some((p: { hz: number | null }) => p.hz === null)).toBe(true);
 });
-test('动效设置保持，键盘导航与 320px 布局正常', async ({ page, isMobile }) => {
+test('系统减少动效、键盘导航与 320px 布局正常', async ({ page, isMobile }) => {
   await page.goto('/');
-  await expect(page.getByRole('button', { name: '开启丰富动效' })).toBeVisible();
-  await page.getByRole('button', { name: '开启丰富动效' }).click();
-  await expect(page.locator('html')).toHaveAttribute('data-motion', 'full');
-  await page.getByRole('button', { name: '减少动态效果' }).click();
   await expect(page.locator('html')).toHaveAttribute('data-motion', 'reduced');
-  await page.reload();
-  await expect(page.getByRole('button', { name: '开启丰富动效' })).toHaveAttribute(
-    'aria-pressed',
-    'true',
-  );
   if (isMobile) {
     await page.getByRole('button', { name: '打开菜单' }).click();
     await expect(page.getByRole('navigation', { name: '主导航' })).toBeVisible();
@@ -233,10 +281,12 @@ test('双轨真实数据接口支持音节对齐、点字定位与播放游标',
       url: '/test-track.wav',
       duration: 3,
       source: '隔离合成测试',
-      points: Array.from({ length: 20 }, (_, i) => ({
-        time: 0.2 + i * 0.12,
-        hz: kind === 'speech' ? 220 : 246.94,
-      })),
+      points: words.flatMap((_: string, i: number) =>
+        Array.from({ length: i === 4 ? 1 : 7 }, (_, j) => ({
+          time: i * 0.12 + 0.003 + j * 0.018,
+          hz: kind === 'speech' ? 220 : i === 2 ? 270 - j * 7 : i === 3 ? 210 + j * 7 : 246.94,
+        })),
+      ),
     })),
     syllables: words.map((text: string, i: number) => ({
       text,
@@ -250,10 +300,12 @@ test('双轨真实数据接口支持音节对齐、点字定位与播放游标',
   await page.route('**/test-track.wav', (r) => r.fulfill({ body: tone, contentType: 'audio/wav' }));
   await page.goto(song + '/research');
   const first = page.locator('.research-body > div').first();
-  await expect(first.locator('.pitch-svg path')).toHaveCount(2);
-  await first.getByRole('button', { name: '叠合', exact: true }).click();
-  await first.getByLabel('横轴', { exact: true }).selectOption('syllable');
-  await expect(first.locator('.pitch-panel')).toContainText('音节视图');
+  await expect(first.locator('.melody-line')).toHaveCount(1);
+  await expect(first.locator('[data-column]')).toHaveCount(words.length);
+  const cells = first.locator('[data-agreement]');
+  await expect(cells.nth(2)).toHaveAttribute('data-agreement', 'same');
+  await expect(cells.nth(3)).toHaveAttribute('data-agreement', 'opposite');
+  await expect(cells.nth(4)).toHaveAttribute('data-agreement', 'unknown');
   await page.locator('.research-lyric button').nth(3).click();
   await expect(page.locator('.research-lyric button').nth(3)).toHaveAttribute(
     'aria-pressed',
@@ -262,8 +314,7 @@ test('双轨真实数据接口支持音节对齐、点字定位与播放游标',
   await expect(first.getByRole('button', { name: '播放 · 测试朗读' })).toBeEnabled();
   await first.getByRole('button', { name: '播放 · 测试朗读' }).click();
   await expect(first.getByRole('button', { name: '暂停 · 测试朗读' })).toBeVisible();
-  await first.getByLabel('横轴', { exact: true }).selectOption('time');
-  await first.getByLabel('曲线缩放').fill('2');
-  await expect(first.getByLabel('移动曲线视窗')).toBeVisible();
+  await first.getByRole('button', { name: '片段时间' }).click();
+  await expect(first.locator('[data-column]')).toHaveCount(0);
   await first.getByRole('button', { name: '重置片段' }).click();
 });

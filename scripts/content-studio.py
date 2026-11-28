@@ -143,6 +143,20 @@ class Handler(BaseHTTPRequestHandler):
 
     def do_POST(self):
         if not self.allowed(write=True):
+            # Windows can reset a connection with an unread request body before
+            # the editor receives the error. Discard bounded JSON after replying.
+            size = self.headers.get("Content-Length", "")
+            if (
+                size.isascii()
+                and size.isdecimal()
+                and len(size) <= 8
+                and int(size) <= 8 * 1024 * 1024
+            ):
+                self.connection.settimeout(1)
+                try:
+                    self.rfile.read(int(size))
+                except OSError:
+                    pass
             return
         path = urlsplit(self.path).path
         try:

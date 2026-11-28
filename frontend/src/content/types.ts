@@ -49,14 +49,19 @@ export interface Syllable {
   text: string;
   start: number;
   end: number;
-  speechStart: number;
-  speechEnd: number;
+  speechStart?: number | null;
+  speechEnd?: number | null;
+  annotationNote?: string;
 }
 export interface LyricNote {
   id: string;
   phrase: string;
   pronunciation: string;
-  meaning: string;
+  tone_class?: string;
+  tone_value?: string;
+  sandhi_tone_value?: string;
+  tonal_contour_points?: number[];
+  meaning?: string;
   note?: string;
 }
 export interface ExhibitSong {
@@ -89,7 +94,7 @@ export interface ExhibitSong {
   }[];
   sources: Source[];
   research: {
-    status: 'ready' | 'awaiting-materials';
+    status: 'ready' | 'singing-estimate' | 'awaiting-materials';
     note: string;
     tracks: ResearchTrack[];
     syllables: Syllable[];

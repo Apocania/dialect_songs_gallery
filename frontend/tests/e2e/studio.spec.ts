@@ -45,8 +45,13 @@ test('开发者工作室拒绝跨站写入，校验草稿，保存与冲突检�
     await expect(page.getByRole('heading', { name: '乡音之间 / 开发者工作室' })).toBeVisible();
     const form = page.locator('#form');
     const fields = form.getByRole('textbox', { name: '潮语注音', includeHidden: true });
-    await expect(fields).toHaveCount(5);
-    await expect(fields.first()).toHaveValue('bô-tsînn');
+    await expect(fields).toHaveCount(18);
+    await expect(fields.nth(16)).toHaveValue('kang1');
+    await expect(fields.nth(17)).toHaveValue('kang1');
+    await expect(
+      form.getByRole('textbox', { name: '连读变调值', includeHidden: true }).nth(9),
+    ).toHaveValue('55');
+    await expect(fields.first()).toHaveValue('bho5');
     await expect(form.locator('summary').filter({ hasText: /^对照图集 · 1 项$/ })).toHaveCount(2);
     await page.getByRole('button', { name: '校验配置' }).click();
     await expect(page.getByRole('status')).toContainText('校验通过');
