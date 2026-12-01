@@ -37,14 +37,32 @@ jobs:
         working-directory: frontend
       - run: npx playwright install --with-deps chromium
         working-directory: frontend
-      - run: |
+      - name: Prepare database and publish test content
+        run: |
           uv run --all-packages alembic -c backend/alembic.ini upgrade head
           uv run --all-packages python -m app.publish
-          uv run --all-packages uvicorn app.main:app --host 127.0.0.1 --port 8180 > /tmp/mujica-api.log 2>&1 &
-          npm --prefix frontend run dev -- --port 5180 --strictPort > /tmp/mujica-web.log 2>&1 &
+      - name: Run browser tests with local services
+        shell: bash
+        env:
+          E2E_STUDIO: "1"
+        run: |
+          pids=()
+          stop_services() {
+            for pid in "${pids[@]}"; do
+              kill "$pid" 2>/dev/null || true
+            done
+            wait
+          }
+          trap stop_services EXIT
+
+          .venv/bin/python -m uvicorn app.main:app --host 127.0.0.1 --port 8180 > /tmp/mujica-api.log 2>&1 &
+          pids+=("$!")
+          (cd frontend && exec ./node_modules/.bin/vite --port 5180 --strictPort) > /tmp/mujica-web.log 2>&1 &
+          pids+=("$!")
+          .venv/bin/python scripts/content-studio.py > /tmp/mujica-studio.log 2>&1 &
+          pids+=("$!")
+
           curl --retry 20 --retry-connrefused --retry-delay 1 --fail http://127.0.0.1:8180/api/v1/ready
           curl --retry 20 --retry-connrefused --retry-delay 1 --fail http://127.0.0.1:5180
-          uv run --all-packages python scripts/content-studio.py > /tmp/mujica-studio.log 2>&1 &
           curl --retry 20 --retry-connrefused --retry-delay 1 --fail http://127.0.0.1:8190 > /dev/null
-      - run: E2E_STUDIO=1 npm run test:e2e
-        working-directory: frontend
+          npm --prefix frontend run test:e2e
