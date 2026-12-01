@@ -59,6 +59,7 @@ function CharacterAxis({
       node
         .append('tspan')
         .attr('x', 0)
+        .attr('class', 'axis-pronunciation')
         .attr('y', 42)
         .text(note?.pronunciation || '—');
       node
@@ -316,7 +317,9 @@ export function PitchChart({
         {melody && (
           <span>
             <i className="melody-swatch" />
-            {referenceLabel} · {perChar ? '字内走势与中位音高' : '连续采样'}
+            {referenceLabel}
+            {estimated && official ? '（估计）' : ''} ·{' '}
+            {perChar ? '字内走势与中位音高' : '连续采样'}
           </span>
         )}
         {own && showOwn && (
@@ -325,7 +328,7 @@ export function PitchChart({
             我的录音
           </span>
         )}
-        <small>{perChar ? '横轴按字等宽' : '横轴按秒计时'}</small>
+        <small>{perChar ? '一字一格' : '时间（秒）'}</small>
       </div>
       <div className="plot-scroll" data-lenis-prevent-horizontal="">
         <div className="pitch-svg" style={{ minWidth: perChar ? width : 500 }}>
@@ -367,7 +370,7 @@ export function PitchChart({
                   x2={width - right}
                   y1={y(t)}
                   y2={y(t)}
-                  stroke="#31404a"
+                  stroke="var(--plot-grid,#31404a)"
                   strokeDasharray="3 6"
                 />
                 {(perChar || official) && (
@@ -396,9 +399,9 @@ export function PitchChart({
                       height={bottom - top}
                       fill={
                         agreement === 'same'
-                          ? '#00f0b510'
+                          ? 'var(--plot-agree-bg,#00f0b510)'
                           : agreement === 'opposite'
-                            ? '#ff4d3d10'
+                            ? 'var(--plot-disagree-bg,#ff4d3d10)'
                             : 'transparent'
                       }
                     />
@@ -407,7 +410,9 @@ export function PitchChart({
                       x2={start}
                       y1={top}
                       y2={bottom + 64}
-                      stroke={c.breakBefore ? '#86939a' : '#263440'}
+                      stroke={
+                        c.breakBefore ? 'var(--plot-break,#86939a)' : 'var(--plot-grid,#263440)'
+                      }
                       strokeDasharray={c.breakBefore ? '4 3' : undefined}
                     />
                     {official && (
@@ -495,13 +500,19 @@ export function PitchChart({
                 y={top}
                 width={x.bandwidth()}
                 height={bottom + 61 - top}
-                fill="#00f0b50c"
-                stroke="#4b8c7d"
+                fill="var(--plot-active-bg,#00f0b50c)"
+                stroke="var(--plot-active-line,#4b8c7d)"
                 pointerEvents="none"
               />
             )}
             {!perChar && time >= start && time <= end && (
-              <line x1={seconds(time)} x2={seconds(time)} y1={top} y2={bottom} stroke="#b3c1c6">
+              <line
+                x1={seconds(time)}
+                x2={seconds(time)}
+                y1={top}
+                y2={bottom}
+                stroke="var(--plot-cursor,#b3c1c6)"
+              >
                 <title>播放位置</title>
               </line>
             )}
@@ -619,8 +630,7 @@ export function PitchChart({
       )}
       {perChar && official && (
         <p className="plot-key">
-          逐字看两条线的升降。绿格表示走势一致，红格表示走势有别，灰格表示暂缓判断。
-          {estimated ? '字界与演唱音高均为估计。' : ''}
+          绿格里的字，字调和歌声走向相同。红格里两者走向不同。灰格下写着缘由，点字就能细听。
         </p>
       )}
       {!perChar && zoom > 1 && (
@@ -644,10 +654,10 @@ export function PitchChart({
         <p className="chart-empty">
           <AudioLines size={16} />
           {perChar
-            ? '演唱旋律等待音高与逐字时间标注。'
+            ? '这句还没有逐字旋律。可以在下方导入录音，按时间听。'
             : melody
-              ? '当前时间范围内没有参考音高。'
-              : '等待参考片段，导入音频可查看实测音高。'}
+              ? '这一段没有测到稳定的音高。'
+              : '在下方导入一段录音，就能查看音高。'}
         </p>
       )}
     </section>

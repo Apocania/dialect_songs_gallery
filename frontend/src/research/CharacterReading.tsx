@@ -63,12 +63,10 @@ export function CharacterReading({
               ' Hz · ' +
               trendLabel[reading.trend]
             : reading.hz !== null
-              ? '中位 ' + Math.round(reading.hz) + ' Hz · 字内走势未定'
-              : '此字缺少稳定音高'}
+              ? '中位音高 ' + Math.round(reading.hz) + ' Hz'
+              : '这个字没有测到稳定音高'}
         </p>
-        {span?.annotationNote && (
-          <p className="reading-variant">{span.annotationNote}，此字暂缓判断。</p>
-        )}
+        {span?.annotationNote && <p className="reading-variant">{span.annotationNote}</p>}
       </div>
       <svg
         className="reading-plot"
@@ -77,10 +75,18 @@ export function CharacterReading({
         aria-label={column.text + '的字头到字尾音高'}
       >
         {[11, 36, 61].map((y) => (
-          <line key={y} x1="12" x2="248" y1={y} y2={y} stroke="#34414a" strokeDasharray="2 5" />
+          <line
+            key={y}
+            x1="12"
+            x2="248"
+            y1={y}
+            y2={y}
+            stroke="var(--plot-grid,#34414a)"
+            strokeDasharray="2 5"
+          />
         ))}
         {tones.length === 1 ? (
-          <circle cx="130" cy={tones[0].y} r="3" fill="#ffb020" />
+          <circle cx="130" cy={tones[0].y} r="3" fill="var(--plot-tone,#ffb020)" />
         ) : (
           <path className="tone-line" d={trace(tones) || ''} />
         )}
@@ -88,7 +94,7 @@ export function CharacterReading({
         {sample
           .filter((p) => p.y !== null)
           .map((p) => (
-            <circle key={p.x} cx={p.x} cy={p.y!} r="1.6" fill="#ff7967" />
+            <circle key={p.x} cx={p.x} cy={p.y!} r="1.6" fill="var(--plot-melody,#ff7967)" />
           ))}
         <text x="12" y="77">
           字头

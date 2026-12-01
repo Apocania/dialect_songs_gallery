@@ -86,9 +86,9 @@ export function Song({ song }: { song: ExhibitSong }) {
                   <p>
                     {m.id === 'materials'
                       ? local.length +
-                        ' 段本地影像 · ' +
+                        ' 段演出录像 · ' +
                         (song.videos.length - local.length) +
-                        ' 个外链存档'
+                        ' 个平台版本'
                       : m.subtitle}
                   </p>
                   <span className="round-arrow">

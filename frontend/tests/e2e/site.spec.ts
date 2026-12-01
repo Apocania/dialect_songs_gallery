@@ -6,10 +6,10 @@ const tone = readFileSync(new URL('../fixtures/voice.wav', import.meta.url));
 test('首页、地图筛选与歌曲章节构成完整浏览路径', async ({ page, isMobile }) => {
   await page.goto('/');
   await expect(page.getByRole('heading', { level: 1 })).toContainText('循着乡音');
-  await page.getByRole('link', { name: '启程，寻找一首歌' }).click();
+  await page.getByRole('link', { name: '去地图选歌' }).click();
   await expect(page.locator('.province')).toHaveCount(5);
   await page.getByRole('button', { name: '客家话', exact: true }).click();
-  await expect(page.locator('.map-song-list')).toContainText('等待更多歌曲');
+  await expect(page.locator('.map-song-list')).toContainText('这个区域还没收录歌曲');
   await page.getByRole('button', { name: '潮语', exact: true }).click();
   const marker = page.getByRole('button', { name: '探索来去打工' });
   await marker.click();
@@ -72,7 +72,7 @@ test('原始视频按点击加载，来源可访问，切换视频卸载旧播�
   await expect(page.locator('video')).toHaveCount(0);
   await page.getByRole('button', { name: '加载视频：潮语原创《来去打工》' }).click();
   await expect(page.locator('iframe')).toHaveAttribute('src', /player.bilibili.com.*BV1VfWBenEyT/);
-  await expect(page.getByRole('link', { name: '打开原始资料' })).toHaveAttribute(
+  await expect(page.getByRole('link', { name: '在哔哩哔哩观看' })).toHaveAttribute(
     'href',
     'https://www.bilibili.com/video/BV1VfWBenEyT/',
   );
@@ -88,7 +88,7 @@ test('公开页默认对照字调和原声，点字回听后可切换本地双�
   await expect(page.locator('.pitch-svg .melody-line')).toBeVisible();
   await expect(page.locator('.melody-point')).toHaveCount(17);
   await page.locator('[data-column="13"]').click();
-  await expect(page.locator('.character-reading')).toContainText('异写待核');
+  await expect(page.locator('.character-reading')).toContainText('字幕不同');
   await page.locator('[data-column="1"]').click();
   await page.getByRole('button', { name: '试听第2字 钱' }).click();
   const clip = page.locator('.comparison-audio audio').first();
@@ -192,7 +192,7 @@ test('无标注时仍可手动换字录音，离页释放麦克风', async ({ pa
     };
   });
   await page.goto(song + '/research');
-  await expect(page.locator('.chart-empty')).toContainText('等待音高');
+  await expect(page.locator('.chart-empty')).toContainText('还没有逐字旋律');
   await expect(page.locator('.pitch-svg .melody-line')).toHaveCount(0);
   await page.getByRole('button', { name: '开始录音' }).click();
   await expect(page.getByRole('button', { name: '停止录音' })).toBeVisible();
@@ -261,7 +261,7 @@ test('配置缺失可重试，未知页面提供返回入口', async ({ page }) 
   await page.getByRole('button', { name: '重新加载' }).click();
   await expect(page.getByRole('heading', { level: 1 })).toContainText('循着乡音');
   await page.goto('/songs/unknown/research');
-  await expect(page.getByText('声音还未抵达这里。')).toBeVisible();
+  await expect(page.getByText('找不到这一页')).toBeVisible();
   await page.getByRole('link', { name: '回到首页' }).click();
   await expect(page).toHaveURL('/');
 });

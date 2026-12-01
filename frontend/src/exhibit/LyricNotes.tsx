@@ -27,7 +27,8 @@ export function LyricNotes({ song }: { song: ExhibitSong }) {
         if (e.key === 'Escape') dismiss();
       }}
       onBlur={(e) => {
-        if (!e.currentTarget.contains(e.relatedTarget)) dismiss();
+        if (!e.currentTarget.contains(e.relatedTarget) && e.relatedTarget?.id !== 'theme-toggle')
+          dismiss();
       }}
     >
       <div className="lyric-heading">
@@ -89,7 +90,7 @@ export function LyricNotes({ song }: { song: ExhibitSong }) {
                 {note.note && <span>{note.note}</span>}
               </>
             ) : (
-              <span>点按带注音的字，查看调值与释义。</span>
+              <span>点一个字，看看它怎么读、什么意思。</span>
             )}
           </div>
         ) : null}

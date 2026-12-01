@@ -3,15 +3,15 @@
   "site": {
     "copy": {
       "homeEyebrow": "岭南方言声音档案",
-      "heroCaption": "岭南 · 山海之间",
-      "exploreButton": "启程，寻找一首歌",
-      "atlasTitle": "岭南声音星图",
+      "heroCaption": "广西 · 漓江",
+      "exploreButton": "去地图选歌",
+      "atlasTitle": "岭南乡音地图",
       "atlasSubtitle": "",
-      "atlasDescription": "选一种乡音，在地图上试听它的歌。",
+      "atlasDescription": "点选一种乡音，再点歌名试听。",
       "closingFirst": "有些地方，",
       "closingSecond": "闭上眼睛也能",
       "closingEmphasis": "听见。",
-      "footerNote": "保存声音的细节，连接地方的记忆。",
+      "footerNote": "岭南方言歌曲、歌词与影像",
       "navAtlas": "声音地图",
       "navSongs": "歌曲档案",
       "navAbout": "关于项目"
@@ -19,13 +19,13 @@
     "name": "乡音之间",
     "english": "MUJICA",
     "tagline": "循着乡音，听见岭南。",
-    "intro": "山海之间，声音自有来处。\n从一首歌出发，走进一方水土与日常。",
+    "intro": "先听汕头的王以诺唱《来去打工》。\n他拨着吉他，开口就唱今天的早饭。",
     "hero": {
       "src": "/assets/river.webp",
       "mobile": "/assets/river-mobile.webp",
-      "alt": "漓江山水，作为岭南氛围影像",
+      "alt": "广西漓江与两岸的群山",
       "position": "50% 50%",
-      "credit": "Dariusz Jemielniak · CC BY-SA 3.0 · 裁切及色彩叠加"
+      "credit": "摄影 Dariusz Jemielniak · CC BY-SA 3.0 · 首页作了裁切和调色"
     },
     "theme": {
       "accent": "#00f0b5",
@@ -102,14 +102,14 @@
         116.6,
         23.4
       ],
-      "summary": "把生活的窘迫唱成一句轻快的自嘲，从汕头街巷走上大银幕，成为跨越山海的潮汕生活回响。",
-      "eyebrow": "一首关于生活的歌",
+      "summary": "没钱吃早饭，摸摸口袋，还是空的。王以诺把这两句牢骚唱得轻快。后来，电影《给阿嬷的情书》拍先辈下南洋讨生活，就用这支曲子作插曲。",
+      "eyebrow": "王以诺的潮语弹唱",
       "hero": {
         "src": "/assets/teochew/images/poster-red-shopfront.webp",
         "mobile": "/assets/teochew/images/poster-red-shopfront-mobile.webp",
-        "alt": "潮语电影《给阿嬷的情书》南洋布庄橱窗海报（《来去打工》插曲联动作品）",
+        "alt": "《给阿嬷的情书》海报中的南洋布庄橱窗",
         "position": "50% 35%",
-        "credit": "潮语资料 · 电影《给阿嬷的情书》宣传海报"
+        "credit": "电影《给阿嬷的情书》宣传海报"
       },
       "accent": "#ff4d3d",
       "secondaryAccent": "#ffb020",
@@ -126,8 +126,8 @@
             0.1,
             0.1
           ],
-          "meaning": "“无钱”意为没钱。",
-          "note": "两次以“无钱”起句，唱出了轻快的自嘲。"
+          "meaning": "没有。",
+          "note": "“无钱”就是没钱。"
         },
         {
           "id": "char-02",
@@ -140,8 +140,8 @@
             0.1,
             0.1
           ],
-          "meaning": "“无钱”意为没钱。",
-          "note": "两次以“无钱”起句，唱出了轻快的自嘲。"
+          "meaning": "钱。",
+          "note": "这里说的是买早饭的钱。"
         },
         {
           "id": "char-03",
@@ -154,8 +154,8 @@
             0.9,
             0.5
           ],
-          "meaning": "“我个”意为我的。",
-          "note": "“个”表示领属关系，对应普通话的“的”。"
+          "meaning": "我。",
+          "note": "后面跟一个“个”，合起来就是“我的”。"
         },
         {
           "id": "char-04",
@@ -168,8 +168,8 @@
             0.3,
             0.1
           ],
-          "meaning": "“我个”意为我的。",
-          "note": "“个”表示领属关系，对应普通话的“的”。"
+          "meaning": "的。",
+          "note": "“我个早餐”就是“我的早饭”。"
         },
         {
           "id": "char-05",
@@ -182,8 +182,8 @@
             0.9,
             0.5
           ],
-          "meaning": "“早餐”意为早餐。",
-          "note": "一天的生计从清晨的第一顿饭说起。"
+          "meaning": "“早餐”就是早饭。",
+          "note": ""
         },
         {
           "id": "char-06",
@@ -196,8 +196,8 @@
             0.5,
             0.5
           ],
-          "meaning": "“早餐”意为早餐。",
-          "note": "一天的生计从清晨的第一顿饭说起。"
+          "meaning": "早上的一顿饭。",
+          "note": ""
         },
         {
           "id": "char-07",
@@ -209,8 +209,8 @@
           "tonal_contour_points": [
             0.15
           ],
-          "meaning": "“得撒风”意为只能喝风、空腹挨饿。",
-          "note": "用“撒风”说吃不上饭，窘迫里带着幽默。"
+          "meaning": "只能。",
+          "note": "“得撒风”连起来，就是“只能喝风”。"
         },
         {
           "id": "char-08",
@@ -222,8 +222,8 @@
           "tonal_contour_points": [
             0.15
           ],
-          "meaning": "“得撒风”意为只能喝风、空腹挨饿。",
-          "note": "用“撒风”说吃不上饭，窘迫里带着幽默。"
+          "meaning": "“撒风”，喝风。",
+          "note": "没钱吃早饭，索性说自己喝风。"
         },
         {
           "id": "char-09",
@@ -236,8 +236,8 @@
             0.5,
             0.5
           ],
-          "meaning": "“得撒风”意为只能喝风、空腹挨饿。",
-          "note": "用“撒风”说吃不上饭，窘迫里带着幽默。"
+          "meaning": "风。",
+          "note": "“早餐得撒风”，早饭只能喝风了。"
         },
         {
           "id": "char-10",
@@ -250,8 +250,8 @@
             0.9,
             0.9
           ],
-          "meaning": "“无钱”意为没钱。",
-          "note": "两次以“无钱”起句，唱出了轻快的自嘲。"
+          "meaning": "没有。",
+          "note": "第二句又从“无钱”唱起。这里连读时用 55 调。"
         },
         {
           "id": "char-11",
@@ -264,8 +264,8 @@
             0.1,
             0.1
           ],
-          "meaning": "“无钱”意为没钱。",
-          "note": "两次以“无钱”起句，唱出了轻快的自嘲。"
+          "meaning": "钱。",
+          "note": "这一次唱的是兜里没钱。"
         },
         {
           "id": "char-12",
@@ -278,8 +278,8 @@
             0.9,
             0.5
           ],
-          "meaning": "“我个”意为我的。",
-          "note": "“个”表示领属关系，对应普通话的“的”。"
+          "meaning": "我。",
+          "note": "“我个口袋”就是“我的口袋”。"
         },
         {
           "id": "char-13",
@@ -292,8 +292,8 @@
             0.3,
             0.1
           ],
-          "meaning": "“我个”意为我的。",
-          "note": "“个”表示领属关系，对应普通话的“的”。"
+          "meaning": "的。",
+          "note": "把“我”和“口袋”连起来，指自己的口袋。"
         },
         {
           "id": "char-14",
@@ -306,8 +306,8 @@
             0.9,
             0.5
           ],
-          "meaning": "“口袋内”意为兜里、衣袋里。",
-          "note": "“内”表示方位，点出了空空的口袋。"
+          "meaning": "“口袋”就是衣兜。",
+          "note": ""
         },
         {
           "id": "char-15",
@@ -320,8 +320,8 @@
             0.3,
             0.1
           ],
-          "meaning": "“口袋内”意为兜里、衣袋里。",
-          "note": "“内”表示方位，点出了空空的口袋。"
+          "meaning": "衣袋。",
+          "note": "和前面的“口”合起来，就是衣兜。"
         },
         {
           "id": "char-16",
@@ -334,8 +334,8 @@
             0.3,
             0.1
           ],
-          "meaning": "“口袋内”意为兜里、衣袋里。",
-          "note": "“内”表示方位，点出了空空的口袋。"
+          "meaning": "里头。",
+          "note": "“口袋内”就是兜里。"
         },
         {
           "id": "char-17",
@@ -348,8 +348,8 @@
             0.5,
             0.5
           ],
-          "meaning": "“空空”指口袋里什么也没有。",
-          "note": ""
+          "meaning": "空。",
+          "note": "两个“空”连着唱，说兜里什么也没有。"
         },
         {
           "id": "char-18",
@@ -362,20 +362,20 @@
             0.5,
             0.5
           ],
-          "meaning": "“空空”指口袋里什么也没有。",
-          "note": ""
+          "meaning": "空。",
+          "note": "这句唱到第二个“空”才收住。"
         }
       ],
       "audio": {
         "url": "/assets/teochew/audio/wang-yinuo-lai-qu-da-gong.mp3",
         "duration": 51.7,
-        "source": "王以诺抖音（ENOCH98）潮语原创吉他弹唱版音轨"
+        "source": "王以诺吉他弹唱 · 抖音 ENOCH98"
       },
       "modules": [
         {
           "id": "materials",
           "title": "相关资料",
-          "subtitle": "听见原唱、现场合唱与民间翻唱。",
+          "subtitle": "王以诺拨吉他，广东卫视围坐合唱，徐培涌拿起了大喇叭。",
           "label": "WATCH & LISTEN",
           "enabled": true,
           "variant": "image",
@@ -384,14 +384,14 @@
             "mobile": "/assets/teochew/images/poster-qiaopi-letters-mobile.webp",
             "alt": "潮语电影《给阿嬷的情书》侨批书信匣海报",
             "position": "50% 45%",
-            "credit": "潮语资料 · 电影《给阿嬷的情书》宣传海报"
+            "credit": "电影《给阿嬷的情书》宣传海报"
           },
           "color": "#ffb020"
         },
         {
           "id": "background",
           "title": "创作背景",
-          "subtitle": "从汕头日常到百年侨批的银幕回响。",
+          "subtitle": "一次同学聚会写成了歌，又成了电影里下南洋一幕的插曲。",
           "label": "BEHIND THE SONG",
           "enabled": true,
           "variant": "image",
@@ -400,14 +400,14 @@
             "mobile": "/assets/teochew/images/poster-cotton-postmark-mobile.webp",
             "alt": "潮语电影《给阿嬷的情书》南洋邮戳与木棉花海报",
             "position": "50% 35%",
-            "credit": "潮语资料 · 电影《给阿嬷的情书》宣传海报"
+            "credit": "电影《给阿嬷的情书》宣传海报"
           },
           "color": "#ff806c"
         },
         {
           "id": "research",
           "title": "音乐研究",
-          "subtitle": "听见说与唱之间的起伏。",
+          "subtitle": "逐字回听原唱，听一听字调和歌声怎样起落。",
           "label": "EXPLORE THE SOUND",
           "enabled": true,
           "variant": "graphic",
@@ -416,7 +416,7 @@
             "mobile": "/assets/teochew/images/poster-kapok-blue-mobile.webp",
             "alt": "潮语电影《给阿嬷的情书》青花窗格与红木棉海报",
             "position": "50% 40%",
-            "credit": "潮语资料 · 电影《给阿嬷的情书》宣传海报"
+            "credit": "电影《给阿嬷的情书》宣传海报"
           },
           "color": "#00f0b5"
         }
@@ -430,47 +430,47 @@
           "kind": "local",
           "url": "/assets/teochew/videos/wang-yinuo-original.mp4",
           "embedId": "",
-          "description": "创作者王以诺本人吉他弹唱版本，直接演唱“无钱我个早餐得飒风”等核心乐句。本地转码为 H.264/AAC 格式，点击即可在站内播放。",
+          "description": "王以诺一边弹吉他，一边用潮语唱两遍“无钱”。研究页里可以逐字回听这段开头。",
           "poster": {
             "src": "/assets/teochew/posters/wang-yinuo-original.webp",
             "mobile": "/assets/teochew/posters/wang-yinuo-original-mobile.webp",
-            "alt": "王以诺吉他弹唱潮语原创《来去打工》视频封面",
+            "alt": "王以诺弹吉他唱《来去打工》",
             "position": "50% 38%",
-            "credit": "潮语资料 · 王以诺抖音原唱视频抽帧"
+            "credit": "王以诺 · 抖音 ENOCH98"
           }
         },
         {
           "id": "gd-tv-live",
-          "title": "广东卫视 4K《来去打工》户外合唱与对谈",
+          "title": "广东卫视《来去打工》户外合唱",
           "creator": "广东卫视 4K 超高清",
           "date": "2025",
           "kind": "local",
           "url": "/assets/teochew/videos/gd-tv-live.mp4",
           "embedId": "",
-          "description": "电视节目现场户外围坐对谈与合唱片段，呈现“晚风吹起年少的理想”等更明朗轻快的律动与街头共鸣。",
+          "description": "几个人在户外围坐，聊着聊着，一起唱起“晚风吹起年少的理想”。",
           "poster": {
             "src": "/assets/teochew/posters/gd-tv-live.webp",
             "mobile": "/assets/teochew/posters/gd-tv-live-mobile.webp",
-            "alt": "广东卫视《来去打工》户外合唱节目画面",
+            "alt": "广东卫视节目中的户外合唱",
             "position": "50% 48%",
-            "credit": "潮语资料 · 广东卫视节目视频抽帧"
+            "credit": "广东卫视 4K"
           }
         },
         {
           "id": "xu-peiyong-cover",
-          "title": "徐培涌《来去打工》键盘大喇叭合唱版",
+          "title": "徐培涌的电钢琴与大喇叭",
           "creator": "徐培涌（抖音 xu88808）",
           "date": "2025",
           "kind": "local",
           "url": "/assets/teochew/videos/xu-peiyong-cover.mp4",
           "embedId": "",
-          "description": "民间创作者在吧台以电钢琴伴奏、手持扩音喇叭演绎的趣味二创合唱片段，展现潮语旋律在青年日常社交中的传播生命力。",
+          "description": "徐培涌坐在吧台边弹电钢琴，拿起扩音喇叭，和身边的人一起唱。",
           "poster": {
             "src": "/assets/teochew/posters/xu-peiyong-cover.webp",
             "mobile": "/assets/teochew/posters/xu-peiyong-cover-mobile.webp",
-            "alt": "徐培涌键盘与大喇叭演绎《来去打工》视频封面",
+            "alt": "徐培涌在电钢琴前拿着扩音喇叭",
             "position": "50% 32%",
-            "credit": "潮语资料 · 徐培涌翻唱视频抽帧"
+            "credit": "徐培涌 · 抖音 xu88808"
           }
         },
         {
@@ -481,13 +481,13 @@
           "kind": "bilibili",
           "url": "https://www.bilibili.com/video/BV1VfWBenEyT/",
           "embedId": "BV1VfWBenEyT",
-          "description": "创作者在哔哩哔哩发布的原始视频链接，页面署名词、曲、编曲均为王以诺。",
+          "description": "王以诺在哔哩哔哩发表的版本。投稿页上，作词、作曲和编曲都署着他的名字。",
           "poster": {
             "src": "/assets/teochew/posters/wang-yinuo-original.webp",
             "mobile": "/assets/teochew/posters/wang-yinuo-original-mobile.webp",
-            "alt": "王以诺《来去打工》哔哩哔哩原始投稿预览封面",
+            "alt": "王以诺弹唱《来去打工》的画面",
             "position": "50% 38%",
-            "credit": "潮语资料 · 王以诺视频抽帧"
+            "credit": "王以诺弹唱视频截图"
           }
         },
         {
@@ -498,28 +498,28 @@
           "kind": "youtube",
           "url": "https://www.youtube.com/watch?v=5tJpNfPOKl4",
           "embedId": "5tJpNfPOKl4",
-          "description": "2025 年 2 月 12 日正式发行的单曲外部播放入口，与短视频现场弹唱版区分归档。",
+          "description": "腾讯音乐人顶顶工作室于 2025 年 2 月 12 日发行这首单曲。",
           "poster": {
             "src": "/assets/teochew/images/poster-cotton-postmark.webp",
             "mobile": "/assets/teochew/images/poster-cotton-postmark-mobile.webp",
-            "alt": "《来去打工》发行音源延伸海报预览",
+            "alt": "《给阿嬷的情书》宣传海报",
             "position": "50% 40%",
-            "credit": "潮语资料 · 电影《给阿嬷的情书》宣传海报"
+            "credit": "电影《给阿嬷的情书》宣传海报"
           }
         }
       ],
       "background": [
         {
           "id": "song",
-          "eyebrow": "01 / 作品缘起",
-          "title": "从潮剧世家到同学聚会：把日常唱成自己的节奏。",
-          "text": "1998 年生于广东汕头的潮语音乐人王以诺，毕业于肇庆学院音乐相关专业。父母年轻时都是潮剧演员，潮剧的唱腔、念白与韵律铺满了他的整个童年，让他用潮汕话写歌显得再自然不过——早在学生时代，他就曾用同学名字创作潮语歌曲作为生日礼物。\n\n《来去打工》的创作缘起，来自毕业后的一次同学聚会。朋友们围坐在一起，聊的不再是校园里的豪情壮志，而是步入社会后打工的疲惫、生计压力，以及理想与现实的落差。那一刻他真切感受到“追梦是远方，吃饱是当下”。整首歌从词曲创作、编曲、混音到封面设计均由他一人独立完成：2024 年 8 月在哔哩哔哩发布原型视频，2025 年 2 月 12 日由腾讯音乐人顶顶工作室正式发行。",
+          "eyebrow": "01 / 写歌的人",
+          "title": "毕业后的一次同学聚会",
+          "text": "王以诺 1998 年生于广东汕头，父母年轻时都唱潮剧。他从小听惯了潮剧的唱腔和念白。读书时，他把同学的名字写进潮语歌，当作生日礼物。后来，他在肇庆学院学音乐。\n\n毕业后的一次聚会上，同学们聊起打工的辛苦，也聊起读书时的理想。王以诺把席间的话写进了《来去打工》。词曲、编曲、混音和封面都是他自己做的。2024 年 8 月，他先在哔哩哔哩发了弹唱视频。2025 年 2 月 12 日，腾讯音乐人顶顶工作室发行了单曲。",
           "image": {
             "src": "/assets/teochew/images/poster-red-shopfront.webp",
             "mobile": "/assets/teochew/images/poster-red-shopfront-mobile.webp",
-            "alt": "《给阿嬷的情书》南洋布庄橱窗海报：奔忙生计与世代记忆的映照",
+            "alt": "《给阿嬷的情书》海报上的南洋布庄",
             "position": "50% 35%",
-            "credit": "潮语资料 · 电影《给阿嬷的情书》宣传海报"
+            "credit": "电影《给阿嬷的情书》宣传海报"
           },
           "gallery": [],
           "sourceIds": [
@@ -530,15 +530,15 @@
         },
         {
           "id": "language",
-          "eyebrow": "02 / 声调与反差",
-          "title": "歌词写实、旋律轻快：在潮语“倒字”限制里开辟小河。",
-          "text": "王以诺刻意做出了“歌词写实、旋律轻快”的反差设计：把“无钱我个早餐得撒风，无钱我个口袋内空空”这样直白的生活窘迫，放进跳脱上口的律动里，不想让听众陷入自怨自艾，而是跟着调子把积压的情绪释放，笑着攒够力气再出发。\n\n潮语属于闽方言系统，声调变化细密。他在媒体采访中坦言，潮语写歌最大的难点在于跨越“倒字”——旋律走向必须贴合潮汕话的字调逻辑。他在外闯荡时发现不少年轻潮汕人渐渐不愿开口讲乡音，因此更希望证明潮汕话不是普通话的附属，而是承载细腻本土情绪的独立载体：“写歌不是简单接力传统，而是要开辟出属于自己的一条小河，最终汇入潮汕文化的大海。”",
+          "eyebrow": "02 / 潮语入歌",
+          "title": "口袋空空，调子却轻快",
+          "text": "“无钱我个早餐得撒风，无钱我个口袋内空空。”两句都从“无钱”唱起。第一句拿风当早饭，第二句唱衣兜里空空。吉他一响，这几句抱怨也能笑着唱。\n\n王以诺在采访里谈过写潮语歌的一道难题。潮语的字有高低升降，旋律把字音拐向另一边，听起来容易像另一个字，行内称作“倒字”。他也说，在外遇见的潮汕年轻人，有些已经很少开口讲家乡话。他想用潮语继续写自己的歌。",
           "image": {
             "src": "/assets/teochew/images/poster-kapok-blue.webp",
             "mobile": "/assets/teochew/images/poster-kapok-blue-mobile.webp",
-            "alt": "《给阿嬷的情书》红木棉与青花窗格海报",
+            "alt": "《给阿嬷的情书》海报上的红木棉与青花窗格",
             "position": "50% 35%",
-            "credit": "潮语资料 · 电影《给阿嬷的情书》宣传海报"
+            "credit": "电影《给阿嬷的情书》宣传海报"
           },
           "gallery": [],
           "sourceIds": [
@@ -548,15 +548,15 @@
         },
         {
           "id": "film-resonance",
-          "eyebrow": "03 / 银幕共振",
-          "title": "当《来去打工》走进电影《给阿嬷的情书》。",
-          "text": "2025 年，正在拍摄“潮汕三部曲”收官之作《给阿嬷的情书》（Dear You）的导演蓝鸿春向王以诺发出邀约，希望将《来去打工》用作影片插曲。\n\n起初王以诺担心当代打工青年的歌与年代戏内容无法契合，直到导演带着未完成的粗剪片专程见面，把歌曲提前贴进了潮汕先辈“下南洋”打拼的相关段落里——银幕中先辈挑担谋生、敢闯敢拼的身影，与他创作时脑海里浮现的潮汕长辈模样完全重叠。王以诺不仅爽快授权，还专门为影片改编出更明朗欢乐的合唱版本，让潮汕人守望相助的温厚情谊顺着旋律流淌。",
+          "eyebrow": "03 / 电影插曲",
+          "title": "歌里的人挑着担子下南洋",
+          "text": "2025 年，导演蓝鸿春拍《给阿嬷的情书》时，想请王以诺把《来去打工》放进电影。这是他“潮汕三部曲”的最后一部。王以诺起初有点犹豫，写给今天打工人的歌，放进一部年代戏里会是什么味道？\n\n导演带来一段粗剪，已经把歌配进去了。画面里，先辈挑着担子在南洋讨生活。王以诺看着他们，想起自己写歌时想到的潮汕长辈。他答应了导演，又把歌改成合唱版。",
           "image": {
             "src": "/assets/teochew/images/poster-cotton-postmark.webp",
             "mobile": "/assets/teochew/images/poster-cotton-postmark-mobile.webp",
-            "alt": "《给阿嬷的情书》南洋邮戳明信片与木棉花树海报",
+            "alt": "《给阿嬷的情书》海报上的南洋邮戳与木棉树",
             "position": "50% 35%",
-            "credit": "潮语资料 · 电影《给阿嬷的情书》宣传海报"
+            "credit": "电影《给阿嬷的情书》宣传海报"
           },
           "gallery": [],
           "sourceIds": [
@@ -566,15 +566,15 @@
         },
         {
           "id": "film-story",
-          "eyebrow": "04 / 电影与地方",
-          "title": "跨越十八年的温柔承诺，与“胶己人”的潮汕肌理。",
-          "text": "《给阿嬷的情书》90% 以上情节取材自真实侨批家族故事，全片 95% 以上对白坚持使用地道潮汕本土语言，主要角色也多由潮汕素人演员担纲。影片以八十多岁的阿嬷叶淑柔整理一箱泛黄侨批切入：她坚信下南洋的丈夫郑木生在泰国站稳了脚跟，靠一封封跨洋家书独自拉扯大三个孩子；直到孙子晓伟赴泰寻亲，才发现郑木生早在 1960 年客死异乡，而曾受其救命之恩的泰国华裔女子谢南枝，模仿他的字迹代写侨批、月月寄钱整整十八年。\n\n片中没有俗套的情感对立，而是两位从未谋面的女性在大时代里互相托举的温柔力量。工夫茶、菜脯、老厝骑楼、泰国潮州会馆里的乡缘互助，共同还原了潮汕人“胶己人”守望相助的百年精神底色。",
+          "eyebrow": "04 / 电影故事",
+          "title": "那十八年的信是谁写的",
+          "text": "八十多岁的叶淑柔有一箱泛黄的侨批。丈夫郑木生下南洋后，她靠着泰国寄来的家书和汇款，把三个孩子拉扯大。直到孙子晓伟去泰国寻亲，家人才知道木生早在 1960 年就去世了。\n\n此后十八年，信是谢南枝写的。木生救过她的命，她便学着他的笔迹给淑柔写信，月月寄钱。两个女人一生未曾见面。\n\n《给阿嬷的情书》九成以上的情节取材于侨批家庭的故事，超过 95% 的对白用潮汕话，许多角色由当地人扮演。老厝、骑楼、桌上的工夫茶和菜脯，也都进了镜头。",
           "image": {
             "src": "/assets/teochew/images/poster-cinema-arcade.webp",
             "mobile": "/assets/teochew/images/poster-cinema-arcade-mobile.webp",
-            "alt": "《给阿嬷的情书》潮汕骑楼老戏院与人力车肖像海报",
+            "alt": "《给阿嬷的情书》海报上的老戏院、骑楼与人力车",
             "position": "50% 25%",
-            "credit": "潮语资料 · 电影《给阿嬷的情书》宣传海报"
+            "credit": "电影《给阿嬷的情书》宣传海报"
           },
           "gallery": [],
           "sourceIds": [
@@ -583,15 +583,15 @@
         },
         {
           "id": "qiaopi-history",
-          "eyebrow": "05 / 百年侨批",
-          "title": "“银信合一”：从过番水客到《世界记忆名录》。",
-          "text": "“批”在潮汕话、闽南语中即“信”。侨批又称“银信”“番批”，是近代海外华侨通过民间水客与批局寄回家乡的书信与汇款凭证合体——银是养家的血汗钱，信是报平安的家书。盛行于 19 世纪中叶至 20 世纪 70 年代的 150 余年间，早期由往返海内外的同乡“水客”顺带银信，后来发展出跨国“批局”与乡间徒步派送的专职“批脚”，并形成收款后写“回批”寄返海外确认妥收的民间信用闭环。\n\n2013 年，“侨批档案——海外华侨银信”正式入选联合国教科文组织《世界记忆名录》，国学大师饶宗颐赞其为“海邦剩馥”“侨史敦煌”。电影《给阿嬷的情书》中所有的侨批封套、批局戳记与手写信纸，均严格复刻汕头侨批文物馆藏原件。",
+          "eyebrow": "05 / 侨批往来",
+          "title": "一封家书，连同一笔家用",
+          "text": "在潮汕话和闽南语里，“批”就是信。侨居海外的人把家书和家用一同寄回乡，人们称它为侨批，也叫“银信”或“番批”。\n\n从 19 世纪中叶到 20 世纪 70 年代，这些信往返于海内外。早年靠来往的同乡捎带，人称“水客”。后来有了专办侨批的批局，再由“批脚”把信和钱送进村。家人收妥后写一封“回批”，海外的亲人就知道钱到了。\n\n2013 年，“侨批档案——海外华侨银信”入选联合国教科文组织《世界记忆名录》。饶宗颐称这些旧信为“海邦剩馥”“侨史敦煌”。电影里的批封、戳记和信纸，也照着汕头侨批文物馆的藏品做了出来。",
           "image": {
             "src": "/assets/teochew/images/poster-qiaopi-letters.webp",
             "mobile": "/assets/teochew/images/poster-qiaopi-letters-mobile.webp",
-            "alt": "《给阿嬷的情书》侨批木匣与佳音觅报批封海报",
+            "alt": "《给阿嬷的情书》海报上的侨批木匣与批封",
             "position": "50% 50%",
-            "credit": "潮语资料 · 电影《给阿嬷的情书》宣传海报"
+            "credit": "电影《给阿嬷的情书》宣传海报"
           },
           "gallery": [],
           "sourceIds": [
@@ -601,23 +601,23 @@
         },
         {
           "id": "qiaopi-zhang-envelope",
-          "eyebrow": "06 / 实物考据 · 银信合璧",
-          "title": "银信合璧 · 张翼美寄回潮安的三元与家书",
-          "text": "侨批封面常有“人在银二”四字简略写法——“人在”报平安，“银二”说明随信寄回两块银元，纸短情重。这张岭南金融博物馆藏潮汕侨批封套，由新加坡（实叻）华侨张翼美寄回“潮安南桂都西洋乡”，收信人为“陈氏荆妻”，左侧墨书“外寄大银三元查收”，是潮汕先辈下南洋攒钱养家的真实历史物证。\n\n展开张翼美寄给妻子的红格内信，字里行间记录着南洋底层谋生的奔忙：“到叻寻无一事……只得在街中挑卖生果，奈何时运不辰，有物难以消售，每日自早至晚，得利几角，难以度日”，信末却仍宽慰家中“毋必远挂”，并嘱咐“兹外付大银三元以应家用”。百年前在南洋街头挑卖生果的辛苦与《来去打工》里当代青年“无钱我个早餐得撒风”的倾诉，隔着时空形成了动人的互文。",
+          "eyebrow": "06 / 张翼美的家书",
+          "title": "卖生果的张翼美，寄回三元",
+          "text": "张翼美从新加坡寄信给潮安南桂都西洋乡的妻子。批封上称她“陈氏荆妻”，左侧另写“外寄大银三元查收”。其他侨批上也常见“人在银二”这样简短的报信，一句报平安，也交代了寄回的数目。\n\n翻开红格信纸，他说自己在街上挑担卖水果，“每日自早至晚，得利几角，难以度日”。说完自己的难处，又劝妻子“毋必远挂”。信末写着“兹外付大银三元以应家用”。",
           "image": {
             "src": "/assets/teochew/images/qiaopi-zhangyimei-envelope.webp",
             "mobile": "/assets/teochew/images/qiaopi-zhangyimei-envelope-mobile.webp",
-            "alt": "岭南金融博物馆藏潮汕侨批封套：陈氏荆妻收入、外寄大银三元（张翼美托）",
+            "alt": "张翼美寄给妻子的批封，左侧写着“外寄大银三元查收”",
             "position": "50% 50%",
-            "credit": "潮语资料《侨批》文档 · 岭南金融博物馆藏实物参考图"
+            "credit": "岭南金融博物馆藏"
           },
           "gallery": [
             {
               "src": "/assets/teochew/images/qiaopi-zhangyimei-letter.webp",
               "mobile": "/assets/teochew/images/qiaopi-zhangyimei-letter-mobile.webp",
-              "alt": "岭南金融博物馆藏张翼美潮汕侨批内信手写原件（含“在街中挑卖生果”字样）",
+              "alt": "张翼美写给妻子的红格家书，信中提到“在街中挑卖生果”",
               "position": "50% 50%",
-              "credit": "潮语资料《侨批》文档 · 岭南金融博物馆藏实物参考图"
+              "credit": "岭南金融博物馆藏"
             }
           ],
           "sourceIds": [
@@ -626,15 +626,15 @@
         },
         {
           "id": "qiaopi-zhengda",
-          "eyebrow": "07 / 实物考据 · 民间契约",
-          "title": "泉州新桥头正大信局封套：一诺千金的批局信用网。",
-          "text": "侨批不靠现代银行法条，全凭民间信义运转。即便战乱导致海路断绝，老批脚仍会步行数十里山路把银信交到侨眷手中，只因“收了人家的托付，就一定要送到”。这张闽南、潮汕地区典型的信局封套由泉州新桥头正大信局经办，封面手写“外付龙银拾元”，并印有“信差倘敢强取工资拒绝勿给，如有刁难请告本局”字样，清晰展现了当年民间批局的规范与信用约束。",
+          "eyebrow": "07 / 正大信局的批封",
+          "title": "十元龙银，交到收信人手里",
+          "text": "泉州新桥头正大信局经办的这封侨批，封面手写着“外付龙银拾元”。旁边还印了一行给收信人的话：“信差倘敢强取工资拒绝勿给，如有刁难请告本局”。\n\n信差若上门另讨工钱，收信人可以当面回绝。批局把这条规矩印在了信封上。",
           "image": {
             "src": "/assets/teochew/images/qiaopi-zhengda-envelope.webp",
             "mobile": "/assets/teochew/images/qiaopi-zhengda-envelope-mobile.webp",
-            "alt": "泉州新桥头正大信局侨批封套实物：外付龙银拾元及信力声明",
+            "alt": "泉州新桥头正大信局的封套，上有“外付龙银拾元”和给收信人的告示",
             "position": "50% 50%",
-            "credit": "潮语资料《侨批》文档 · 泉州新桥头正大信局封套参考图"
+            "credit": "泉州新桥头正大信局批封 · 《侨批》图录"
           },
           "gallery": [],
           "sourceIds": [
@@ -643,23 +643,23 @@
         },
         {
           "id": "qiaopi-linshichen-1",
-          "eyebrow": "08 / 实物考据 · 烽火家书",
-          "title": "烽火家书 · 林史臣致儿子的抗战侨批",
-          "text": "平时是家长里短、育儿叮嘱，国难时则成为海外赤子捐款救国的通道。这封广东省档案馆藏抗战时期侨批，由印尼（吧城）华侨林史臣写给儿子林选英。信中在询问升学与家事之外，大篇幅关切国内抗战局势（“快乐中日战争日见好转，此次长沙大获胜利必现敌国兵力之有限”），并记录当地南侨筹赈会募捐及寄回药品、自来水笔等事宜，正是电影抗战侨批段落的真实历史原型。\n\n抗战侨批续页详述苏岛南侨华侨对于“此次国事赈灾委会”的逐月捐款明细与艰难邮寄手续（因战事限制只能通过航空或托友转寄），让后人看见一纸家书背后连接故土与世界的力量。\n\n回到当代，《来去打工》以“早餐”和“口袋”将打工日常的起伏落在可感物件上。国家统计局的农民工监测调查从就业、收入与生活维度记录着今日劳动者处境，可作为理解时代背景的延伸阅读，与百年侨批共同构成“谋生与守望”的双重时间截面（统计资料仅作社会背景延伸，不替代作品创作缘起）。",
+          "eyebrow": "08 / 林史臣的家书",
+          "title": "写给儿子的信里，也谈长沙战事",
+          "text": "抗战期间，林史臣从印尼吧城写信给儿子林选英。信里问到升学和家事，也谈起长沙的战况、当地华侨的募捐，以及要寄回的药品和自来水笔。这封信用的是大有公司的信纸，现藏广东省档案馆。\n\n翻到第二页，还能读到苏岛华侨逐月捐款的明细。战事阻断邮路，有的东西只好走航空，有的要等朋友捎带。",
           "image": {
             "src": "/assets/teochew/images/qiaopi-linshichen-1.webp",
             "mobile": "/assets/teochew/images/qiaopi-linshichen-1-mobile.webp",
-            "alt": "广东省档案馆藏抗战时期林史臣致林选英侨批第一页（大有公司用笺）",
+            "alt": "林史臣寄给儿子林选英的侨批首页，写在大有公司的信纸上",
             "position": "50% 50%",
-            "credit": "潮语资料《侨批》文档 · 广东省档案馆藏实物参考图"
+            "credit": "广东省档案馆藏"
           },
           "gallery": [
             {
               "src": "/assets/teochew/images/qiaopi-linshichen-2.webp",
               "mobile": "/assets/teochew/images/qiaopi-linshichen-2-mobile.webp",
-              "alt": "广东省档案馆藏抗战时期林史臣侨批第二页手稿原件",
+              "alt": "林史臣家书第二页，记有苏岛华侨逐月捐款的数目",
               "position": "50% 50%",
-              "credit": "潮语资料《侨批》文档 · 广东省档案馆藏实物参考图"
+              "credit": "广东省档案馆藏"
             }
           ],
           "sourceIds": [
@@ -671,50 +671,50 @@
       "sources": [
         {
           "id": "original",
-          "title": "王以诺：潮语原创《来去打工》（哔哩哔哩）",
+          "title": "王以诺的哔哩哔哩原投稿",
           "url": "https://www.bilibili.com/video/BV1VfWBenEyT/",
-          "note": "创作者发布 · 2024-08-25"
+          "note": "潮语原创《来去打工》 · 2024 年 8 月 25 日"
         },
         {
           "id": "release",
-          "title": "Apple Music：《来去打工》单曲发行页",
+          "title": "Apple Music《来去打工》单曲页",
           "url": "https://music.apple.com/us/album/1806412026",
-          "note": "腾讯音乐人顶顶工作室发行 · 2025-02-12"
+          "note": "腾讯音乐人顶顶工作室 · 2025 年 2 月 12 日发行"
         },
         {
           "id": "bg-doc",
-          "title": "本地整理：《来去打工》歌曲创作背景材料",
+          "title": "王以诺的吉他弹唱视频",
           "url": "/assets/teochew/videos/wang-yinuo-original.mp4",
-          "note": "用户提供潮语资料 · 含王以诺成长经历、创作缘起与电影插曲改编说明"
+          "note": "《来去打工》原唱 · 抖音 ENOCH98"
         },
         {
           "id": "film-doc",
-          "title": "本地整理：电影《给阿嬷的情书》剧情与潮汕文化资料",
+          "title": "《给阿嬷的情书》电影海报",
           "url": "/assets/teochew/images/poster-red-shopfront.webp",
-          "note": "用户提供潮语资料 · 蓝鸿春导演潮汕三部曲收官之作"
+          "note": "蓝鸿春执导 · 南洋布庄橱窗"
         },
         {
           "id": "qiaopi-doc",
-          "title": "本地整理：潮汕侨批文化与馆藏实物档案参考",
+          "title": "张翼美寄给妻子的家书",
           "url": "/assets/teochew/images/qiaopi-zhangyimei-letter.webp",
-          "note": "用户提供潮语资料 · 岭南金融博物馆及广东省档案馆藏品图像与历史脉络"
+          "note": "岭南金融博物馆藏 · 红格信纸"
         },
         {
           "id": "language",
-          "title": "广东省委港澳工作办公室：人口语言",
+          "title": "广东省委港澳工作办公室《人口语言》",
           "url": "https://www.gdhmo.gov.cn/gaikuang/content/post_70415.html",
-          "note": "广东地区方言分布背景"
+          "note": "广东各地通行的方言"
         },
         {
           "id": "work",
-          "title": "国家统计局：2025 年农民工监测调查报告",
+          "title": "国家统计局《2025 年农民工监测调查报告》",
           "url": "https://www.stats.gov.cn/sj/zxfb/202604/t20260430_1963472.html",
-          "note": "社会背景延伸阅读，非作品创作证据"
+          "note": "延伸阅读 · 就业、收入与生活状况"
         }
       ],
       "research": {
         "status": "singing-estimate",
-        "note": "原唱开头 0.00–5.76 秒。音高从含吉他的弹唱录音估计，逐字起止依据字幕、起音和声谱近似标定。",
+        "note": "听王以诺弹唱开头的 5.76 秒。人声和吉他录在一起，红线画出歌声的大致音高。每个字的起止时间，是对照原片字幕和声谱上的起音估出来的。",
         "tracks": [
           {
             "id": "wang-yinuo-opening",
@@ -1876,7 +1876,7 @@
                 "hz": null
               }
             ],
-            "source": "王以诺《来去打工》潮语原创吉他弹唱视频，原片开头 0.00–5.76 秒。"
+            "source": "王以诺《来去打工》吉他弹唱 · 0.00–5.76 秒"
           }
         ],
         "syllables": [
@@ -1942,7 +1942,7 @@
             "end": 2.75,
             "speechStart": null,
             "speechEnd": null,
-            "annotationNote": "原片此处字幕与展页用字有别"
+            "annotationNote": "歌词写“撒”，原片字幕用了另一个字。"
           },
           {
             "text": "风",
@@ -1990,7 +1990,7 @@
             "end": 4.6,
             "speechStart": null,
             "speechEnd": null,
-            "annotationNote": "原片字幕作「裤」"
+            "annotationNote": "原片字幕写作“裤”。"
           },
           {
             "text": "袋",
@@ -1998,7 +1998,7 @@
             "end": 4.78,
             "speechStart": null,
             "speechEnd": null,
-            "annotationNote": "原片字幕作「带」"
+            "annotationNote": "原片字幕写作“带”。"
           },
           {
             "text": "内",
@@ -2006,7 +2006,7 @@
             "end": 4.94,
             "speechStart": null,
             "speechEnd": null,
-            "annotationNote": "原片字幕作「冷」"
+            "annotationNote": "原片字幕写作“冷”。"
           },
           {
             "text": "空",
@@ -2030,39 +2030,39 @@
   ],
   "credits": [
     {
-      "title": "潮语电影《给阿嬷的情书》官方宣传海报（五幅）",
+      "title": "《给阿嬷的情书》电影海报五幅",
       "url": "/assets/teochew/images/poster-cotton-postmark.webp",
-      "license": "项目研究与展览整理素材",
+      "license": "展览与研究用图",
       "licenseUrl": "/assets/teochew/images/poster-red-shopfront.webp",
-      "note": "来自项目提供《潮语资料》文件夹；已缩放转为 WebP 双规格供页面展示，版权归电影出品方及相关权利人所有。"
+      "note": "《潮语资料》收录这五幅海报，版权归电影出品方及相关权利人。"
     },
     {
-      "title": "潮语歌曲《来去打工》实拍及翻唱影像三段（王以诺、广东卫视、徐培涌）",
+      "title": "《来去打工》三段演出录像",
       "url": "/assets/teochew/videos/wang-yinuo-original.mp4",
-      "license": "项目研究与展览整理素材",
+      "license": "展览与研究用片",
       "licenseUrl": "/assets/teochew/videos/gd-tv-live.mp4",
-      "note": "来自项目提供《潮语资料》文件夹；已转码为标准 H.264/AAC MP4 并抽取音频与封面帧，仅供文化与方言声学研究展示。"
+      "note": "《潮语资料》收录王以诺弹唱、广东卫视合唱和徐培涌翻唱三段录像，本展按文化与方言声学研究用途选用。"
     },
     {
-      "title": "潮汕及闽南侨批实物档案参考图（岭南金融博物馆、广东省档案馆、泉州正大信局）",
+      "title": "侨批封套与家书",
       "url": "/assets/teochew/images/qiaopi-zhangyimei-envelope.webp",
-      "license": "文化档案研究引用",
+      "license": "档案研究引图",
       "licenseUrl": "/assets/teochew/images/qiaopi-linshichen-1.webp",
-      "note": "提取自项目提供《侨批.docx》文档；完整保留手写银信细节用于《来去打工》及潮汕侨批文化背景阐释。"
+      "note": "《侨批》所收图像，包括岭南金融博物馆藏张翼美家书、广东省档案馆藏林史臣家书，以及泉州新桥头正大信局的批封。"
     },
     {
-      "title": "漓江山水摄影 · Dariusz Jemielniak (Pundit)",
+      "title": "漓江风景 · Dariusz Jemielniak（Pundit）",
       "url": "https://commons.wikimedia.org/wiki/File:The_Li_River.jpg",
       "license": "CC BY-SA 3.0",
       "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0/",
-      "note": "已缩放、转为 WebP；首页底图有裁切与色彩叠加。图片衍生版本沿用相同许可。"
+      "note": "首页选用《The Li River》，画面经过裁切和调色。改编图像沿用相同许可。"
     },
     {
-      "title": "行政区域底图 · 阿里云 DataV GeoAtlas",
+      "title": "行政区底图 · 阿里云 DataV GeoAtlas",
       "url": "https://datav.aliyun.com/portal/school/atlas/area_selector",
-      "license": "来源说明",
+      "license": "查看底图",
       "licenseUrl": "https://datav.aliyun.com/portal/school/atlas/area_selector",
-      "note": "底图用于地域导航；语言位置为概略标记，并非精确语言边界或作品采录地。"
+      "note": "地图绘出广东、广西、海南和港澳的行政区轮廓。"
     }
   ]
 }

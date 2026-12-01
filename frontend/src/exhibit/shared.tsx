@@ -102,9 +102,9 @@ export function PageHeading({ song, id }: { song: ExhibitSong; id: string }) {
       className={`chapter-hero chapter-${id}`}
       style={
         {
-          '--chapter-color': m.color,
-          '--song-accent': song.accent,
-          '--accent-secondary': song.secondaryAccent,
+          '--chapter-color': `var(--theme-accent,${m.color})`,
+          '--song-accent': `var(--theme-accent,${song.accent})`,
+          '--accent-secondary': `var(--theme-tone,${song.secondaryAccent || '#ffb020'})`,
         } as CSSProperties
       }
     >

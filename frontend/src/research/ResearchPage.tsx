@@ -171,7 +171,7 @@ export default function ResearchPage({ song }: { song: ExhibitSong }) {
                             : undefined
                         }
                       />
-                      <p className="small-note">来源：{t.source}</p>
+                      <p className="small-note">{t.source}</p>
                     </div>
                   ))}
                 </div>
@@ -187,7 +187,6 @@ export default function ResearchPage({ song }: { song: ExhibitSong }) {
         <Reveal className="recorder-section">
           <div className="section-label">
             <h2>录音工作台</h2>
-            <span>本机录制与比对</span>
           </div>
           <Recorder
             reference={own ? singing : undefined}
@@ -222,18 +221,17 @@ export default function ResearchPage({ song }: { song: ExhibitSong }) {
           />
         </Reveal>
         <details className="method-note">
-          <summary>如何理解这些曲线？</summary>
+          <summary>这两条线怎么看？</summary>
           <p>
-            左轴按五度标出每个字的调值，1 最低，5
-            最高。一个数字表示短调，已有连读变调的字采用变调值。字间连线用于观察相邻字的高低，逗号处断开。
+            看黄线，读左边的刻度。1 最低，5 最高。比如 53
+            从高往低读，就是降调。遇上连读变调，看箭头后面的数。短调只标一个点，两句歌词在逗号处分开。
           </p>
           <p>
-            右轴用 Hz
-            标出演唱频率，纵向按半音等距。红点取整字的音高中位数，粗红线两端取连续有声段开头和结尾的音高。细线连接相邻字的代表值。点字可看该字的原始采样，切换「片段时间」可查看整段。两种刻度用于比较升降方向。
+            看红线，读右边的赫兹数（Hz）。红点标出这个字的中位音高，粗线的两端标出一段连续歌声开头和结尾的音高。细线连到下一个字。点字可以回听，切到“片段时间”能看整段歌声怎样起伏。
           </p>
           <p>
-            点一个字，可以回听它在原片中的片段。字内判读取最长连续有声段，比较其首尾三分之一的音高中位数。两端各需至少两帧，变化达到
-            0.75 个半音记作升或降。短调、转折调、字幕异写和有效采样不足均单独标示。
+            图上每个半音的间距相等。判断一个字唱得平、升还是降，取字内最长的一段连续歌声，比较前后各三分之一的中位音高。两端各有至少两个采样点、相差达到
+            0.75 个半音，才标出升降。
           </p>
         </details>
         <ChapterLinks song={song} current="research" />

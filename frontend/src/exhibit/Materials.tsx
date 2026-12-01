@@ -3,11 +3,10 @@ import { Play } from 'lucide-react';
 import type { ExhibitSong, Video } from '../content/types';
 import { Art, ChapterLinks, PageHeading, Reveal } from './shared';
 function videoLabel(video: Video) {
-  if (video.kind !== 'local')
-    return video.kind === 'youtube' ? 'YouTube · 外链' : '哔哩哔哩 · 外链';
+  if (video.kind !== 'local') return video.kind === 'youtube' ? 'YouTube' : '哔哩哔哩';
   if (video.id === 'gd-tv-live') return '广东卫视 4K';
   if (video.id === 'xu-peiyong-cover') return '民间翻唱';
-  return video.id === 'wang-yinuo-local' ? '本地原唱 · H.264' : '本地影像';
+  return video.id === 'wang-yinuo-local' ? '吉他原唱' : '演出录像';
 }
 function VideoPlayer({ video }: { video: Video }) {
   const [started, setStarted] = useState(false);
@@ -50,7 +49,7 @@ function VideoPlayer({ video }: { video: Video }) {
           <span className="video-play">
             <Play size={24} />
           </span>
-          <span className="video-load">点击加载视频</span>
+          <span className="video-load">{video.kind === 'local' ? '播放视频' : '打开播放器'}</span>
         </button>
       ) : video.kind === 'local' ? (
         <video
@@ -85,7 +84,7 @@ export default function Materials({ song }: { song: ExhibitSong }) {
         <Reveal>
           <div className="section-label">
             <h2>影像剧场</h2>
-            <span>{song.videos.length} 份影像资料</span>
+            <span>共 {song.videos.length} 段</span>
           </div>
           {video ? (
             <>
@@ -98,18 +97,18 @@ export default function Materials({ song }: { song: ExhibitSong }) {
                   </p>
                 </div>
                 <a href={video.url} target="_blank" rel="noreferrer" className="text-link">
-                  打开原始资料 ↗
+                  {video.kind === 'local'
+                    ? '单独打开视频'
+                    : video.kind === 'youtube'
+                      ? '在 YouTube 收听'
+                      : '在哔哩哔哩观看'}{' '}
+                  ↗
                 </a>
               </div>
               <p className="video-description">{video.description}</p>
-              <p className="small-note">
-                {video.kind === 'local'
-                  ? '站内原片，可全屏观看。'
-                  : '此影像由原平台提供，播放器加载失败时可打开原始资料。'}
-              </p>
             </>
           ) : (
-            <div className="empty-state">这首歌的影像资料正在整理。</div>
+            <div className="empty-state">这首歌还没有收录影像。</div>
           )}
         </Reveal>
         <div className="video-grid">

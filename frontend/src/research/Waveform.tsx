@@ -1,5 +1,19 @@
 import { useEffect, useRef, useState } from 'react';
 import WaveSurfer from 'wavesurfer.js';
+function waveColors(color: string, label: string) {
+  if (window.mujicaTheme.getSnapshot() === 'dark')
+    return {
+      waveColor: ['#00f0b5', '#00f0b5', '#ff5e4d', '#ff5e4d'],
+      progressColor: color,
+      cursorColor: '#ffb020',
+    };
+  const progressColor = label.includes('我的录音')
+    ? '#17645A'
+    : color === '#ff4d3d'
+      ? '#9E4938'
+      : '#295970';
+  return { waveColor: '#506774', progressColor, cursorColor: '#765419' };
+}
 export function Waveform({
   url,
   label,
@@ -43,9 +57,7 @@ export function Waveform({
       container: container.current,
       url,
       height: 64,
-      waveColor: ['#00f0b5', '#00f0b5', '#ff5e4d', '#ff5e4d'],
-      progressColor: color,
-      cursorColor: '#ffb020',
+      ...waveColors(color, label),
       barWidth: 2,
       barGap: 2,
       normalize: true,
@@ -91,7 +103,12 @@ export function Waveform({
       ws.destroy();
       wave.current = null;
     };
-  }, [url, color]);
+  }, [url]);
+  useEffect(() => {
+    const paint = () => wave.current?.setOptions(waveColors(color, label));
+    paint();
+    return window.mujicaTheme.subscribe(paint);
+  }, [url, color, label]);
   useEffect(() => {
     if (ready) {
       if (auditionEnd.current !== undefined) wave.current?.pause();

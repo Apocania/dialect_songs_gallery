@@ -28,7 +28,7 @@ export function Spectrum({
         h = el.height;
       ctx!.clearRect(0, 0, w, h);
       const bins = active && !reduced ? getFrequencyData() : null;
-      ctx!.strokeStyle = color;
+      ctx!.strokeStyle = window.mujicaTheme.getSnapshot() === 'light' ? '#295970' : color;
       ctx!.lineWidth = radial ? 2.4 : Math.max(2, (w / count) * 0.5);
       ctx!.lineCap = 'round';
       for (let i = 0; i < count; i++) {
@@ -59,11 +59,13 @@ export function Spectrum({
       refresh();
     });
     observer.observe(el);
+    window.addEventListener('mujica:theme-paint', refresh);
     document.addEventListener('visibilitychange', refresh);
     draw();
     return () => {
       observer.disconnect();
       cancelAnimationFrame(frame);
+      window.removeEventListener('mujica:theme-paint', refresh);
       document.removeEventListener('visibilitychange', refresh);
     };
   }, [radial, count, color, getFrequencyData, active, reduced]);

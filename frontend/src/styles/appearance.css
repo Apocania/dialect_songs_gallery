@@ -1,0 +1,593 @@
+/* Appearance controls are shared by both themes. Existing dark page styles stay the baseline. */
+.theme-toggle {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  flex: 0 0 44px;
+  width: 44px;
+  height: 44px;
+  padding: 0;
+  border: 1px solid var(--stage-border);
+  border-radius: 50%;
+  color: var(--stage-text);
+  background: transparent;
+  transition:
+    background-color 0.15s,
+    border-color 0.15s;
+}
+.theme-toggle:hover {
+  background: var(--stage-surface);
+  border-color: var(--stage-muted);
+}
+.theme-toggle:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 3px;
+}
+.header-actions {
+  flex-shrink: 0;
+}
+@media (width <= 760px) {
+  .site-header {
+    padding-block: 3px;
+  }
+  .header-actions .menu-toggle {
+    min-width: 44px;
+    min-height: 44px;
+    padding: 0;
+  }
+}
+:root[data-theme='light'] {
+  color-scheme: light;
+  --stage-bg: #edf4f6;
+  --stage-surface: #fafdfe;
+  --stage-glass: #fafdfef2;
+  --stage-border: #cfdde0;
+  --stage-text: #203a46;
+  --stage-muted: #506774;
+  --paper-bg: #fafdfe;
+  --paper-surface: #edf4f6;
+  --paper-ink: #203a46;
+  --paper-muted: #506774;
+  --paper-seal: #9e4938;
+  --accent: #295970;
+  --accent-secondary: #765419;
+  --theme-bg: #edf4f6;
+  --theme-surface: #fafdfe;
+  --theme-accent: #295970;
+  --theme-tone: #765419;
+  --theme-seal: #9e4938;
+  --theme-own: #17645a;
+  --theme-selected: #e4eef1;
+  --theme-control-border: #748d98;
+  --plot-grid: #cfdde0;
+  --plot-break: #748d98;
+  --plot-tone: #765419;
+  --plot-melody: #9e4938;
+  --plot-agree-bg: #17645a0d;
+  --plot-disagree-bg: #9e49380d;
+  --plot-active-bg: #2959700d;
+  --plot-active-line: #295970;
+  --plot-cursor: #295970;
+  --map-yue: #167052;
+  --map-hakka: #a04e28;
+  --map-teochew: #a34438;
+  --map-min: #a24d3b;
+  --map-zhuang: #256a8c;
+}
+:root[data-theme='light'] ::selection {
+  background: #295970;
+  color: #fafdfe;
+}
+:root[data-theme='light']
+  :is(.site-header, .site-header.solid, .site-header nav.nav-open, .player-bar) {
+  background: var(--stage-glass);
+  box-shadow: 0 8px 35px #203a4612;
+}
+:root[data-theme='light'] :is(.site-header nav a, .brand small, .menu-toggle) {
+  color: var(--stage-muted);
+}
+:root[data-theme='light'] :is(.site-header nav a:hover, .site-header nav a[aria-current]) {
+  color: var(--accent);
+}
+:root[data-theme='light'] :is(.brand-mark, .active-pill) {
+  background: var(--theme-selected);
+  border-color: var(--stage-border);
+}
+:root[data-theme='light'] .theme-toggle {
+  color: var(--accent);
+}
+:root[data-theme='light'] .theme-toggle:hover {
+  background: var(--theme-selected);
+}
+/* Landscape is revealed on the right; copy stays on an opaque mist-blue backing. */
+:root[data-theme='light'] .home-hero > .hero-picture {
+  opacity: 1;
+  mask-image: none;
+  -webkit-mask-image: none;
+}
+:root[data-theme='light'] .hero-shade {
+  background:
+    linear-gradient(90deg, #edf4f6 0%, #edf4f6f5 32%, #edf4f69c 53%, #edf4f600 76%),
+    linear-gradient(0deg, #edf4f6, #edf4f600 38%);
+}
+:root[data-theme='light'] .hero-shade:before {
+  opacity: 0.12;
+}
+:root[data-theme='light'] .sonic-field {
+  mix-blend-mode: multiply;
+  opacity: 0.42;
+}
+:root[data-theme='light'] .hero-content h1 em {
+  color: var(--accent);
+}
+:root[data-theme='light'] .hero-caption {
+  color: var(--stage-muted);
+  border-color: var(--stage-border);
+}
+:root[data-theme='light'] .cover-orbit {
+  border-color: var(--stage-border);
+  box-shadow:
+    0 0 0 21px #29597004,
+    0 0 0 22px #29597016;
+}
+:root[data-theme='light'] :is(.cover-orbit:before, .cover-orbit:after) {
+  color: var(--stage-muted);
+}
+:root[data-theme='light'] :is(.album-print, .landscape-print, .postage-print) {
+  box-shadow: 0 18px 32px -12px #203a464d;
+}
+:root[data-theme='light'] .signal-slip {
+  color: var(--stage-text);
+  background: var(--stage-glass);
+  border-color: var(--stage-border);
+  box-shadow: 0 8px 24px #203a461a;
+}
+:root[data-theme='light'] .tuning-band {
+  background: var(--stage-surface);
+}
+:root[data-theme='light'] .featured-song {
+  background: var(--stage-surface);
+}
+:root[data-theme='light']
+  :is(
+    .hero-bottom p,
+    .featured-copy > p,
+    .song-summary,
+    .chapter-subtitle,
+    .about-lead,
+    .about-grid p,
+    .marquee-group span,
+    .reading-values,
+    .method-note summary,
+    .record-control > span
+  ) {
+  color: var(--stage-text);
+}
+:root[data-theme='light']
+  :is(
+    .reverse .marquee-group span,
+    .metadata span,
+    .map-coordinate,
+    .map-bottom span,
+    .map-hint,
+    .preview-track small,
+    .map-bottom p,
+    .deck-label,
+    .deck-label span,
+    .lyric-gloss,
+    .video-caption p,
+    .video-description,
+    .story-gallery figcaption,
+    .chart-toolbar,
+    .pitch-legend small,
+    .chart-pan,
+    .loop-control,
+    .offset-control,
+    .research-status,
+    .privacy-note,
+    .method-note,
+    .recording-intro p,
+    .waveform-controls,
+    .player-title small,
+    .time,
+    .time-zoom,
+    .trace-switch,
+    .mark-lyrics,
+    .research-source,
+    .reading-char small,
+    .audition-word small,
+    .plot-key,
+    .breadcrumb,
+    .song-location,
+    .feature-region,
+    .footer-wordmark
+  ) {
+  color: var(--stage-muted);
+}
+:root[data-theme='light']
+  :is(.metadata svg, .lyric-desk button small, .reading-char span, .reading-variant) {
+  color: var(--theme-tone);
+}
+:root[data-theme='light']
+  :is(.about-grid a, .map-bottom a, .video-caption .text-link, .inline-sources a) {
+  color: var(--accent);
+}
+:root[data-theme='light'] :is(.pill.primary, .round-button, .mini-transport, .skip-link) {
+  color: #fafdfe;
+  background: var(--accent);
+}
+:root[data-theme='light'] :is(.pill.outlined, .listen-button) {
+  color: var(--accent);
+  background: var(--stage-surface);
+  border-color: var(--theme-control-border);
+}
+:root[data-theme='light'] .seal {
+  color: var(--theme-seal);
+  border-color: var(--theme-seal);
+  outline-color: #9e493866;
+}
+:root[data-theme='light'] .live-dot {
+  box-shadow: 0 0 10px #29597033;
+}
+/* Geographic hues are retained, with darker values for labels and markers. */
+:root[data-theme='light'] .atlas-section {
+  background: radial-gradient(at 85% 65%, #29597008, transparent 55%);
+}
+:root[data-theme='light'] .atlas {
+  box-shadow: 0 20px 55px #203a4612;
+}
+:root[data-theme='light'] .map-canvas {
+  background: linear-gradient(115deg, #edf4f6, #e4eef1);
+}
+:root[data-theme='light'] .map-canvas > svg {
+  color: var(--stage-muted);
+}
+:root[data-theme='light'] .province {
+  fill: #dbe7e8;
+  stroke: #748d98;
+  filter: none;
+}
+:root[data-theme='light'] :is(.province-label, .sea-label, .compass) {
+  fill: var(--stage-muted);
+}
+:root[data-theme='light'] .language-region text {
+  stroke: #edf4f6;
+}
+:root[data-theme='light'] .language-region.selected .region-wave {
+  stroke: var(--accent);
+}
+:root[data-theme='light'] .pin-ring {
+  fill: var(--stage-surface);
+  stroke: var(--theme-seal);
+}
+:root[data-theme='light'] .pin-core {
+  fill: var(--theme-seal);
+}
+:root[data-theme='light'] .map-pin text {
+  fill: #fafdfe;
+}
+:root[data-theme='light'] :is(.map-pin[aria-expanded='true'], .map-pin:focus-visible) .pin-ring {
+  stroke: var(--accent);
+  stroke-width: 3px;
+}
+:root[data-theme='light'] .map-svg-label rect {
+  fill: var(--stage-surface);
+  stroke: var(--accent);
+}
+:root[data-theme='light'] .map-svg-label text {
+  fill: var(--accent);
+}
+:root[data-theme='light'] :is(.map-zoom button, .map-preview-close) {
+  color: var(--accent);
+  background: var(--stage-surface);
+  border-color: var(--theme-control-border);
+}
+:root[data-theme='light'] .map-preview {
+  background: var(--stage-glass);
+  border-color: var(--stage-border);
+  box-shadow: 0 12px 36px #203a4629;
+}
+:root[data-theme='light'] .filter-pills button[aria-pressed='true'] {
+  color: var(--accent);
+}
+/* Song and chapter copy is readable without tinting photographs or manuscript images. */
+:root[data-theme='light'] :is(.song-wash, .chapter-wash) {
+  background:
+    linear-gradient(90deg, #edf4f6 7%, #edf4f6f5 38%, #edf4f699 70%, #edf4f642),
+    linear-gradient(0deg, #edf4f6, #edf4f600 45%);
+}
+:root[data-theme='light'] .song-wash:before {
+  opacity: 0.04;
+}
+:root[data-theme='light']
+  :is(
+    .lyric-desk button,
+    .lyric-gloss b,
+    .lyric-gloss strong,
+    .reading-char strong,
+    .mark-lyrics b
+  ) {
+  color: var(--stage-text);
+}
+:root[data-theme='light']
+  :is(
+    .lyric-desk button:hover,
+    .lyric-desk button[aria-pressed='true'],
+    .lyric-desk button:focus-visible
+  ) {
+  color: var(--accent);
+  background: var(--theme-selected);
+  border-color: var(--accent);
+}
+:root[data-theme='light'] .lyric-gloss.open {
+  border-color: var(--theme-control-border);
+}
+:root[data-theme='light'] .card-tint {
+  background: linear-gradient(#edf4f621 5%, #edf4f6f5 70%);
+}
+:root[data-theme='light'] .card-materials .card-tint {
+  background:
+    linear-gradient(90deg, #edf4f6fa, #edf4f673 94%), linear-gradient(#edf4f600 20%, #edf4f6c9);
+}
+:root[data-theme='light'] .variant-graphic .card-tint {
+  background: linear-gradient(100deg, #e4eef1f5, #edf4f6db);
+}
+:root[data-theme='light'] .chapter-number {
+  color: var(--accent);
+}
+:root[data-theme='light'] .chapter-card-copy p {
+  color: var(--stage-muted);
+}
+:root[data-theme='light'] .round-arrow {
+  color: var(--accent);
+  background: var(--stage-surface);
+  border-color: var(--theme-control-border);
+}
+:root[data-theme='light'] .video-load {
+  color: var(--stage-text);
+  background: var(--stage-glass);
+}
+:root[data-theme='light'] .video-choice[aria-pressed='true'] {
+  border-color: var(--accent);
+}
+:root[data-theme='light'] .reading-nav p {
+  border-color: var(--stage-border);
+}
+:root[data-theme='light'] .timeline-rail {
+  background: var(--stage-border);
+}
+:root[data-theme='light'] .timeline-rail i {
+  box-shadow: 0 0 6px #9e493826;
+}
+:root[data-theme='light']
+  :is(.story-section, .story-gallery button, .references a, .inline-sources a) {
+  border-color: var(--stage-border);
+}
+:root[data-theme='light'] .story-section > p:not(.story-index) {
+  color: var(--stage-text);
+}
+:root[data-theme='light'] .story-gallery button span {
+  color: var(--accent);
+  background: var(--stage-glass);
+}
+:root[data-theme='light'] .artwork-dialog {
+  color: var(--stage-text);
+  background: var(--stage-surface);
+  border-color: var(--theme-control-border);
+}
+:root[data-theme='light'] .artwork-dialog::backdrop {
+  background: #203a46b3;
+}
+/* Reading, analysis controls and audio surfaces. */
+:root[data-theme='light'] :is(.research-lyric, .research-status, .mark-lyrics, .character-reading) {
+  background: var(--theme-selected);
+  border-color: var(--stage-border);
+}
+:root[data-theme='light'] .research-lyric {
+  border-left-color: var(--theme-tone);
+}
+:root[data-theme='light'] .research-lyric button[aria-pressed='true'] {
+  color: #fafdfe;
+  background: var(--accent);
+  box-shadow: none;
+}
+:root[data-theme='light']
+  :is(.pitch-panel, .recording-workbench, .waveform, .pitch-svg, .tonal-panel .pitch-svg) {
+  background: var(--stage-surface);
+  border-color: var(--stage-border);
+}
+:root[data-theme='light'] select {
+  background: var(--stage-surface);
+  border-color: var(--theme-control-border);
+}
+:root[data-theme='light'] .segmented button[aria-pressed='true'] {
+  color: var(--accent);
+  background: var(--theme-selected);
+  box-shadow: inset 0 0 0 1px var(--theme-control-border);
+}
+:root[data-theme='light'] .trace-switch input {
+  accent-color: var(--accent);
+}
+:root[data-theme='light'] .plot-scroll {
+  scrollbar-color: #748d98 #fafdfe;
+}
+:root[data-theme='light'] :is(.pitch-svg text, .reading-plot text, .tonal-panel .verdict-text) {
+  fill: var(--stage-muted);
+}
+:root[data-theme='light']
+  :is(.tonal-panel .pitch-svg .axis-character, .pitch-svg .time-words text) {
+  fill: var(--stage-text);
+}
+:root[data-theme='light'] .pitch-svg .time-words [data-active='true'] text {
+  fill: var(--accent);
+}
+:root[data-theme='light'] .time-words path {
+  stroke: var(--theme-control-border);
+}
+:root[data-theme='light'] :is(.tonal-panel .pitch-svg .axis-tone, .tonal-panel .tone-axis-label) {
+  fill: var(--theme-tone);
+}
+:root[data-theme='light'] :is(.tonal-panel .hz-axis-label, .tonal-panel .hz-tick) {
+  fill: var(--theme-seal);
+}
+:root[data-theme='light'] :is(.tone-line, .tonal-panel .tone-line, .tone-bridge) {
+  stroke: var(--theme-tone);
+}
+:root[data-theme='light'] .tone-point {
+  fill: var(--theme-tone);
+}
+:root[data-theme='light']
+  :is(.melody-line, .tonal-panel .melody-line, .reading-pitch, .melody-bridge) {
+  stroke: var(--theme-seal);
+  filter: none;
+}
+:root[data-theme='light'] .melody-point {
+  fill: var(--theme-seal);
+  stroke: var(--theme-seal);
+}
+:root[data-theme='light'] .own-line {
+  stroke: var(--theme-own);
+  stroke-dasharray: 6 3 1 3;
+}
+:root[data-theme='light'] .pitch-legend .tone-swatch {
+  border-top-color: var(--theme-tone);
+}
+:root[data-theme='light'] .pitch-legend .melody-swatch {
+  background: var(--theme-seal);
+}
+:root[data-theme='light'] .pitch-legend .own-swatch {
+  height: 2px;
+  border: 0;
+  border-radius: 0;
+  background: repeating-linear-gradient(
+    90deg,
+    var(--theme-own) 0 6px,
+    transparent 6px 9px,
+    var(--theme-own) 9px 10px,
+    transparent 10px 13px
+  );
+}
+:root[data-theme='light'] .tonal-panel .pitch-svg [data-column]:focus-visible {
+  stroke: var(--accent);
+}
+:root[data-theme='light'] .chart-empty {
+  color: var(--stage-muted);
+  background: #fafdfecc;
+}
+:root[data-theme='light'] .tonal-panel .chart-empty {
+  background: transparent;
+  color: var(--stage-muted);
+}
+:root[data-theme='light'] :is(.chart-empty > span, .chart-empty strong) {
+  color: var(--accent);
+}
+:root[data-theme='light'] .chart-empty p {
+  color: var(--stage-muted);
+}
+:root[data-theme='light'] .tonal-panel .chart-empty svg {
+  color: var(--theme-tone);
+}
+:root[data-theme='light'] .pitch-tooltip {
+  color: var(--stage-text);
+  background: var(--stage-glass);
+  border-color: var(--accent);
+}
+:root[data-theme='light'] :is(.mark-lyrics button, .audition-word) {
+  color: var(--accent);
+  background: var(--stage-surface);
+  border-color: var(--theme-control-border);
+}
+:root[data-theme='light'] .tonal-panel .verdict-text.same {
+  fill: var(--theme-own);
+}
+:root[data-theme='light'] .tonal-panel .verdict-text.opposite {
+  fill: var(--theme-seal);
+}
+:root[data-theme='light'] .reading-result[data-result='same'] {
+  color: var(--theme-own);
+}
+:root[data-theme='light'] .reading-result[data-result='opposite'] {
+  color: var(--theme-seal);
+}
+:root[data-theme='light'] .reading-dot.tone {
+  background: var(--theme-tone);
+}
+:root[data-theme='light'] .reading-dot.sung {
+  background: var(--theme-seal);
+}
+:root[data-theme='light'] .record-button {
+  color: var(--theme-seal);
+  background: #f5eae6;
+  border-color: var(--theme-seal);
+}
+:root[data-theme='light'] .is-recording .record-button {
+  color: #fafdfe;
+  background: var(--theme-seal);
+}
+:root[data-theme='light'] :is(.mic-meter i, .is-recording .mic-meter i) {
+  border-color: var(--theme-seal);
+}
+:root[data-theme='light']
+  :is(
+    .file-button,
+    .recording-actions button,
+    .recording-actions a,
+    .offset-control button,
+    .waveform-controls button,
+    .loop-control button
+  ) {
+  color: var(--accent);
+  background: var(--stage-surface);
+  border-color: var(--theme-control-border);
+}
+:root[data-theme='light'] .notice {
+  color: var(--theme-seal);
+  background: #f5eae6;
+  border-color: #9e493866;
+}
+:root[data-theme='light'] .mini-expand {
+  background: var(--stage-glass);
+  border-color: var(--theme-control-border);
+  box-shadow: 0 5px 18px #203a4626;
+}
+:root[data-theme='light'] .mini-transport {
+  border-color: var(--stage-surface);
+}
+:root[data-theme='light'] :is(.mini-error, .player-error) {
+  color: var(--theme-seal);
+  background: #f5eae6;
+}
+@media (width <= 760px) {
+  :root[data-theme='light'] .hero-shade {
+    background: linear-gradient(180deg, #edf4f6f5 0%, #edf4f6ed 43%, #edf4f659 72%, #edf4f6 100%);
+  }
+  :root[data-theme='light'] :is(.song-wash, .chapter-wash) {
+    background:
+      linear-gradient(90deg, #edf4f6f5 0%, #edf4f6d9 60%, #edf4f680),
+      linear-gradient(0deg, #edf4f6, transparent 65%);
+  }
+}
+
+.map-place-label {
+  display: none;
+}
+:root[data-theme='light'] .map-svg-label .map-place-label {
+  display: block;
+  fill: var(--accent);
+  font: 600 12px var(--sans);
+  paint-order: stroke;
+  stroke: #edf4f6;
+  stroke-width: 3px;
+}
+:root[data-theme='light'] .tonal-panel .pitch-svg .axis-pronunciation {
+  fill: var(--theme-tone);
+}
+:root[data-theme='light'] .acoustic-lines path:nth-child(1) {
+  stroke: var(--theme-tone);
+}
+:root[data-theme='light'] .acoustic-lines path:nth-child(2) {
+  stroke: var(--theme-seal);
+}
+:root[data-theme='light'] .acoustic-lines path:nth-child(3) {
+  stroke: var(--accent);
+}

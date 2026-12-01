@@ -1,4 +1,12 @@
-import { lazy, Suspense, useEffect, useLayoutEffect, useState, type CSSProperties } from 'react';
+import {
+  lazy,
+  Suspense,
+  useEffect,
+  useLayoutEffect,
+  useState,
+  useSyncExternalStore,
+  type CSSProperties,
+} from 'react';
 import { AnimatePresence, motion } from 'motion/react';
 import { Link, Routes, Route, useLocation, useParams } from 'react-router-dom';
 import { useContent } from '../content/ContentProvider';
@@ -18,11 +26,11 @@ function SongRoute({ chapter = false }: { chapter?: boolean }) {
   const song = useContent().songs.find((s) => s.id === songId);
   if (!song) return <NotFound />;
   const theme = {
-    '--accent': song.accent,
-    '--song-accent': song.accent,
-    '--stage-bg': song.regionId === 'teochew' ? '#120b0d' : undefined,
+    '--accent': `var(--theme-accent,${song.accent})`,
+    '--song-accent': `var(--theme-accent,${song.accent})`,
+    '--stage-bg': song.regionId === 'teochew' ? 'var(--theme-bg,#120b0d)' : undefined,
     backgroundColor: 'var(--stage-bg)',
-    '--accent-secondary': song.secondaryAccent || '#ffb020',
+    '--accent-secondary': `var(--theme-tone,${song.secondaryAccent || '#ffb020'})`,
   } as CSSProperties;
   if (!chapter)
     return (
@@ -43,7 +51,7 @@ function NotFound() {
   return (
     <section className="container empty-page">
       <p className="eyebrow">404</p>
-      <h1>声音还未抵达这里。</h1>
+      <h1>找不到这一页</h1>
       <Link className="pill" to="/">
         回到首页 <Arrow />
       </Link>
@@ -77,6 +85,44 @@ function RouteScroll({ hash }: { hash: string }) {
   }, [hash, onRouteReady, engine]);
   return null;
 }
+function ThemeToggle() {
+  const { subscribe, getSnapshot, set } = window.mujicaTheme;
+  const light = useSyncExternalStore(subscribe, getSnapshot) === 'light';
+  const label = light ? '切换到深色模式' : '切换到亮色模式';
+  return (
+    <button
+      id="theme-toggle"
+      type="button"
+      className="theme-toggle"
+      aria-label={label}
+      title={label}
+      onClick={() => set(light ? 'dark' : 'light')}
+    >
+      <svg
+        width="20"
+        height="20"
+        viewBox="0 0 24 24"
+        fill="none"
+        stroke="currentColor"
+        strokeWidth="1.8"
+        strokeLinecap="round"
+        strokeLinejoin="round"
+        aria-hidden="true"
+        focusable="false"
+      >
+        {light ? (
+          <path d="M20.9 13A9 9 0 0 1 11 3.1 9 9 0 1 0 20.9 13Z" />
+        ) : (
+          <>
+            <circle cx="12" cy="12" r="4" />
+            <path d="M12 2v2m0 16v2M2 12h2m16 0h2M4.93 4.93l1.42 1.42m11.3 11.3 1.42 1.42M4.93 19.07l1.42-1.42m11.3-11.3 1.42-1.42" />
+          </>
+        )}
+      </svg>
+    </button>
+  );
+}
+
 export function App() {
   const data = useContent();
   const loc = useLocation();
@@ -157,6 +203,7 @@ export function App() {
             >
               {menu ? <X size={20} /> : <Menu size={20} />}
             </button>
+            <ThemeToggle />
           </div>
         </header>
         <main id="main-content" tabIndex={-1}>
@@ -186,7 +233,7 @@ export function App() {
               <Suspense
                 fallback={
                   <div className="loading-screen" role="status">
-                    正在翻开这一章…
+                    正在打开页面…
                   </div>
                 }
               >
@@ -212,7 +259,7 @@ export function App() {
           </div>
           <div>
             <Link to="/#atlas">
-              循声探索 <Arrow />
+              去声音地图 <Arrow />
             </Link>
             <Link to="/about">
               资料来源与影像署名 <Arrow />

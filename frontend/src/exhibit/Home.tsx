@@ -114,7 +114,7 @@ export function Home({ archive = false }: { archive?: boolean }) {
                 {site.copy.heroCaption}
               </span>
               <a href="#atlas">
-                向下探索 <ArrowDown size={14} />
+                看声音地图 <ArrowDown size={14} />
               </a>
             </div>
           </section>
@@ -162,7 +162,7 @@ export function Home({ archive = false }: { archive?: boolean }) {
       <section className="featured-section container">
         <div className="section-intro">
           <h2>歌曲档案</h2>
-          <span className="region-count">{songs.length} 首收录</span>
+          <span className="region-count">已收录 {songs.length} 首</span>
         </div>
         {songs.map((song) => (
           <TiltedCard key={song.id} className="featured-song">
@@ -190,11 +190,11 @@ export function Home({ archive = false }: { archive?: boolean }) {
                 </span>
                 <span>
                   <Film />
-                  {song.videos.length} 份影像
+                  {song.videos.length} 段影像
                 </span>
                 <span>
                   <BookOpen />
-                  {song.background.length} 节背景
+                  {song.background.length} 篇故事
                 </span>
               </div>
               <div className="hero-actions">

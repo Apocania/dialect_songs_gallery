@@ -6,6 +6,7 @@ import { SiteMotionProvider } from './app/motion';
 import { ContentProvider } from './content/ContentProvider';
 import { PlayerProvider } from './audio/PlayerProvider';
 import './styles/global.css';
+import './styles/appearance.css';
 createRoot(document.getElementById('root')!).render(
   <StrictMode>
     <BrowserRouter>

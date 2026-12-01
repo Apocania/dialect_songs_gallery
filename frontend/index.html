@@ -5,7 +5,54 @@
     <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <meta name="theme-color" content="#070b12" />
-    <meta name="description" content="乡音之间：探索方言歌曲中的声音、词句与地方文化。" />
+    <script>
+      /* Mujica appearance: runs before the first paint; also safe to initialize from the app. */
+      (function () {
+        if (window.mujicaTheme) return;
+        const root = document.documentElement;
+        const listeners = new Set();
+        let theme = 'dark';
+        try {
+          const saved = localStorage.getItem('mujica.theme');
+          if (saved === 'light' || saved === 'dark') theme = saved;
+        } catch (_) {}
+        function apply(value, persist = true) {
+          const next = value === 'light' ? 'light' : 'dark';
+          const changed = next !== theme;
+          theme = next;
+          root.dataset.theme = theme;
+          root.style.colorScheme = theme;
+          document
+            .querySelector('meta[name="theme-color"]')
+            ?.setAttribute('content', theme === 'light' ? '#EDF4F6' : '#070b12');
+          if (persist) {
+            try {
+              localStorage.setItem('mujica.theme', theme);
+            } catch (_) {}
+          }
+          if (changed) {
+            listeners.forEach((listener) => listener());
+            window.dispatchEvent(new Event('mujica:theme-paint'));
+          }
+        }
+        window.mujicaTheme = {
+          getSnapshot: () => theme,
+          subscribe(listener) {
+            listeners.add(listener);
+            return () => listeners.delete(listener);
+          },
+          set: apply,
+        };
+        apply(theme, false);
+        window.addEventListener('storage', (event) => {
+          if (event.key === 'mujica.theme' || event.key === null) apply(event.newValue, false);
+        });
+      })();
+    </script>
+    <meta
+      name="description"
+      content="听岭南的方言歌。跟着王以诺的《来去打工》学两句潮语，读一封寄回潮安的家书。"
+    />
     <title>乡音之间 · Mujica</title>
   </head>
   <body>

@@ -89,7 +89,7 @@ export function summarizeMelody(points: PitchPoint[], interval: Interval | null)
 }
 
 export function compareTrends(tone: Trend, melody: Trend, annotationNote?: string) {
-  if (annotationNote) return { state: 'unknown', label: '异写待核' };
+  if (annotationNote) return { state: 'unknown', label: '字幕不同' };
   if (tone === 'short') return { state: 'unknown', label: '短调' };
   if (tone === 'turn') return { state: 'unknown', label: '曲折调' };
   if (tone === 'unknown' || melody === 'unknown') return { state: 'unknown', label: '采样不足' };
@@ -97,6 +97,6 @@ export function compareTrends(tone: Trend, melody: Trend, annotationNote?: strin
     return { state: 'same', label: tone === 'level' ? '均平稳' : '同' + trendLabel[tone] };
   return {
     state: 'opposite',
-    label: tone === 'level' || melody === 'level' ? '走势有别' : '升降相反',
+    label: tone === 'level' || melody === 'level' ? '走势不同' : '升降相反',
   };
 }

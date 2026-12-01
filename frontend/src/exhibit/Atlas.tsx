@@ -233,13 +233,16 @@ export default function Atlas() {
               const p = projection(r.coordinates)!;
               return (
                 <g key={r.id} className={`language-region ${filter === r.id ? 'selected' : ''}`}>
-                  <g transform={`translate(${p[0]} ${p[1]})`} style={{ color: r.color }}>
+                  <g
+                    transform={`translate(${p[0]} ${p[1]})`}
+                    style={{ color: `var(--map-${r.id},${r.color})` }}
+                  >
                     <circle r="23" fill="currentColor" opacity=".08" />
                     <circle className="region-wave" r="18" fill="none" stroke="currentColor" />
                     <circle r="7" fill="none" stroke="currentColor" opacity=".65" />
                     <circle r="2.5" fill="currentColor" />
                   </g>
-                  <text x={p[0]} y={p[1] + 40} fill={r.color}>
+                  <text x={p[0]} y={p[1] + 40} fill={`var(--map-${r.id},${r.color})`}>
                     {r.name}
                   </text>
                 </g>
@@ -333,6 +336,9 @@ export default function Atlas() {
                       <text y="-45" textAnchor="middle">
                         {s.title}
                       </text>
+                      <text className="map-place-label" y="-73" textAnchor="middle">
+                        {(s.location || '').split('·')[0].trim()}
+                      </text>
                     </g>
                   )}
                 </g>
@@ -379,11 +385,11 @@ export default function Atlas() {
         </div>
         <div className="map-hint">
           {failed ? (
-            <button onClick={() => setRetry((v) => v + 1)}>底图暂不可用 · 重试</button>
+            <button onClick={() => setRetry((v) => v + 1)}>重新加载地图</button>
           ) : !geo ? (
             '正在载入底图…'
           ) : (
-            '悬停发现 · 点按探索'
+            '点歌曲标记试听'
           )}
         </div>
         <AnimatePresence>
@@ -468,14 +474,14 @@ export default function Atlas() {
             </Link>
           ))
         ) : (
-          <p>这一片乡音，等待更多歌曲抵达。试试其他语言区域。</p>
+          <p>这个区域还没收录歌曲。换一种乡音听听。</p>
         )}
       </div>
       <div className="map-bottom">
         <p>
-          语言位置为概略示意，非精确边界或采录地点。<Link to="/about">查看来源 ↗</Link>
+          标记按各地通行的方言排列。<Link to="/about">地图与署名 ↗</Link>
         </p>
-        <span>{visible.length} 枚声音</span>
+        <span>{visible.length} 首歌</span>
       </div>
       <AnimatedBeam groups={clusters} zoom={zoom} />
     </div>

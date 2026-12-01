@@ -31,11 +31,11 @@ export function ContentProvider({ children }: { children: ReactNode }) {
     if (!data) return;
     const t = data.site.theme;
     const s = document.documentElement.style;
-    s.setProperty('--accent', t.accent);
+    s.setProperty('--accent', `var(--theme-accent,${t.accent})`);
     s.setProperty('--motion-scale', String(t.motionScale || 1));
-    s.setProperty('--stage-bg', t.background);
-    s.setProperty('--paper-bg', t.paper);
-    s.setProperty('--stage-surface', t.surface || '#0e1522');
+    s.setProperty('--stage-bg', `var(--theme-bg,${t.background})`);
+    s.setProperty('--paper-bg', `var(--theme-surface,${t.paper})`);
+    s.setProperty('--stage-surface', `var(--theme-surface,${t.surface || '#0e1522'})`);
     s.setProperty(
       '--display-font',
       t.font === 'sans'
@@ -54,7 +54,7 @@ export function ContentProvider({ children }: { children: ReactNode }) {
     return (
       <div className="loading-screen" role="status">
         <span className="sound-logo">〰</span>
-        <p>让乡音，慢慢靠近。</p>
+        <p>正在打开歌曲档案…</p>
       </div>
     );
   return <Context.Provider value={data}>{children}</Context.Provider>;

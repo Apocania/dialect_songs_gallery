@@ -73,7 +73,7 @@ export function Recorder({
         if (!quiet.current) rings?.style.setProperty('--volume', String(level));
       });
     } catch {
-      setError('当前设备无法实时显示音高，停止录音后仍会分析完整片段。');
+      setError('这台设备会在录完后画出音高曲线。');
     }
     return () => {
       dispose?.();
@@ -99,7 +99,7 @@ export function Recorder({
     if (blob.size > 30 * 1024 * 1024) {
       setBusy(false);
       onLive(null);
-      setError('单句文件请小于 30 MB、短于 45 秒。');
+      setError('请选择 30 MB 以内的音频，每段最长 45 秒。');
       return;
     }
     setBusy(true);
@@ -116,7 +116,7 @@ export function Recorder({
         url,
         duration: result.duration,
         points: result.points,
-        source: '本次浏览器会话，本地处理',
+        source: '本次在浏览器中打开的录音',
       };
       if (kind === 'own') {
         if (own) URL.revokeObjectURL(own.url);
@@ -126,7 +126,7 @@ export function Recorder({
         onReference(next);
       }
       if (!result.points.some((p) => p.hz !== null))
-        setError('已保留音频，但没有识别到稳定人声音高。可回放或换一段更清晰的录音。');
+        setError('这段录音可以回放。想看音高曲线，可以换一段人声更清楚的录音。');
     } catch (e) {
       if (alive.current && !(e instanceof DOMException && e.name === 'AbortError'))
         setError(e instanceof Error ? e.message : '无法处理音频。');
@@ -151,7 +151,7 @@ export function Recorder({
   async function start() {
     setError('');
     if (!navigator.mediaDevices?.getUserMedia || typeof MediaRecorder === 'undefined') {
-      setError('当前环境不支持麦克风录音。请在 localhost 或 HTTPS 中打开，也可以导入已有录音。');
+      setError('请在 HTTPS 或 localhost 页面使用麦克风，也可以直接导入录音。');
       return;
     }
     window.dispatchEvent(new Event('mujica:pause-audio'));
@@ -225,7 +225,7 @@ export function Recorder({
       <div className="recording-intro">
         <div>
           <h3>录下你的乡音</h3>
-          <p>听一句，唱一句。把自己的起伏与参考声音放在一起。</p>
+          <p>先听一句原唱，再照着唱一遍。录好就能把两段声音来回听。</p>
         </div>
         <div className={`record-control ${recording ? 'is-recording' : ''}`}>
           <div className="mic-meter" ref={meter}>
@@ -266,7 +266,7 @@ export function Recorder({
           >
             下一字{word + 1 < characters.length ? ' · ' + characters[word + 1] : ''}
           </button>
-          <small>唱到下一字时点按，记录实际换字时间。</small>
+          <small>唱到下一个字时，点一下“下一字”。</small>
         </div>
       )}
       <div className="audio-imports">
@@ -298,7 +298,7 @@ export function Recorder({
             }}
           />
         </label>
-        <small>单句音频 ≤ 45 秒 · 文件 ≤ 30 MB · 仅在本机处理</small>
+        <small>每段最长 45 秒，文件最大 30 MB。</small>
       </div>
       {error && (
         <p role="alert" className="notice">
@@ -345,7 +345,7 @@ export function Recorder({
           </div>
           {localReference && own && (
             <label className="offset-control">
-              我的录音相对参考偏移：{offset.toFixed(2)} 秒
+              移动我的录音 {offset.toFixed(2)} 秒
               <input
                 aria-label="录音对齐偏移"
                 type="range"
@@ -358,16 +358,9 @@ export function Recorder({
               <button onClick={() => onOffset(0)}>重置</button>
             </label>
           )}
-
-          <p className="small-note">
-            本地音高为单声部探索性估计（YIN 差分阈值 0.15，65–550
-            Hz），不作为正式语言学标注或演唱评分。
-          </p>
         </>
       )}
-      <p className="privacy-note">
-        录音不会上传。离开此页将释放麦克风和本次临时录音；需要保留时请先下载。
-      </p>
+      <p className="privacy-note">录音只存在当前浏览器页面。想留一份，离开前点“下载我的录音”。</p>
     </div>
   );
 }
