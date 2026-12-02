@@ -2,6 +2,8 @@
 
 岭南方言歌曲的沉浸式展览与声音研究空间。当前公开收录《来去打工》，采用 React / TypeScript / Vite、Motion、D3 Geo、wavesurfer.js 和 FastAPI / PostgreSQL。
 
+体验站：mujica.apocania.com
+
 ## 本次改版
 
 - 全屏摄影首页、可筛选的岭南声音地图、全屏歌曲主页。
